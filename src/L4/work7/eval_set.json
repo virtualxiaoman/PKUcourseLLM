@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q01",
+    "question": "L1 作业3 要求用哪份语料训练？续写开头是什么？",
+    "gold_section": "L1-3",
+    "keywords": ["人民日报", "阳光明媚的五月"],
+    "answerable": true
+  },
+  {
+    "id": "q02",
+    "question": "L2 作业18 的资源账本给定了哪些主要数值？",
+    "gold_section": "L2-18",
+    "keywords": ["7B", "140B", "32000", "4096"],
+    "answerable": true
+  },
+  {
+    "id": "q03",
+    "question": "L3 作业7 的提交成果包括哪些？",
+    "gold_section": "L3-7",
+    "keywords": ["4-6", "演进图", "比较表", "10分钟"],
+    "answerable": true
+  },
+  {
+    "id": "q04",
+    "question": "L4 作业7 要求从哪三个目标中选一个？",
+    "gold_section": "L4-7",
+    "keywords": ["课程助理", "资料调研", "小仓库修复"],
+    "answerable": true
+  },
+  {
+    "id": "q05",
+    "question": "L5 作业3 的企业场景需要支持哪些知识资产？",
+    "gold_section": "L5-3",
+    "keywords": ["术语库", "翻译记忆库", "可追溯"],
+    "answerable": true
+  },
+  {
+    "id": "q06",
+    "question": "L6 作业1 建议几个人一组、多长时间完成？",
+    "gold_section": "L6-1",
+    "keywords": ["2-3", "两周"],
+    "answerable": true
+  },
+  {
+    "id": "q07",
+    "question": "L2 作业10 中原始 BERT 的上下文限制是多少？滑窗基础方法每次取多少字符？",
+    "gold_section": "L2-10",
+    "keywords": ["512", "400", "300"],
+    "answerable": true
+  },
+  {
+    "id": "q08",
+    "question": "L1 作业1 要核查哪段模型生成的代码？核查的核心计算是什么？",
+    "gold_section": "L1-1",
+    "keywords": ["Qwen", "NLL"],
+    "answerable": true
+  },
+  {
+    "id": "q09",
+    "question": "L3 作业2 提出了哪三个待检验的假设？",
+    "gold_section": "L3-2",
+    "keywords": ["详细步骤", "专家角色", "自动批评"],
+    "answerable": true
+  },
+  {
+    "id": "q10",
+    "question": "L4 作业6 的系统里，除了固定模型还有什么资源限制？",
+    "gold_section": "L4-6",
+    "keywords": ["验证器", "预算", "查询"],
+    "answerable": true
+  },
+  {
+    "id": "q11",
+    "question": "L5 作业4 要比较哪三类 RAG 机制？",
+    "gold_section": "L5-4",
+    "keywords": ["Self-RAG", "Adaptive-RAG", "多阶段"],
+    "answerable": true
+  },
+  {
+    "id": "q12",
+    "question": "L6 作业1 可选的三个主项目是什么？",
+    "gold_section": "L6-1",
+    "keywords": ["Pi", "OpenClaw", "DeepSeek Harness"],
+    "answerable": true
+  },
+  {
+    "id": "q13",
+    "question": "这门课期末考试的日期是哪一天？",
+    "gold_section": null,
+    "keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q14",
+    "question": "L2 作业10 训练 BERT 时使用的学习率是多少？",
+    "gold_section": null,
+    "keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "q15",
+    "question": "课程助教的邮箱地址是什么？",
+    "gold_section": null,
+    "keywords": [],
+    "answerable": false
+  }
+]

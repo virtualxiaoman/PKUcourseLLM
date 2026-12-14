@@ -1,0 +1,64 @@
+[
+  {
+    "level": "word",
+    "months": "all",
+    "order": 3,
+    "documents": 18631,
+    "train_sentences": 111098,
+    "dev_sentences": 6113,
+    "test_sentences": 6215,
+    "vocab_size": 132056,
+    "tokens": 6584458,
+    "counts": {
+      "1": 132054,
+      "2": 1706379,
+      "3": 4209196
+    },
+    "fit_seconds": 30.098,
+    "results": [
+      {
+        "smoothing": "jm",
+        "jm_lambda": 0.5,
+        "dev_ppl": 386.62111238427934,
+        "test_ppl": 343.72104822830374
+      },
+      {
+        "smoothing": "kn",
+        "jm_lambda": null,
+        "dev_ppl": 313.83059814404925,
+        "test_ppl": 281.05131526697306
+      }
+    ]
+  },
+  {
+    "level": "char",
+    "months": "all",
+    "order": 3,
+    "documents": 18631,
+    "train_sentences": 111098,
+    "dev_sentences": 6113,
+    "test_sentences": 6215,
+    "vocab_size": 5639,
+    "tokens": 10794167,
+    "counts": {
+      "1": 5637,
+      "2": 691049,
+      "3": 3258211
+    },
+    "fit_seconds": 32.718,
+    "results": [
+      {
+        "smoothing": "jm",
+        "jm_lambda": 0.7,
+        "dev_ppl": 51.16550836138193,
+        "test_ppl": 46.69212780798421
+      },
+      {
+        "smoothing": "kn",
+        "jm_lambda": null,
+        "dev_ppl": 44.643904145691856,
+        "test_ppl": 40.786474199315855
+      }
+    ]
+  }
+]

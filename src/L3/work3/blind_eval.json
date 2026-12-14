@@ -1,0 +1,138 @@
+{
+  "summary": {
+    "A_direct": {
+      "n": 3,
+      "mean_total": 12.666666666666666,
+      "mean_meaning": 2.6666666666666665,
+      "mean_imagery": 3.6666666666666665,
+      "mean_tone": 2.6666666666666665,
+      "mean_english": 3.6666666666666665
+    },
+    "B_standard": {
+      "n": 3,
+      "mean_total": 13.0,
+      "mean_meaning": 2.6666666666666665,
+      "mean_imagery": 3.6666666666666665,
+      "mean_tone": 3.0,
+      "mean_english": 3.6666666666666665
+    },
+    "C_example": {
+      "n": 3,
+      "mean_total": 9.0,
+      "mean_meaning": 2.6666666666666665,
+      "mean_imagery": 1.6666666666666667,
+      "mean_tone": 1.6666666666666667,
+      "mean_english": 3.0
+    }
+  },
+  "rows": [
+    {
+      "poem": "du_mu_farewell",
+      "anonymous_index": 0,
+      "version": "B_standard",
+      "scores": {
+        "meaning": 2,
+        "imagery": 3,
+        "tone": 2,
+        "english": 3
+      },
+      "raw": "{\n  \"meaning\": 2,\n  \"imagery\": 3,\n  \"tone\": 2,\n  \"english\": 3\n}"
+    },
+    {
+      "poem": "du_mu_farewell",
+      "anonymous_index": 1,
+      "version": "A_direct",
+      "scores": {
+        "meaning": 2,
+        "imagery": 3,
+        "tone": 2,
+        "english": 3
+      },
+      "raw": "{\n  \"meaning\": 2,\n  \"imagery\": 3,\n  \"tone\": 2,\n  \"english\": 3\n}"
+    },
+    {
+      "poem": "du_mu_farewell",
+      "anonymous_index": 2,
+      "version": "C_example",
+      "scores": {
+        "meaning": 2,
+        "imagery": 1,
+        "tone": 1,
+        "english": 1
+      },
+      "raw": "{\n  \"meaning\": 2,\n  \"imagery\": 1,\n  \"tone\": 1,\n  \"english\": 1\n}"
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "anonymous_index": 0,
+      "version": "B_standard",
+      "scores": {
+        "meaning": 3,
+        "imagery": 4,
+        "tone": 4,
+        "english": 4
+      },
+      "raw": "{\n  \"meaning\": 3,\n  \"imagery\": 4,\n  \"tone\": 4,\n  \"english\": 4\n}"
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "anonymous_index": 1,
+      "version": "A_direct",
+      "scores": {
+        "meaning": 3,
+        "imagery": 4,
+        "tone": 3,
+        "english": 4
+      },
+      "raw": "{\n  \"meaning\": 3,\n  \"imagery\": 4,\n  \"tone\": 3,\n  \"english\": 4\n}"
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "anonymous_index": 2,
+      "version": "C_example",
+      "scores": {
+        "meaning": 3,
+        "imagery": 2,
+        "tone": 2,
+        "english": 4
+      },
+      "raw": "{\n  \"meaning\": 3,\n  \"imagery\": 2,\n  \"tone\": 2,\n  \"english\": 4\n}"
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "anonymous_index": 0,
+      "version": "B_standard",
+      "scores": {
+        "meaning": 3,
+        "imagery": 4,
+        "tone": 3,
+        "english": 4
+      },
+      "raw": "{\n  \"meaning\": 3,\n  \"imagery\": 4,\n  \"tone\": 3,\n  \"english\": 4\n}"
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "anonymous_index": 1,
+      "version": "A_direct",
+      "scores": {
+        "meaning": 3,
+        "imagery": 4,
+        "tone": 3,
+        "english": 4
+      },
+      "raw": "{\n  \"meaning\": 3,\n  \"imagery\": 4,\n  \"tone\": 3,\n  \"english\": 4\n}"
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "anonymous_index": 2,
+      "version": "C_example",
+      "scores": {
+        "meaning": 3,
+        "imagery": 2,
+        "tone": 2,
+        "english": 4
+      },
+      "raw": "{\n  \"meaning\": 3,\n  \"imagery\": 2,\n  \"tone\": 2,\n  \"english\": 4\n}"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "bpe-8000",
+    "chars": 200100,
+    "tokens": 140317,
+    "tokens_per_char": 0.7012343828085957,
+    "chars_per_token": 1.4260567144394478,
+    "unk_rate": 0.0,
+    "chars_per_second": 1378963.399952427,
+    "seconds": 0.1451089999973192
+  },
+  {
+    "name": "bpe-16000",
+    "chars": 200100,
+    "tokens": 126926,
+    "tokens_per_char": 0.6343128435782109,
+    "chars_per_token": 1.5765091470620676,
+    "unk_rate": 0.0,
+    "chars_per_second": 1441279.2163574744,
+    "seconds": 0.13883499999792548
+  },
+  {
+    "name": "bpe-32000",
+    "chars": 200100,
+    "tokens": 116830,
+    "tokens_per_char": 0.5838580709645177,
+    "chars_per_token": 1.7127450141230849,
+    "unk_rate": 0.0,
+    "chars_per_second": 1401101.5557663853,
+    "seconds": 0.1428161999938311
+  },
+  {
+    "name": "wordpiece-21128",
+    "chars": 200100,
+    "tokens": 130874,
+    "tokens_per_char": 0.6540429785107447,
+    "chars_per_token": 1.5289515106132616,
+    "unk_rate": 0.0008787077647202652,
+    "chars_per_second": 1402528.4763680953,
+    "seconds": 0.14267090000066673
+  },
+  {
+    "name": "bert-base-chinese",
+    "chars": 200100,
+    "tokens": 199200,
+    "tokens_per_char": 0.9955022488755623,
+    "chars_per_token": 1.0045180722891567,
+    "unk_rate": 0.012183734939759036,
+    "chars_per_second": 847789.7515233888,
+    "seconds": 0.2360255000021425
+  }
+]

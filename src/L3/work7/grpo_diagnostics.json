@@ -1,0 +1,25 @@
+{
+  "base_init": {
+    "steps": 20,
+    "reward_mean": 0.0,
+    "reward_std": 0.0,
+    "zero_std_group_ratio": 1.0,
+    "loss": 0.0,
+    "grad_norm": 0.0,
+    "completion_mean_length": 128,
+    "clipped_ratio": 1.0,
+    "seconds": 250.2
+  },
+  "sft_init": {
+    "steps": 10,
+    "reward_mean": 1.1,
+    "reward_std": 0.0,
+    "zero_std_group_ratio": 1.0,
+    "loss": 0.0,
+    "grad_norm": 0.0,
+    "completion_mean_length": 47.4,
+    "entropy": 0.0003,
+    "seconds": 53.4
+  },
+  "note": "Both initializations produce zero-variance groups: base is below the difficulty band (no boxed format, all rewards 0), SFT is above it (all rewards 1.1). GRPO has no gradient in either case."
+}

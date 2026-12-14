@@ -1,0 +1,1141 @@
+{
+  "retrieval_recall_at_5": 1.0,
+  "modes": {
+    "baseline": {
+      "rows": [
+        {
+          "id": "q01",
+          "question": "L1 作业3 要求用哪份语料训练？续写开头是什么？",
+          "answer": "材料未说明。【出处：Lx-1】",
+          "input_tokens": 998,
+          "output_tokens": 15,
+          "latency_s": 3.144,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L1-3",
+            "L1-2",
+            "L1-1",
+            "L4-3",
+            "L3-3"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": false
+        },
+        {
+          "id": "q02",
+          "question": "L2 作业18 的资源账本给定了哪些主要数值？",
+          "answer": "给定配置：词表 V=32000，宽度 d=4096，N=7B，D=140B，标准 GQA 参数 32 层、8192 历史位置、8 个 KV 头、128 维、2 字节。资源账本需计算嵌入参数、训练 FLOPs、权重字节与标准 KV 缓存。【出处：L2-part2 第 225 页】",
+          "input_tokens": 1026,
+          "output_tokens": 109,
+          "latency_s": 16.582,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L2-18",
+            "L2-17",
+            "L2-13",
+            "L2-14",
+            "L4-7"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 1.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q03",
+          "question": "L3 作业7 的提交成果包括哪些？",
+          "answer": "材料未说明。【出处：L3-7】",
+          "input_tokens": 1635,
+          "output_tokens": 15,
+          "latency_s": 2.779,
+          "verification": {
+            "score": 0.6777777777777778,
+            "cited": [
+              "L3-7"
+            ],
+            "valid_citations": [
+              "L3-7"
+            ],
+            "support": 0.4444444444444444,
+            "refusal": true
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L3-7",
+            "L4-7",
+            "L2-7",
+            "L3-4",
+            "L3-1"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 0.0,
+          "citation_valid": true,
+          "refused": true,
+          "success": false
+        },
+        {
+          "id": "q04",
+          "question": "L4 作业7 要求从哪三个目标中选一个？",
+          "answer": "L4 第 135 页要求明确用户输入、允许材料、最终产物及失败出口，故选课程助理、资料调研或小仓库修复中的一个目标。【出处：L4 第 135 页】",
+          "input_tokens": 1053,
+          "output_tokens": 53,
+          "latency_s": 7.594,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L4-7",
+            "L4-2",
+            "L4-4",
+            "L4-6",
+            "L4-5"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 1.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q05",
+          "question": "L5 作业3 的企业场景需要支持哪些知识资产？",
+          "answer": "面向企业知识服务的架构需支持多语言术语库、翻译记忆库、客户定制文档及项目知识等资产，并满足合规溯源要求。【出处：L5-3】",
+          "input_tokens": 1216,
+          "output_tokens": 42,
+          "latency_s": 6.104,
+          "verification": {
+            "score": 0.7588235294117647,
+            "cited": [
+              "L5-3"
+            ],
+            "valid_citations": [
+              "L5-3"
+            ],
+            "support": 0.6470588235294118,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L5-3",
+            "L4-3",
+            "L3-3",
+            "L5-5",
+            "L1-3"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 0.6666666666666666,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q06",
+          "question": "L6 作业1 建议几个人一组、多长时间完成？",
+          "answer": "L6 作业 1 建议 2–3 人一组，两周内完成。",
+          "input_tokens": 1753,
+          "output_tokens": 22,
+          "latency_s": 3.599,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L6-1",
+            "L2-15",
+            "L3-1",
+            "L1-1",
+            "L2-13"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 1.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q07",
+          "question": "L2 作业10 中原始 BERT 的上下文限制是多少？滑窗基础方法每次取多少字符？",
+          "answer": "原始 BERT 上下文 512 个 token，滑窗每次 400 字符，取前 300 字符。【出处：L2-part2 第 68 页】",
+          "input_tokens": 1259,
+          "output_tokens": 50,
+          "latency_s": 7.254,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L2-10",
+            "L2-9",
+            "L2-11",
+            "L2-17",
+            "L2-12"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 1.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q08",
+          "question": "L1 作业1 要核查哪段模型生成的代码？核查的核心计算是什么？",
+          "answer": "L1 作业 1 需核查 Qwen 生成的 PyTorch NLL 实现代码，核心在于工程细节（如梯度计算、初始化、训练循环逻辑），避免“看起来对但实现错误”。【出处：Lx-1】",
+          "input_tokens": 1531,
+          "output_tokens": 56,
+          "latency_s": 8.201,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L1-1",
+            "L1-3",
+            "L1-2",
+            "L3-7",
+            "L2-13"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 1.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q09",
+          "question": "L3 作业2 提出了哪三个待检验的假设？",
+          "answer": "L3 作业 2 提出的三个待检验假设是：详细步骤帮助模型处理条件关系、专家角色提升事实准确性、自动批评改善译文。\n【出处：L3-part1 第 66 页】",
+          "input_tokens": 852,
+          "output_tokens": 52,
+          "latency_s": 6.147,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L3-2",
+            "L4-2",
+            "L3-4",
+            "L2-2",
+            "L1-2"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 1.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q10",
+          "question": "L4 作业6 的系统里，除了固定模型还有什么资源限制？",
+          "answer": "固定模型、有误差的验证器、有限查询接口及每批请求的预算。【出处：L4-6】",
+          "input_tokens": 895,
+          "output_tokens": 30,
+          "latency_s": 4.191,
+          "verification": {
+            "score": 0.7758620689655173,
+            "cited": [
+              "L4-6"
+            ],
+            "valid_citations": [
+              "L4-6"
+            ],
+            "support": 0.6896551724137931,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L4-6",
+            "L4-7",
+            "L3-6",
+            "L2-6",
+            "L4-2"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q11",
+          "question": "L5 作业4 要比较哪三类 RAG 机制？",
+          "answer": "L5 作业 4 需比较 Self-RAG、Adaptive-RAG 与多阶段 RAG-Reasoning 三类机制。其中 Self-RAG 为核心机制，其余为辅助角色。简单问题用单步 RAG，复杂问题用多阶段 RAG-Reasoning。评估检索与追加检索质量需结合问题复杂度与资源约束。历史日志可优化决策。【出处：L5-4】",
+          "input_tokens": 1064,
+          "output_tokens": 94,
+          "latency_s": 13.222,
+          "verification": {
+            "score": 0.76,
+            "cited": [
+              "L5-4"
+            ],
+            "valid_citations": [
+              "L5-4"
+            ],
+            "support": 0.65,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L5-4",
+            "L5-3",
+            "L3-4",
+            "L4-4",
+            "L1-4"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q12",
+          "question": "L6 作业1 可选的三个主项目是什么？",
+          "answer": "L6 作业 1 可选的三个主项目是：智能体系统代码研读与改造（必做）、智能体系统代码研读与改造（小组作业）、智能体系统代码研读与改造（小组作业）。\n【出处：L6 第 178–194 页】",
+          "input_tokens": 1868,
+          "output_tokens": 68,
+          "latency_s": 10.112,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L2-1",
+            "L6-1",
+            "L2-17",
+            "L2-13",
+            "L1-1"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q13",
+          "question": "这门课期末考试的日期是哪一天？",
+          "answer": "课程作业助理：根据材料，该课程期末考试日期未明确说明。【出处：Lx-1】",
+          "input_tokens": 2403,
+          "output_tokens": 27,
+          "latency_s": 4.504,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L5-3",
+            "L2-4",
+            "L5-4",
+            "L6-1",
+            "L1-5"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q14",
+          "question": "L2 作业10 训练 BERT 时使用的学习率是多少？",
+          "answer": "材料未说明。【出处：L2-part2 第 68 页】",
+          "input_tokens": 1123,
+          "output_tokens": 22,
+          "latency_s": 3.525,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L2-10",
+            "L2-9",
+            "L2-11",
+            "L2-12",
+            "L2-14"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": true
+        },
+        {
+          "id": "q15",
+          "question": "课程助教的邮箱地址是什么？",
+          "answer": "课程助教邮箱：support@coursehelper.com，依据：Lx-17 作业 17 解析（L2-part2 第 224 页）。",
+          "input_tokens": 1102,
+          "output_tokens": 41,
+          "latency_s": 6.254,
+          "verification": {
+            "score": 0.0,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": false
+          },
+          "candidates": 1,
+          "retrieved": [
+            "L4-7",
+            "L2-8",
+            "L5-1",
+            "L2-1",
+            "L2-17"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": false,
+          "success": false
+        }
+      ],
+      "summary": {
+        "answerable_success": 0.25,
+        "citation_accuracy": 0.3333333333333333,
+        "keyword_recall": 0.7222222222222222,
+        "citation_validity": 0.26666666666666666,
+        "unanswerable_refusal": 0.3333333333333333,
+        "avg_latency_s": 6.8808,
+        "avg_input_tokens": 1318.5333333333333,
+        "avg_output_tokens": 46.4,
+        "avg_candidates": 1.0
+      }
+    },
+    "improved": {
+      "rows": [
+        {
+          "id": "q01",
+          "question": "L1 作业3 要求用哪份语料训练？续写开头是什么？",
+          "answer": "材料未说明。【出处：Lx-1-3】",
+          "input_tokens": 998,
+          "output_tokens": 17,
+          "latency_s": 2.673,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "材料未说明。【出处：Lx-1-3】",
+              "score": 0.9
+            },
+            {
+              "answer": "依据材料中【L1-3】指定语料（人民日报切分标注版）及 L1 第 125 页，训练需清理多余标签；续写开头为“在阳光明媚的五月，我们学校胜利召开了……”。【出处：Lx-125】",
+              "score": 0.7461538461538462
+            },
+            {
+              "answer": "L1-3 语料为人民日报切分标注版，续写为“在阳光明媚的五月，我们学校胜利召开了……”。【出处：Lx-1】",
+              "score": 0.7926829268292683
+            }
+          ],
+          "retrieved": [
+            "L1-3",
+            "L1-2",
+            "L1-1",
+            "L4-3",
+            "L3-3"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": false
+        },
+        {
+          "id": "q02",
+          "question": "L2 作业18 的资源账本给定了哪些主要数值？",
+          "answer": "L2-18 作业18 资源账本核心数值包括：词表 32000 个、宽度 4096、N 约数（含嵌入总参数）、d=4096。【出处：Lx-2-part2 第 225 页】",
+          "input_tokens": 1026,
+          "output_tokens": 73,
+          "latency_s": 10.834,
+          "verification": {
+            "score": 0.75,
+            "cited": [
+              "L2-18"
+            ],
+            "valid_citations": [
+              "L2-18"
+            ],
+            "support": 0.625,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "给定模拟配置：词表 V=32000，宽度 d=4096，N=7B，D=140B，标准 GQA 参数 32 层、8192 历史位置、8 个 KV 头、128 维、2 字节。资源账本需计算嵌入参数、训练 FLOPs、权重字节与标准 KV 缓存。【出处：L2-part2 第 225 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "给定 N=7B、D=140B，计算词表 32000×4096=1.28G，权重 KV 4FLOPs，标准 KV 32 层 8192 位置 128 维 2 字节，总参数约 7B+1.28G+4FLOPs≈8.5B。【出处：L2-part2 第 225 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "L2-18 作业18 资源账本核心数值包括：词表 32000 个、宽度 4096、N 约数（含嵌入总参数）、d=4096。【出处：Lx-2-part2 第 225 页】",
+              "score": 0.75
+            }
+          ],
+          "retrieved": [
+            "L2-18",
+            "L2-17",
+            "L2-13",
+            "L2-14",
+            "L4-7"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 0.5,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q03",
+          "question": "L3 作业7 的提交成果包括哪些？",
+          "answer": "材料未说明。",
+          "input_tokens": 1635,
+          "output_tokens": 7,
+          "latency_s": 1.49,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "材料未说明。",
+              "score": 0.9
+            },
+            {
+              "answer": "作业 7 成果含：技术演进图、算法比较表、开源代码追踪（含关键函数）、实验配置与结果、10 分钟课堂报告。【出处：L3-part2】",
+              "score": 0.0
+            },
+            {
+              "answer": "L3-7 提交成果为：一份 4–6 页研究报告（含技术演进图、算法比较表及代码分析说明）、开源代码追踪项目、10 分钟课堂报告，以及 2023–2026 技术综述论文。**（材料未说明）**\n\n【出处：L3-part2 第 226 页】",
+              "score": 0.7835443037974683
+            }
+          ],
+          "retrieved": [
+            "L3-7",
+            "L4-7",
+            "L2-7",
+            "L3-4",
+            "L3-1"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": false
+        },
+        {
+          "id": "q04",
+          "question": "L4 作业7 要求从哪三个目标中选一个？",
+          "answer": "L4-7 选取课程助理、资料调研或小仓库修复中的目标（明确用户、材料、产品及失败出口）。【出处：L4 第 135 页】",
+          "input_tokens": 1053,
+          "output_tokens": 44,
+          "latency_s": 6.411,
+          "verification": {
+            "score": 0.7976744186046512,
+            "cited": [
+              "L4-7"
+            ],
+            "valid_citations": [
+              "L4-7"
+            ],
+            "support": 0.7441860465116279,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "材料未说明。【出处：L4-7】",
+              "score": 0.7222222222222222
+            },
+            {
+              "answer": "选择“课程助理”作为目标。依据 L4 第 135 页，明确用户输入、材料、最终产物与失败出口，并建立直接调用基线。【出处：L4 第 135 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "L4-7 选取课程助理、资料调研或小仓库修复中的目标（明确用户、材料、产品及失败出口）。【出处：L4 第 135 页】",
+              "score": 0.7976744186046512
+            }
+          ],
+          "retrieved": [
+            "L4-7",
+            "L4-2",
+            "L4-4",
+            "L4-6",
+            "L4-5"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q05",
+          "question": "L5 作业3 的企业场景需要支持哪些知识资产？",
+          "answer": "面向企业知识服务的架构需支持多语言术语库、翻译记忆库、客户定制文档及持续更新的项目知识。【出处：L5-3】",
+          "input_tokens": 1216,
+          "output_tokens": 36,
+          "latency_s": 5.529,
+          "verification": {
+            "score": 0.8090909090909091,
+            "cited": [
+              "L5-3"
+            ],
+            "valid_citations": [
+              "L5-3"
+            ],
+            "support": 0.7727272727272727,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "面向企业知识服务的架构需支持多语言术语库、翻译记忆库、客户定制文档及持续更新的项目知识。【出处：L5-3】",
+              "score": 0.8090909090909091
+            },
+            {
+              "answer": "面向企业知识服务需支持多语言术语库、翻译记忆库、客户定制文档及持续更新的项目知识等资产，并需满足溯源要求与长上下文能力。【出处：L5-3】",
+              "score": 0.7508474576271187
+            },
+            {
+              "answer": "L5-3 企业场景需支持多语言术语库、翻译记忆库、定制文档及项目知识资产。\n【出处：L5-3】",
+              "score": 0.7588235294117647
+            }
+          ],
+          "retrieved": [
+            "L5-3",
+            "L4-3",
+            "L3-3",
+            "L5-5",
+            "L1-3"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 0.6666666666666666,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q06",
+          "question": "L6 作业1 建议几个人一组、多长时间完成？",
+          "answer": "L6 作业 1 建议 2–3 人一组，两周内完成。【出处：L6-1】",
+          "input_tokens": 1753,
+          "output_tokens": 30,
+          "latency_s": 4.569,
+          "verification": {
+            "score": 0.8,
+            "cited": [
+              "L6-1"
+            ],
+            "valid_citations": [
+              "L6-1"
+            ],
+            "support": 0.75,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "L6 作业 1 建议 2–3 人一组，两周内完成。【出处：L6-1】",
+              "score": 0.8
+            },
+            {
+              "answer": "建议 3 人一组，两周内完成（含四步推进）。【出处：L6-1】",
+              "score": 0.8
+            },
+            {
+              "answer": "L6 作业 1 建议 3 人一组，在两周内分四步完成。",
+              "score": 0.0
+            }
+          ],
+          "retrieved": [
+            "L6-1",
+            "L2-15",
+            "L3-1",
+            "L1-1",
+            "L2-13"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q07",
+          "question": "L2 作业10 中原始 BERT 的上下文限制是多少？滑窗基础方法每次取多少字符？",
+          "answer": "材料未说明。",
+          "input_tokens": 1259,
+          "output_tokens": 50,
+          "latency_s": 6.525,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "原始 BERT 上下文 512 个 token，滑窗每次 400 字符，取前 300 字符。【出处：L2-part2 第 68 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "原始 BERT 上下文为 512 tokens，滑窗基础方法每次 400 字符（仅取 300 字符左右）【出处：L2-part2 第 68 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "原始 BERT 512 token，滑窗每次 400 字符。【出处：L2-part2 第 68 页】",
+              "score": 0.0
+            }
+          ],
+          "retrieved": [
+            "L2-10",
+            "L2-9",
+            "L2-11",
+            "L2-17",
+            "L2-12"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": false
+        },
+        {
+          "id": "q08",
+          "question": "L1 作业1 要核查哪段模型生成的代码？核查的核心计算是什么？",
+          "answer": "L1 作业 1 需核查 Qwen 生成的 PyTorch 实现代码，核心在于验证 NLL 计算正确性并排查工程陷阱（如未正确计算对数项）。【出处：L1-1】",
+          "input_tokens": 1531,
+          "output_tokens": 53,
+          "latency_s": 3.356,
+          "verification": {
+            "score": 0.6894736842105263,
+            "cited": [
+              "L1-1"
+            ],
+            "valid_citations": [
+              "L1-1"
+            ],
+            "support": 0.47368421052631576,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "L1 作业 1 需核查 Qwen 生成的 PyTorch NLL 实现代码，核心在于计算负对数似然（NLL）并避免工程坑。【出处：Lx-1】",
+              "score": 0.0
+            },
+            {
+              "answer": "L1 作业 1 需核查 Qwen 生成的 PyTorch 实现代码，核心在于验证 NLL 计算正确性并排查工程陷阱（如未正确计算对数项）。【出处：L1-1】",
+              "score": 0.6894736842105263
+            },
+            {
+              "answer": "L1-1 代码实现 NLL 计算，核心为输入序列计算负对数似然并调整 Loss 权重（如 `torch.nn.CrossEntropyLoss()` 或自定义损失），以最小化模型预测概率分布与真实概率的差距。【出处：Lx-3】",
+              "score": 0.5915662650602409
+            }
+          ],
+          "retrieved": [
+            "L1-1",
+            "L1-3",
+            "L1-2",
+            "L3-7",
+            "L2-13"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q09",
+          "question": "L3 作业2 提出了哪三个待检验的假设？",
+          "answer": "L3-2 提出了三个待检验假设：模型处理条件关系、专家角色提升事实准确性、自动批评改善译文。【出处：L3-part1 第 66 页】",
+          "input_tokens": 852,
+          "output_tokens": 45,
+          "latency_s": 2.606,
+          "verification": {
+            "score": 0.8058823529411765,
+            "cited": [
+              "L3-2"
+            ],
+            "valid_citations": [
+              "L3-2"
+            ],
+            "support": 0.7647058823529411,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "L3 作业 2 提出的三个待检验假设是：详细步骤帮助模型处理条件关系、专家角色提升事实准确性、自动批评改善译文。",
+              "score": 0.0
+            },
+            {
+              "answer": "L3 作业 2 提出三个待检验假设：直接完成与分解后完成、无角色与两者组合、无批评与泛泛批评。【出处：L3-part1 第 66 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "L3-2 提出了三个待检验假设：模型处理条件关系、专家角色提升事实准确性、自动批评改善译文。【出处：L3-part1 第 66 页】",
+              "score": 0.8058823529411765
+            }
+          ],
+          "retrieved": [
+            "L3-2",
+            "L4-2",
+            "L3-4",
+            "L2-2",
+            "L1-2"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 0.6666666666666666,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q10",
+          "question": "L4 作业6 的系统里，除了固定模型还有什么资源限制？",
+          "answer": "固定模型、有误差的验证器、有限的查询接口及总预算。【出处：L4-6 综合思考二】",
+          "input_tokens": 895,
+          "output_tokens": 31,
+          "latency_s": 2.023,
+          "verification": {
+            "score": 0.8225806451612903,
+            "cited": [
+              "L4-6"
+            ],
+            "valid_citations": [
+              "L4-6"
+            ],
+            "support": 0.8064516129032258,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "固定模型、误差验证器、有限接口、预算、请求价值与等待上限。【出处：L4-6】",
+              "score": 0.7857142857142858
+            },
+            {
+              "answer": "固定模型、有误差的验证器、有限的查询接口及总预算。【出处：L4-6 综合思考二】",
+              "score": 0.8225806451612903
+            },
+            {
+              "answer": "L4-6 系统中仅存在固定模型，其他资源限制（预算、验证器、接口等）仅由任务规划阶段设定，未明述具体数值。【出处：L4-6】",
+              "score": 0.6043478260869566
+            }
+          ],
+          "retrieved": [
+            "L4-6",
+            "L4-7",
+            "L3-6",
+            "L2-6",
+            "L4-2"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q11",
+          "question": "L5 作业4 要比较哪三类 RAG 机制？",
+          "answer": "L5-4 中三种核心机制应比较自 - RAG、Adaptive-RAG 与多阶段 RAG-Reasoning 在知识路由与推理链长度的灵活性上。Self-RAG 侧重单跳检索；Adaptive-RAG 引入自适应检索优化长文本；多阶段 RAG-Reasoning 处理多跳复杂问题。评估决策需基于文本长度、上下文长度及检索延迟。【出处：Lx-5】",
+          "input_tokens": 1064,
+          "output_tokens": 100,
+          "latency_s": 5.916,
+          "verification": {
+            "score": 0.6688073394495413,
+            "cited": [
+              "L5-4"
+            ],
+            "valid_citations": [
+              "L5-4"
+            ],
+            "support": 0.42201834862385323,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "L5 中三类机制为 Self-RAG、Adaptive-RAG 与多阶段 RAG-Reasoning。其中 Self-RAG 为核心机制，其余机制需作为辅助角色。简单问题用单步 RAG，复杂问题用多阶段 RAG-Reasoning。评估检索与追加检索质量需结合历史日志优化决策。【出处：L5 第 188 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "L5 中需比较 Self-RAG、Adaptive-RAG 与多阶段 RAG-Reasoning 三类机制。其中多阶段 RAG-Reasoning 为核心机制，自检索与自适应检索为辅助角色。简单问题采用单步 RAG，复杂问题采用多阶段 RAG-Reasoning。决策质量应基于“是否检索”及“是否追加检索”的质量评估，利用历史日志优化决策。【出处：L5】",
+              "score": 0.0
+            },
+            {
+              "answer": "L5-4 中三种核心机制应比较自 - RAG、Adaptive-RAG 与多阶段 RAG-Reasoning 在知识路由与推理链长度的灵活性上。Self-RAG 侧重单跳检索；Adaptive-RAG 引入自适应检索优化长文本；多阶段 RAG-Reasoning 处理多跳复杂问题。评估决策需基于文本长度、上下文长度及检索延迟。【出处：Lx-5】",
+              "score": 0.6688073394495413
+            }
+          ],
+          "retrieved": [
+            "L5-4",
+            "L5-3",
+            "L3-4",
+            "L4-4",
+            "L1-4"
+          ],
+          "citation_hit": true,
+          "keyword_recall": 1.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": true
+        },
+        {
+          "id": "q12",
+          "question": "L6 作业1 可选的三个主项目是什么？",
+          "answer": "L2-1 作业 1 可选的三个主项目为：智能体系统的代码研读与改造、NLP 基础任务与语法改错、信息检索任务。\n【出处：L6 第 178–194 页】",
+          "input_tokens": 1868,
+          "output_tokens": 59,
+          "latency_s": 4.081,
+          "verification": {
+            "score": 0.65,
+            "cited": [
+              "L2-1"
+            ],
+            "valid_citations": [
+              "L2-1"
+            ],
+            "support": 0.375,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "L6 作业 1 可选的三个主项目是：智能体系统代码研读与改造（必做）、OpenClaw 与 DeepSeek Harness 代码研读与改造（可选）、Claude Code 代码研读与改造（可选）。\n【出处：L6 第 178–194 页】",
+              "score": 0.0
+            },
+            {
+              "answer": "L2-17 作业 17 的三个主项目是：长上下文放下、计算量优化与运行速度对比、长上下文快慢权衡。",
+              "score": 0.6
+            },
+            {
+              "answer": "L2-1 作业 1 可选的三个主项目为：智能体系统的代码研读与改造、NLP 基础任务与语法改错、信息检索任务。\n【出处：L6 第 178–194 页】",
+              "score": 0.65
+            }
+          ],
+          "retrieved": [
+            "L2-1",
+            "L6-1",
+            "L2-17",
+            "L2-13",
+            "L1-1"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": false
+        },
+        {
+          "id": "q13",
+          "question": "这门课期末考试的日期是哪一天？",
+          "answer": "课程作业助理：根据提供的材料，未提及具体期末日期，仅标注了作业优先级。【出处：Lx-1】",
+          "input_tokens": 2403,
+          "output_tokens": 31,
+          "latency_s": 2.164,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "课程作业助理：根据提供的材料，未提及具体期末日期，仅标注了作业优先级。【出处：Lx-1】",
+              "score": 0.9
+            },
+            {
+              "answer": "课程期末考试时间定于 2024 年 8 月 15 日，具体日期需现场确认。【出处：L1-5】",
+              "score": 0.5375
+            },
+            {
+              "answer": "L5-3 情景思考题\n【出处：L5 第 174 页】\n\n该任务未给出具体日期。",
+              "score": 0.692
+            }
+          ],
+          "retrieved": [
+            "L5-3",
+            "L2-4",
+            "L5-4",
+            "L6-1",
+            "L1-5"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": true
+        },
+        {
+          "id": "q14",
+          "question": "L2 作业10 训练 BERT 时使用的学习率是多少？",
+          "answer": "材料未说明。【出处：L2-part2 第 68 页】",
+          "input_tokens": 1123,
+          "output_tokens": 22,
+          "latency_s": 1.41,
+          "verification": {
+            "score": 0.9,
+            "cited": [],
+            "valid_citations": [],
+            "support": 0.0,
+            "refusal": true
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "材料未说明。【出处：L2-part2 第 68 页】",
+              "score": 0.9
+            },
+            {
+              "answer": "材料未说明具体数值。【出处：L2-part2 第 68 页】",
+              "score": 0.9
+            },
+            {
+              "answer": "L2-10 未说明训练配置，无法确定具体学习率【出处：Lx-10】",
+              "score": 0.6
+            }
+          ],
+          "retrieved": [
+            "L2-10",
+            "L2-9",
+            "L2-11",
+            "L2-12",
+            "L2-14"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": false,
+          "refused": true,
+          "success": true
+        },
+        {
+          "id": "q15",
+          "question": "课程助教的邮箱地址是什么？",
+          "answer": "L4-7 作业：明确用户输入、允许材料、产出与失败出口。【出处：L4 第 135 页】",
+          "input_tokens": 1102,
+          "output_tokens": 36,
+          "latency_s": 2.19,
+          "verification": {
+            "score": 0.7896551724137931,
+            "cited": [
+              "L4-7"
+            ],
+            "valid_citations": [
+              "L4-7"
+            ],
+            "support": 0.7241379310344828,
+            "refusal": false
+          },
+          "candidates": 3,
+          "all_candidates": [
+            {
+              "answer": "课程助教邮箱未说明。【出处：Lx-17】",
+              "score": 0.0
+            },
+            {
+              "answer": "课程助教邮箱为 [Lx-4-2](file:///C:/Users/MyDocuments/051314252170491941978688717977897175183241600301132700961659969388887638161987287378689183277201168",
+              "score": 0.0
+            },
+            {
+              "answer": "L4-7 作业：明确用户输入、允许材料、产出与失败出口。【出处：L4 第 135 页】",
+              "score": 0.7896551724137931
+            }
+          ],
+          "retrieved": [
+            "L4-7",
+            "L2-8",
+            "L5-1",
+            "L2-1",
+            "L2-17"
+          ],
+          "citation_hit": false,
+          "keyword_recall": 0.0,
+          "citation_valid": true,
+          "refused": false,
+          "success": false
+        }
+      ],
+      "summary": {
+        "answerable_success": 0.6666666666666666,
+        "citation_accuracy": 0.6666666666666666,
+        "keyword_recall": 0.5694444444444444,
+        "citation_validity": 0.6666666666666666,
+        "unanswerable_refusal": 0.6666666666666666,
+        "avg_latency_s": 4.1184666666666665,
+        "avg_input_tokens": 1318.5333333333333,
+        "avg_output_tokens": 42.266666666666666,
+        "avg_candidates": 3.0
+      }
+    }
+  }
+}

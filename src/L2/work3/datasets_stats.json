@@ -1,0 +1,11 @@
+{
+  "source": "data/rmrb1998_clean/char/1998-01.jsonl",
+  "rows": 19312,
+  "rows_after_filter": 14324,
+  "splits": {
+    "train": 12891,
+    "test": 1433
+  },
+  "mean_chars": 94.91823736536868,
+  "max_chars": 1019
+}

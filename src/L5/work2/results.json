@@ -1,0 +1,359 @@
+[
+  {
+    "name": "tfidf-char-2-4",
+    "recall@1": 0.8333333333333334,
+    "recall@3": 0.9166666666666666,
+    "recall@5": 0.9166666666666666,
+    "mrr": 0.875,
+    "rows": [
+      {
+        "id": "q01",
+        "gold": "L1-3",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q02",
+        "gold": "L2-18",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q03",
+        "gold": "L3-7",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q04",
+        "gold": "L4-7",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q05",
+        "gold": "L5-3",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q06",
+        "gold": "L6-1",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q07",
+        "gold": "L2-10",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q08",
+        "gold": "L1-1",
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "rank": 2
+      },
+      {
+        "id": "q09",
+        "gold": "L3-2",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q10",
+        "gold": "L4-6",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q11",
+        "gold": "L5-4",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q12",
+        "gold": "L6-1",
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "rank": null
+      }
+    ]
+  },
+  {
+    "name": "bge-m3",
+    "recall@1": 0.6666666666666666,
+    "recall@3": 0.9166666666666666,
+    "recall@5": 0.9166666666666666,
+    "mrr": 0.7916666666666666,
+    "rows": [
+      {
+        "id": "q01",
+        "gold": "L1-3",
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "rank": 2
+      },
+      {
+        "id": "q02",
+        "gold": "L2-18",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q03",
+        "gold": "L3-7",
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "rank": 2
+      },
+      {
+        "id": "q04",
+        "gold": "L4-7",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q05",
+        "gold": "L5-3",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q06",
+        "gold": "L6-1",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q07",
+        "gold": "L2-10",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q08",
+        "gold": "L1-1",
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "rank": null
+      },
+      {
+        "id": "q09",
+        "gold": "L3-2",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q10",
+        "gold": "L4-6",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q11",
+        "gold": "L5-4",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q12",
+        "gold": "L6-1",
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "rank": 2
+      }
+    ],
+    "load_seconds": 2.4,
+    "encode_seconds": 23.878,
+    "dimension": 1024
+  },
+  {
+    "name": "qwen3-embedding-0.6b",
+    "recall@1": 0.5833333333333334,
+    "recall@3": 0.6666666666666666,
+    "recall@5": 0.8333333333333334,
+    "mrr": 0.6486111111111111,
+    "rows": [
+      {
+        "id": "q01",
+        "gold": "L1-3",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q02",
+        "gold": "L2-18",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q03",
+        "gold": "L3-7",
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "rank": null
+      },
+      {
+        "id": "q04",
+        "gold": "L4-7",
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.3333333333333333,
+        "rank": 3
+      },
+      {
+        "id": "q05",
+        "gold": "L5-3",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q06",
+        "gold": "L6-1",
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "rank": 4
+      },
+      {
+        "id": "q07",
+        "gold": "L2-10",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q08",
+        "gold": "L1-1",
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "mrr": 0.2,
+        "rank": 5
+      },
+      {
+        "id": "q09",
+        "gold": "L3-2",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q10",
+        "gold": "L4-6",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q11",
+        "gold": "L5-4",
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "rank": 1
+      },
+      {
+        "id": "q12",
+        "gold": "L6-1",
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "rank": null
+      }
+    ],
+    "load_seconds": 1.62,
+    "encode_seconds": 38.586,
+    "dimension": 1024
+  }
+]

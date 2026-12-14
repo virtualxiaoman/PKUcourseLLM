@@ -1,0 +1,62 @@
+[
+  {
+    "name": "toy_distribution",
+    "manual_nll": 0.2231435477733612,
+    "qwen_style_sum": 0.2231435477733612,
+    "cross_entropy_mean": 0.2231435477733612,
+    "cross_entropy_sum": 0.2231435477733612,
+    "perplexity": 1.25
+  },
+  {
+    "name": "reduction",
+    "num_tokens": 8,
+    "manual_sum": 15.130061149597168,
+    "manual_mean": 1.891257643699646,
+    "ratio_sum_over_mean": 8.0,
+    "qwen_style_sum": 15.130061149597168,
+    "cross_entropy_default_mean": 1.8912575244903564
+  },
+  {
+    "name": "shift_leakage",
+    "no_shift_loss": 0.00018162865308113396,
+    "shifted_loss": 10.000182151794434,
+    "note": "模型被构造成完美复制当前 token；no_shift 接近 0，shifted 才是真实下一词预测。"
+  },
+  {
+    "name": "padding",
+    "valid_tokens": 6,
+    "all_positions": 8,
+    "correct_mean_ignore_pad": 1.7361844778060913,
+    "naive_mean_including_pad": 1.709537148475647,
+    "gather_with_minus100_error": "index -100 is out of bounds for dimension 2 with size 5",
+    "cross_entropy_ignore_index": 1.7361844778060913
+  },
+  {
+    "name": "squeeze_shape",
+    "per_token_shape": [
+      3,
+      1
+    ],
+    "squeezed_shape": [
+      3
+    ],
+    "sum_after_squeeze": 6.68762731552124,
+    "note": "squeeze() 不是 squeeze(-1)；T=1 且 B>1 时逐样本结构被压平。"
+  },
+  {
+    "name": "numerical_stability",
+    "log_softmax": [
+      [
+        0.0,
+        -2000.0
+      ]
+    ],
+    "log_of_softmax": [
+      [
+        0.0,
+        -Infinity
+      ]
+    ],
+    "note": "log(softmax) 在第二类上得到 -inf；log_softmax 得到 -2000，仍可计算 NLL。"
+  }
+]

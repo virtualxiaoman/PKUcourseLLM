@@ -1,0 +1,34 @@
+npm notice run pi-monorepo@0.0.3 npx
+npm notice run vitest --run test/length-continuation.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Users/Administrator/Desktop/pku/course/大语言模型与应用实践/third_party/pi/packages/agent[39m
+
+[33m[39m[31mx[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/length-continuation.test.ts[2m > [22mlength truncation without tool calls[2m > [22mcontinues once instead of ending silently
+[31m[1mAssertionError[22m: expected 1 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m test/length-continuation.test.ts:[2m99:17[22m[39m
+    [90m 97|[39m    .map((m) => m.content.map((block) => (block.type === "text" ? block…
+    [90m 98|[39m
+    [90m 99|[39m   [34mexpect[39m(calls)[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m100|[39m   [34mexpect[39m(assistantTexts)[33m.[39m[34mtoEqual[39m([[32m"part one"[39m[33m,[39m [32m"part two"[39m])[33m;[39m
+    [90m101|[39m   [34mexpect[39m(
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 20:45:50
+[2m   Duration [22m 652ms[2m (transform 361ms, setup 0ms, import 447ms, tests 6ms, environment 0ms)[22m
+

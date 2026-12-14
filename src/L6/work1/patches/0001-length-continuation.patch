@@ -1,0 +1,148 @@
+diff --git a/packages/agent/src/agent-loop.ts b/packages/agent/src/agent-loop.ts
+index 24497b2..43174e7 100644
+--- a/packages/agent/src/agent-loop.ts
++++ b/packages/agent/src/agent-loop.ts
+@@ -187,6 +187,7 @@ async function runLoop(
+ 	// Outer loop: continues when queued follow-up messages arrive after agent would stop
+ 	while (true) {
+ 		let hasMoreToolCalls = true;
++		let lengthContinuationUsed = false;
+ 
+ 		// Inner loop: process tool calls and steering messages
+ 		while (hasMoreToolCalls || pendingMessages.length > 0) {
+@@ -284,6 +285,22 @@ async function runLoop(
+ 					currentContext.messages.push(result);
+ 					newMessages.push(result);
+ 				}
++			} else if (message.stopReason === "length" && !lengthContinuationUsed) {
++				// A text-only response can also be cut off by the output token limit. Without
++				// this branch the loop treats the partial answer as a completed turn and ends
++				// silently; ask the model once to continue from the cut point.
++				lengthContinuationUsed = true;
++				const continuation: AgentMessage = {
++					role: "user",
++					content:
++						"The previous response was truncated by the output token limit. Continue exactly where it stopped; do not repeat the beginning.",
++					timestamp: Date.now(),
++				};
++				await emit({ type: "message_start", message: continuation });
++				await emit({ type: "message_end", message: continuation });
++				currentContext.messages.push(continuation);
++				newMessages.push(continuation);
++				hasMoreToolCalls = true;
+ 			}
+ 
+ 			lastCompletedTurn = {
+diff --git a/packages/agent/test/length-continuation.test.ts b/packages/agent/test/length-continuation.test.ts
+new file mode 100644
+index 0000000..e4ada34
+--- /dev/null
++++ b/packages/agent/test/length-continuation.test.ts
+@@ -0,0 +1,107 @@
++import {
++	type AssistantMessage,
++	createAssistantMessageEventStream,
++	type Message,
++	type Model,
++	type UserMessage,
++} from "@earendil-works/pi-ai";
++import { describe, expect, it } from "vitest";
++import { agentLoop } from "../src/agent-loop.ts";
++import type { AgentContext, AgentEvent, AgentLoopConfig, AgentMessage } from "../src/types.ts";
++
++function createUsage() {
++	return {
++		input: 0,
++		output: 0,
++		cacheRead: 0,
++		cacheWrite: 0,
++		totalTokens: 0,
++		cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, total: 0 },
++	};
++}
++
++function createModel(): Model<"openai-responses"> {
++	return {
++		id: "mock",
++		name: "mock",
++		api: "openai-responses",
++		provider: "openai",
++		baseUrl: "https://example.invalid",
++		reasoning: false,
++		input: ["text"],
++		cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
++		contextWindow: 8192,
++		maxTokens: 2048,
++	};
++}
++
++function assistantMessage(
++	content: AssistantMessage["content"],
++	stopReason: AssistantMessage["stopReason"],
++): AssistantMessage {
++	return {
++		role: "assistant",
++		content,
++		api: "openai-responses",
++		provider: "openai",
++		model: "mock",
++		usage: createUsage(),
++		stopReason,
++		timestamp: Date.now(),
++	};
++}
++
++function userMessage(text: string): UserMessage {
++	return { role: "user", content: text, timestamp: Date.now() };
++}
++
++function identityConverter(messages: AgentMessage[]): Message[] {
++	return messages.filter(
++		(m) => m.role === "system" || m.role === "user" || m.role === "assistant" || m.role === "toolResult",
++	) as Message[];
++}
++
++describe("length truncation without tool calls", () => {
++	it("continues once instead of ending silently", async () => {
++		let calls = 0;
++		const context: AgentContext = { messages: [], tools: [] };
++		const config: AgentLoopConfig = { model: createModel(), convertToLlm: identityConverter };
++
++		const stream = agentLoop([userMessage("write a long answer")], context, config, undefined, () => {
++			const mock = createAssistantMessageEventStream();
++			queueMicrotask(() => {
++				if (calls === 0) {
++					mock.push({
++						type: "done",
++						reason: "length",
++						message: assistantMessage([{ type: "text", text: "part one" }], "length"),
++					});
++				} else {
++					mock.push({
++						type: "done",
++						reason: "stop",
++						message: assistantMessage([{ type: "text", text: "part two" }], "stop"),
++					});
++				}
++				calls++;
++			});
++			return mock;
++		});
++
++		const events: AgentEvent[] = [];
++		for await (const event of stream) events.push(event);
++		const messages = await stream.result();
++
++		const assistantTexts = messages
++			.filter((m): m is AssistantMessage => m.role === "assistant")
++			.map((m) => m.content.map((block) => (block.type === "text" ? block.text : "")).join(""));
++
++		expect(calls).toBe(2);
++		expect(assistantTexts).toEqual(["part one", "part two"]);
++		expect(
++			messages.some(
++				(m) => m.role === "user" && typeof m.content === "string" && m.content.includes("truncated"),
++			),
++		).toBe(true);
++	});
++});

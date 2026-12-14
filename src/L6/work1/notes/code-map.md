@@ -1,0 +1,45 @@
+# L6 作业1：代码路径与机制笔记
+
+## 仓库与版本
+
+| 项目 | 仓库 | 固定版本 | 稀疏目录 |
+|---|---|---|---|
+| Pi（主项目） | github.com/earendil-works/pi | v1.6.0 / faac585 | `packages/agent`、`packages/coding-agent`、`packages/ai`、`packages/telemetry`、`packages/schema` |
+| OpenClaw（对读） | github.com/openclaw/openclaw | v2026.11.7 / e31bbf0 | `src/cron`、`src/gateway`、`src/daemon`、`src/agents`、`src/flows`、`src/decisions`、`src/cli`、`packages/agent-core`、`packages/llm-core`、`docs`、`test` |
+| DeepSeek Harness（对读） | github.com/deepseek-ai/deepseek-harness | dsh-v0.2.3-alpha.2 / 4b399c3 | `packages/core`、`packages/session`、`packages/jobs`、`packages/schedule`、`packages/context`、`packages/boot`、`packages/llm`、`packages/api`、`docs` |
+
+## Pi：小内核 + 事件流
+
+- `packages/agent/src/agent-loop.ts:47` `agentLoop`，`:111` `runAgentLoop`，`:176` `runLoop`。
+- 正常工具路径：`:267` 过滤 `toolCall`；`:279` 对 `stopReason === "length"` 的调用走 `failToolCallsFromTruncatedMessage`（`:505`），否则 `executeToolCalls`。
+- 现有保护：截断消息里的每个工具调用都返回错误结果，避免用不完整参数执行工具。
+- 缺口：若 `stopReason === "length"` 但消息里**没有工具调用**，循环把部分文本当成完整回合，直接结束，不提示模型续写。
+- 补丁：`agent-loop.ts:190` 增加 `lengthContinuationUsed`；`:288` 增加文本截断分支，注入一次 user 续写消息，并把 `hasMoreToolCalls` 置 true。
+- 关键不变量：不能把续写消息 push 到 `pendingMessages`——turn 结束前它会被 `getSteeringMessages()` 重新赋值覆盖（`:306` 附近），直接写入 `currentContext`/`newMessages` 才稳定。
+
+## OpenClaw：常驻调度 + 去重/状态
+
+- `src/cron/active-jobs.ts:1`：注释明确“跟踪进程内 cron 执行，避免调度器与唤醒路径重复运行”。
+- `active-jobs.ts:35` `bindCronJobAdmittedRun`、`:47` `captureCronJobMessageAuthority`：把一次运行绑定到 exact admission（instanceId/runId）与权限断言；权限变更不能被 retry 或 A→B→A 编辑撤销（`:394`）。
+- `src/cron/completion-status.ts:14` 定义 `succeeded/failed/unknown`；`:17` `resolveCronCompletionStatus` 把执行状态、投递状态与“是否需要投递”合成为完成状态；`:49` 用本次运行被 admit 的投递契约解析。
+- `src/cron/cron-state-contracts.e2e.test.ts:13`：测试“调度执行与持久化 run history 在 reload 后仍然去重”。
+
+## DeepSeek Harness：万物皆插件 + 持久会话
+
+- `packages/core/agent-loop/README.md:12`：fresh/resume agents，驱动 turn/step、流式响应、工具执行与 durable session history；取消保留已交付文本。
+- `:52–53`：`sessionId` / `resumeSessionId`，remount 恢复 materialized history。
+- `:71`：每次 inbox 变更提交一个 `agent/inbox/spliced` 事件，projection 同步折叠；插入、编辑、删除、claim、取消都走同一 splice 坐标。
+- `:112`：fresh creation 与 resume 共用 rollback 保护的初始化，失败保留已恢复的 inbox 与已存事件。
+- `:122`：turn boundary 打开 durable turn，原子 claim pending next-step input；重试复用已提交历史，不重复 assembly/pre-step/user admission。
+- `packages/core/agent-loop/src/agent.ts:124`：loop 是否已追加 initial/resume request anchor；`:669`：resume/compaction 时标记新 series。
+
+## 设计对比
+
+| 维度 | Pi | OpenClaw | DSH |
+|---|---|---|---|
+| 持久化单位 | 进程内事件流 + transcript | cron job/run + 持久化 run history | durable session + inbox event log |
+| 故障处理 | fail-fast：截断工具调用全部报错 | admission/authority + 去重 + completion status | rollback 初始化 + resume + event replay |
+| 恢复能力 | 单次会话内继续 | reload 后仍去重，常驻任务可恢复 | 断点/resume，事件可重放 |
+| 代价 | 内核小，跨进程恢复弱 | 状态机复杂，测试成本高 | 插件/事件模型重，学习曲线高 |
+
+结论：Pi 适合“单次交互内快速失败”，OpenClaw/DSH 适合“跨重启的长期任务”。本次补丁只补 Pi 的局部缺口，不试图把 DSH 的 durable 机制塞进小内核。

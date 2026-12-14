@@ -1,0 +1,1425 @@
+{
+  "summary": {
+    "H1_direct": {
+      "term_rate": 0.7083333333333334,
+      "pattern_rate": 0.7916666666666666,
+      "success_rate": 0.25,
+      "avg_output_tokens": 17.5,
+      "avg_latency_s": 1.35025
+    },
+    "H1_decomposed": {
+      "term_rate": 0.6597222222222222,
+      "pattern_rate": 0.8055555555555555,
+      "success_rate": 0.16666666666666666,
+      "avg_output_tokens": 152.25,
+      "avg_latency_s": 11.289250000000001
+    },
+    "H1_length_control": {
+      "term_rate": 0.7013888888888888,
+      "pattern_rate": 0.75,
+      "success_rate": 0.16666666666666666,
+      "avg_output_tokens": 17.5,
+      "avg_latency_s": 1.3765
+    },
+    "H2_no_role": {
+      "term_rate": 0.7083333333333334,
+      "pattern_rate": 0.7916666666666666,
+      "success_rate": 0.25,
+      "avg_output_tokens": 17.5,
+      "avg_latency_s": 1.36925
+    },
+    "H2_role_only": {
+      "term_rate": 0.6666666666666666,
+      "pattern_rate": 0.75,
+      "success_rate": 0.25,
+      "avg_output_tokens": 17.333333333333332,
+      "avg_latency_s": 1.3981666666666666
+    },
+    "H2_standard_only": {
+      "term_rate": 0.6666666666666666,
+      "pattern_rate": 0.8055555555555555,
+      "success_rate": 0.25,
+      "avg_output_tokens": 17.416666666666668,
+      "avg_latency_s": 1.3267499999999999
+    },
+    "H2_role_standard": {
+      "term_rate": 0.7569444444444445,
+      "pattern_rate": 0.75,
+      "success_rate": 0.4166666666666667,
+      "avg_output_tokens": 17.166666666666668,
+      "avg_latency_s": 1.2755
+    },
+    "H3_no_critique": {
+      "term_rate": 0.7083333333333334,
+      "pattern_rate": 0.7916666666666666,
+      "success_rate": 0.25,
+      "avg_output_tokens": 17.5,
+      "avg_latency_s": 1.3154166666666667
+    },
+    "H3_generic": {
+      "term_rate": 0.5416666666666666,
+      "pattern_rate": 0.625,
+      "success_rate": 0.16666666666666666,
+      "avg_output_tokens": 193.5,
+      "avg_latency_s": 14.314416666666666
+    },
+    "H3_targeted": {
+      "term_rate": 0.6319444444444444,
+      "pattern_rate": 0.9583333333333334,
+      "success_rate": 0.25,
+      "avg_output_tokens": 222.25,
+      "avg_latency_s": 16.859083333333334
+    },
+    "H3_verified": {
+      "term_rate": 0.5555555555555556,
+      "pattern_rate": 0.625,
+      "success_rate": 0.3333333333333333,
+      "avg_output_tokens": 240.0,
+      "avg_latency_s": 18.33225
+    }
+  },
+  "rows": {
+    "H1_direct": [
+      {
+        "answer": "只有经授权的 personnel 方可进入受限区域，但保安人员陪同的维护人员除外。",
+        "input_tokens": 37,
+        "output_tokens": 22,
+        "latency_s": 2.228,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "除非获得书面批准，否则访客不得进入实验室。",
+        "input_tokens": 32,
+        "output_tokens": 14,
+        "latency_s": 1.068,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，且必须全程陪同。",
+        "input_tokens": 38,
+        "output_tokens": 20,
+        "latency_s": 1.576,
+        "rule": 2,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "未经事先授权，办公室内的保密文件不得由工作人员移除。",
+        "input_tokens": 31,
+        "output_tokens": 16,
+        "latency_s": 1.22,
+        "rule": 3,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即离开该建筑，除非是紧急救援人员。",
+        "input_tokens": 33,
+        "output_tokens": 20,
+        "latency_s": 1.354,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。",
+        "input_tokens": 32,
+        "output_tokens": 21,
+        "latency_s": 1.708,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。",
+        "input_tokens": 36,
+        "output_tokens": 15,
+        "latency_s": 1.316,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有货物必须在卸货区进行检查，只有在通过检查并得到批准后才予以接受。",
+        "input_tokens": 30,
+        "output_tokens": 21,
+        "latency_s": 1.424,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "周五前未完成培训的员工将失去系统访问权限。",
+        "input_tokens": 32,
+        "output_tokens": 15,
+        "latency_s": 1.016,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。",
+        "input_tokens": 35,
+        "output_tokens": 20,
+        "latency_s": 1.069,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "仓库内严禁吸烟，包括在休息期间。",
+        "input_tokens": 28,
+        "output_tokens": 13,
+        "latency_s": 0.857,
+        "rule": 10,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "没有停车许可证的车辆将被车主自行拖走。",
+        "input_tokens": 32,
+        "output_tokens": 13,
+        "latency_s": 1.367,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 0.5,
+        "success": false
+      }
+    ],
+    "H1_decomposed": [
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：Only authorized personnel may enter...\n    *   含义：只有经过授权的人员才能进入。\n    *   对应中文：**只有经过授权的人员**\n\n2.  **否定 (Negation)**：\n    *   原文：may enter...\n    *   含义：可以进入。\n    *   对应中文：**可以进入**\n\n3.  **例外 (Exception)**：\n    *   原文：...except maintenance staff accompanied by security.\n    *   含义：除了...之外。\n    *   对应中文：**除了**\n\n4.  **例外中的例外 (Exception of Exception)**：\n    *",
+        "input_tokens": 48,
+        "output_tokens": 160,
+        "latency_s": 10.04,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n| 原句成分 | 中文对应 | 说明 |\n| :--- | :--- | :--- |\n| **条件** | 除非...否则不... | 表示“如果...则...\"的逻辑关系。 |\n| **否定** | 必须 | 表示“不能”、“不允许”的强制性要求。 |\n| **例外** | 除非... | 表示“如果...则...\"的例外情况。 |\n\n### 翻译\n\n**中文：**\n除非获得书面批准，否则访客不得进入实验室。\n\n**英文对照：**\nUnless a supervisor approves the request in writing, visitors must not enter the laboratory.",
+        "input_tokens": 43,
+        "output_tokens": 142,
+        "latency_s": 8.666,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：\"after completing safety training\"\n    *   含义：在获得安全培训之后。\n    *   对应中文：**在获得安全培训之后**。\n\n2.  **否定 (Negation)**：\n    *   原文：\"must be accompanied at all times\"\n    *   含义：必须时刻伴随。\n    *   对应中文：**必须时刻伴随**。\n\n3.  **例外 (Exception)**：\n    *   原文：\"Contractors may access...\"\n    *   含义：承包商可以访问。\n    *   对应中文：**承包商可以访问**。\n\n---\n\n### 翻译\n\n**中文译文：**\n在获得",
+        "input_tokens": 49,
+        "output_tokens": 160,
+        "latency_s": 11.933,
+        "rule": 2,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：`without prior authorization`\n    *   解析：表示“在没有事先授权的情况下”。\n    *   中文对应：在没有事先授权的情况下。\n\n2.  **否定 (Negation)**：\n    *   原文：`Staff are not permitted`\n    *   解析：表示“员工不被允许”。\n    *   中文对应：员工不被允许。\n\n3.  **例外 (Exception)**：\n    *   原文：`confidential documents`\n    *   解析：表示“机密文件”。\n    *   中文对应：机密文件。\n\n---\n\n### 翻译\n\n**员工在没有事先授权的情况下",
+        "input_tokens": 42,
+        "output_tokens": 160,
+        "latency_s": 12.419,
+        "rule": 3,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：`If the alarm sounds`\n    *   中文：如果警报响起\n\n2.  **否定 (Negation)**：\n    *   原文：`all personnel`\n    *   中文：所有人员\n    *   *注：此处“all\"并非否定，而是强调范围；“shall leave\"是命令，不是否定。*\n\n3.  **例外 (Exception)**：\n    *   原文：`except emergency responders`\n    *   中文：除紧急救援人员外\n\n4.  **例外 (Exception)**：\n    *   原文：`emergency responders`\n    *   中文：紧急",
+        "input_tokens": 44,
+        "output_tokens": 160,
+        "latency_s": 13.267,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 0.6666666666666666,
+        "success": false
+      },
+      {
+        "answer": "**句子分析：**\n*   **条件 (Condition)**：Temporary badges 过期后（Temporary badges expire after...）\n*   **否定 (Negation)**：不能（cannot）\n*   **例外 (Exception)**：无需经理批准（without manager approval）\n\n**中文翻译：**\n临时徽章在 24 小时后过期，且不能在没有经理批准的情况下重新续期。",
+        "input_tokens": 43,
+        "output_tokens": 85,
+        "latency_s": 7.33,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：\"Members of the public may view the exhibition free of charge\"\n    *   含义：公众可以免费参观展览。\n    *   条件：公众（Members of the public）可以免费观看。\n\n2.  **否定 (Negation)**：\n    *   原文：\"but photography is prohibited in the gallery\"\n    *   含义：但是，在画廊内摄影是被禁止的。\n    *   否定：摄影（photography）在画廊内是被禁止的（prohibited）。\n\n3.  **例外 (Exception)**：\n    *   原文：\"but photography is prohibited in the gallery\"\n    *   含义",
+        "input_tokens": 47,
+        "output_tokens": 160,
+        "latency_s": 14.664,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：`All deliveries must be inspected at the loading dock before they are accepted.`\n    *   分析：`All` 表示“所有”，`must` 表示“必须”，`before` 表示“在……之前”。\n    *   结论：这是一个**条件状语从句**，表示“所有送货必须在卸货区进行检查，**在**被接受之前”。\n\n2.  **否定 (Negation)**：\n    *   原文：`All`\n    *   分析：`All` 是全称量词，意为“所有”、“全部”。\n    *   结论：这是一个**否定**（全称否定），",
+        "input_tokens": 41,
+        "output_tokens": 160,
+        "latency_s": 10.254,
+        "rule": 7,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：Employees who fail to complete the training by Friday\n    *   解析：表示“如果员工未能在规定时间内完成培训”。\n    *   中文对应：如果员工未能在规定时间前完成培训。\n\n2.  **否定 (Negation)**：\n    *   原文：fail to complete\n    *   解析：表示“未能完成”。\n    *   中文对应：未能完成。\n\n3.  **例外 (Exception)**：\n    *   原文：by Friday\n    *   解析：表示“在周五之前”。\n    *   中文对应：在周五之前。\n\n---\n\n### 翻译\n\n**员工",
+        "input_tokens": 43,
+        "output_tokens": 160,
+        "latency_s": 9.857,
+        "rule": 8,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：`may be shared only with the patient's written consent`\n    *   解析：医疗记录可以仅与患者的“书面同意”共享。\n    *   中文对应：可以仅与患者的“书面同意”共享。\n\n2.  **否定 (Negation)**：\n    *   原文：`unless required by law`\n    *   解析：除非法律要求。\n    *   中文对应：除非法律要求。\n\n3.  **例外 (Exception)**：\n    *   原文：`unless required by law`\n    *   解析：法律要求的例外情况。\n    *   中文对应：",
+        "input_tokens": 46,
+        "output_tokens": 160,
+        "latency_s": 8.728,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n1.  **条件 (Condition)**：\n    *   原文：\"No one\"\n    *   含义：没有人。\n    *   逻辑：这是一个绝对的限制，意味着没有任何人（包括员工、访客等）可以进入或停留。\n\n2.  **否定 (Negation)**：\n    *   原文：\"may\"\n    *   含义：可以。\n    *   逻辑：通过否定 \"may\"，将原本可能允许的行为（吸烟）强制禁止。\n\n3.  **例外 (Exception)**：\n    *   原文：\"including during breaks\"\n    *   含义：包括在休息时间。\n    *   逻辑：这是一个例外情况。虽然规定禁止吸烟，",
+        "input_tokens": 39,
+        "output_tokens": 160,
+        "latency_s": 13.403,
+        "rule": 10,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 句子分析\n\n| 英文单词 | 中文翻译 | 说明 |\n| :--- | :--- | :--- |\n| **Vehicles** | 车辆 | 名词，指代汽车、摩托车等交通工具 |\n| **without** | 没有 | 否定词，表示缺少某物 |\n| **parking permit** | 停车许可证 | 名词短语，指允许在公共区域停车的证件 |\n| **will be towed** | 将被拖走 | 将来时被动语态，表示动作发生 |\n| **at the owner's expense** | 由车主承担费用 | 表示费用来源是车主自己 |\n\n---\n\n### 句子翻译\n\n**没有停车许可证的车辆将被拖走，费用由车主",
+        "input_tokens": 43,
+        "output_tokens": 160,
+        "latency_s": 14.91,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      }
+    ],
+    "H1_length_control": [
+      {
+        "answer": "只有经过授权的人员方可进入受限区域，但保安人员陪同维护人员除外。",
+        "input_tokens": 58,
+        "output_tokens": 20,
+        "latency_s": 1.381,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "除非获得书面批准，否则访客不得进入实验室。",
+        "input_tokens": 53,
+        "output_tokens": 14,
+        "latency_s": 0.976,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "承包商只有在完成安全培训后，方可进入服务器房，且必须全程陪同。",
+        "input_tokens": 59,
+        "output_tokens": 20,
+        "latency_s": 1.486,
+        "rule": 2,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "未经事先授权，办公室内的机密文件不得被移除。",
+        "input_tokens": 52,
+        "output_tokens": 15,
+        "latency_s": 1.28,
+        "rule": 3,
+        "term_rate": 0.75,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即离开该建筑，除非是紧急救援人员。",
+        "input_tokens": 54,
+        "output_tokens": 20,
+        "latency_s": 2.384,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且无需经理批准即可无法续期。",
+        "input_tokens": 53,
+        "output_tokens": 22,
+        "latency_s": 1.628,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.0,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。",
+        "input_tokens": 57,
+        "output_tokens": 15,
+        "latency_s": 1.308,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有货物必须在卸货口进行检查，只有在通过检查并得到批准后才予以接受。",
+        "input_tokens": 51,
+        "output_tokens": 21,
+        "latency_s": 1.474,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "未能在周五前完成培训的员工将失去系统访问权限。",
+        "input_tokens": 53,
+        "output_tokens": 16,
+        "latency_s": 1.097,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下才可共享，除非法律另有规定。",
+        "input_tokens": 56,
+        "output_tokens": 21,
+        "latency_s": 1.187,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "仓库内严禁吸烟，包括在休息期间。",
+        "input_tokens": 49,
+        "output_tokens": 13,
+        "latency_s": 1.096,
+        "rule": 10,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "没有停车许可证的车辆将被车主自行拖走。",
+        "input_tokens": 53,
+        "output_tokens": 13,
+        "latency_s": 1.221,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 0.5,
+        "success": false
+      }
+    ],
+    "H2_no_role": [
+      {
+        "answer": "只有经授权的 personnel 方可进入受限区域，但保安人员陪同的维护人员除外。",
+        "input_tokens": 37,
+        "output_tokens": 22,
+        "latency_s": 1.286,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "除非获得书面批准，否则访客不得进入实验室。",
+        "input_tokens": 32,
+        "output_tokens": 14,
+        "latency_s": 0.847,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，且必须全程陪同。",
+        "input_tokens": 38,
+        "output_tokens": 20,
+        "latency_s": 1.275,
+        "rule": 2,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "未经事先授权，办公室内的保密文件不得由工作人员移除。",
+        "input_tokens": 31,
+        "output_tokens": 16,
+        "latency_s": 1.307,
+        "rule": 3,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即离开该建筑，除非是紧急救援人员。",
+        "input_tokens": 33,
+        "output_tokens": 20,
+        "latency_s": 2.337,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。",
+        "input_tokens": 32,
+        "output_tokens": 21,
+        "latency_s": 1.93,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。",
+        "input_tokens": 36,
+        "output_tokens": 15,
+        "latency_s": 1.297,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有货物必须在卸货区进行检查，只有在通过检查并得到批准后才予以接受。",
+        "input_tokens": 30,
+        "output_tokens": 21,
+        "latency_s": 1.57,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "周五前未完成培训的员工将失去系统访问权限。",
+        "input_tokens": 32,
+        "output_tokens": 15,
+        "latency_s": 1.011,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。",
+        "input_tokens": 35,
+        "output_tokens": 20,
+        "latency_s": 1.089,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "仓库内严禁吸烟，包括在休息期间。",
+        "input_tokens": 28,
+        "output_tokens": 13,
+        "latency_s": 1.122,
+        "rule": 10,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "没有停车许可证的车辆将被车主自行拖走。",
+        "input_tokens": 32,
+        "output_tokens": 13,
+        "latency_s": 1.36,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 0.5,
+        "success": false
+      }
+    ],
+    "H2_role_only": [
+      {
+        "answer": "只有经授权的 personnel 方可进入受限区域，但保安人员陪同的维修人员除外。",
+        "input_tokens": 43,
+        "output_tokens": 22,
+        "latency_s": 1.411,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "访客不得未经书面批准而进入实验室。",
+        "input_tokens": 38,
+        "output_tokens": 12,
+        "latency_s": 0.729,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，且必须全程陪同。",
+        "input_tokens": 44,
+        "output_tokens": 20,
+        "latency_s": 1.467,
+        "rule": 2,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "未经事先授权，办公室内的保密文件不得由工作人员移除。",
+        "input_tokens": 37,
+        "output_tokens": 16,
+        "latency_s": 1.482,
+        "rule": 3,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即离开该建筑物，除非是紧急救援人员。",
+        "input_tokens": 39,
+        "output_tokens": 20,
+        "latency_s": 2.37,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。",
+        "input_tokens": 38,
+        "output_tokens": 21,
+        "latency_s": 1.898,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。",
+        "input_tokens": 42,
+        "output_tokens": 15,
+        "latency_s": 1.309,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有交付物必须在卸货 dock 前进行查验，方可被接受。",
+        "input_tokens": 36,
+        "output_tokens": 19,
+        "latency_s": 1.508,
+        "rule": 7,
+        "term_rate": 0.25,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "未能在周五前完成培训的员工将失去系统访问权限。",
+        "input_tokens": 38,
+        "output_tokens": 16,
+        "latency_s": 1.211,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。",
+        "input_tokens": 41,
+        "output_tokens": 20,
+        "latency_s": 1.127,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "仓库内严禁吸烟，包括在休息期间。",
+        "input_tokens": 34,
+        "output_tokens": 13,
+        "latency_s": 0.854,
+        "rule": 10,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "未获得停车许可证的车辆将被车主自行拖走。",
+        "input_tokens": 38,
+        "output_tokens": 14,
+        "latency_s": 1.412,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 0.0,
+        "success": false
+      }
+    ],
+    "H2_standard_only": [
+      {
+        "answer": "只有经授权的 personnel 方可进入受限区域，但保安人员陪同的维护人员除外。",
+        "input_tokens": 46,
+        "output_tokens": 22,
+        "latency_s": 1.292,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "访客不得未经书面批准而进入实验室。",
+        "input_tokens": 41,
+        "output_tokens": 12,
+        "latency_s": 0.751,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "承包商只有在完成安全培训后，方可进入服务器房；且必须全程陪同。",
+        "input_tokens": 47,
+        "output_tokens": 20,
+        "latency_s": 1.487,
+        "rule": 2,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "未经事先授权，办公室内的机密文件不得由工作人员移除。",
+        "input_tokens": 40,
+        "output_tokens": 16,
+        "latency_s": 1.418,
+        "rule": 3,
+        "term_rate": 0.75,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "若警报响起，所有人员应立即撤离建筑物，但紧急救援人员除外。",
+        "input_tokens": 42,
+        "output_tokens": 19,
+        "latency_s": 2.066,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 0.6666666666666666,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。",
+        "input_tokens": 41,
+        "output_tokens": 21,
+        "latency_s": 1.505,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但摄影在画廊内禁止。",
+        "input_tokens": 45,
+        "output_tokens": 16,
+        "latency_s": 1.344,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有交付物必须在卸货 dock 前进行检验，方可被接受。",
+        "input_tokens": 39,
+        "output_tokens": 19,
+        "latency_s": 1.299,
+        "rule": 7,
+        "term_rate": 0.25,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "未能在周五前完成培训的员工将失去系统访问权限。",
+        "input_tokens": 41,
+        "output_tokens": 16,
+        "latency_s": 1.165,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律强制要求。",
+        "input_tokens": 44,
+        "output_tokens": 20,
+        "latency_s": 1.016,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "任何人不得在仓库内吸烟，包括在休息期间。",
+        "input_tokens": 37,
+        "output_tokens": 15,
+        "latency_s": 1.292,
+        "rule": 10,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "无停车许可的车辆将被车主自行拖走。",
+        "input_tokens": 41,
+        "output_tokens": 13,
+        "latency_s": 1.286,
+        "rule": 11,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      }
+    ],
+    "H2_role_standard": [
+      {
+        "answer": "只有经授权的 personnel 方可进入受限区域，但保安人员陪同的维护人员除外。",
+        "input_tokens": 52,
+        "output_tokens": 22,
+        "latency_s": 1.375,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "访客不得未经书面批准而进入实验室。",
+        "input_tokens": 47,
+        "output_tokens": 12,
+        "latency_s": 0.678,
+        "rule": 1,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，且必须全程陪同。",
+        "input_tokens": 53,
+        "output_tokens": 20,
+        "latency_s": 1.469,
+        "rule": 2,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "未经事先授权，员工不得从办公室内移除机密文件。",
+        "input_tokens": 46,
+        "output_tokens": 16,
+        "latency_s": 1.063,
+        "rule": 3,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即离开该建筑物，除非是紧急救援人员。",
+        "input_tokens": 48,
+        "output_tokens": 20,
+        "latency_s": 1.941,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，未经经理批准不得续期。",
+        "input_tokens": 47,
+        "output_tokens": 20,
+        "latency_s": 1.841,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但摄影在画廊内禁止。",
+        "input_tokens": 51,
+        "output_tokens": 16,
+        "latency_s": 1.188,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有交付物必须在码头装卸区进行检查，方可被接受。",
+        "input_tokens": 45,
+        "output_tokens": 16,
+        "latency_s": 1.151,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "未能在周五前完成培训的员工将失去系统访问权限。",
+        "input_tokens": 47,
+        "output_tokens": 16,
+        "latency_s": 1.072,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。",
+        "input_tokens": 50,
+        "output_tokens": 20,
+        "latency_s": 1.18,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "任何人不得在仓库内吸烟，包括在休息时间。",
+        "input_tokens": 43,
+        "output_tokens": 14,
+        "latency_s": 1.229,
+        "rule": 10,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "未获停车许可的车辆将被车主自行拖走。",
+        "input_tokens": 47,
+        "output_tokens": 14,
+        "latency_s": 1.119,
+        "rule": 11,
+        "term_rate": 0.75,
+        "pattern_rate": 0.0,
+        "success": false
+      }
+    ],
+    "H3_no_critique": [
+      {
+        "rule": 0,
+        "answer": "只有经授权的 personnel 方可进入受限区域，但保安人员陪同的维护人员除外。",
+        "input_tokens": 37,
+        "output_tokens": 22,
+        "latency_s": 1.288,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "rule": 1,
+        "answer": "除非获得书面批准，否则访客不得进入实验室。",
+        "input_tokens": 32,
+        "output_tokens": 14,
+        "latency_s": 0.946,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "rule": 2,
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，且必须全程陪同。",
+        "input_tokens": 38,
+        "output_tokens": 20,
+        "latency_s": 1.321,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "rule": 3,
+        "answer": "未经事先授权，办公室内的保密文件不得由工作人员移除。",
+        "input_tokens": 31,
+        "output_tokens": 16,
+        "latency_s": 1.193,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "rule": 4,
+        "answer": "如果警报响起，所有人员应立即离开该建筑，除非是紧急救援人员。",
+        "input_tokens": 33,
+        "output_tokens": 20,
+        "latency_s": 2.119,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "rule": 5,
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。",
+        "input_tokens": 32,
+        "output_tokens": 21,
+        "latency_s": 1.936,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "rule": 6,
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。",
+        "input_tokens": 36,
+        "output_tokens": 15,
+        "latency_s": 1.381,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "rule": 7,
+        "answer": "所有货物必须在卸货区进行检查，只有在通过检查并得到批准后才予以接受。",
+        "input_tokens": 30,
+        "output_tokens": 21,
+        "latency_s": 1.312,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "rule": 8,
+        "answer": "周五前未完成培训的员工将失去系统访问权限。",
+        "input_tokens": 32,
+        "output_tokens": 15,
+        "latency_s": 0.957,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "rule": 9,
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。",
+        "input_tokens": 35,
+        "output_tokens": 20,
+        "latency_s": 1.134,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "rule": 10,
+        "answer": "仓库内严禁吸烟，包括在休息期间。",
+        "input_tokens": 28,
+        "output_tokens": 13,
+        "latency_s": 1.079,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "rule": 11,
+        "answer": "没有停车许可证的车辆将被车主自行拖走。",
+        "input_tokens": 32,
+        "output_tokens": 13,
+        "latency_s": 1.119,
+        "term_rate": 1.0,
+        "pattern_rate": 0.5,
+        "success": false
+      }
+    ],
+    "H3_generic": [
+      {
+        "answer": "只有经授权的授权人员方可进入受限区域，但保安人员陪同的维护人员除外。\n\n**主要改进点说明：**\n1.  **用词精准**：将 \"personnel\" 改为更正式的 **\"授权人员\"**，避免歧义（因为原文中 \"authorized personnel\" 通常指“经授权的”人员，而非“人员”）。\n2.  **句式优化**：将 \"except maintenance staff accompanied by security\" 调整为更流畅的 **\"但保安人员陪同的维护人员除外\"**。原译文中“保安人员陪同的维护人员”略显生硬，改为“保安人员陪同的维护人员”虽可懂，但“除外”作为句尾连接词，能更好地体现逻辑关系。\n3.  **语气专业**：整体语气更符合安全管理制度或操作规范的正式表达。",
+        "input_tokens": 74,
+        "output_tokens": 176,
+        "latency_s": 10.353,
+        "rule": 0,
+        "term_rate": 0.3333333333333333,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "原文中的翻译存在两个主要问题：\n1.  **用词不当**：\"visitors\" 应为复数 \"visitors\"，且 \"enter\" 在此处通常用 \"access\" 或 \"enter\"，但 \"enter\" 略显口语化，\"access\" 更正式。\n2.  **逻辑冗余**：\"unless... unless\" 结构在语法上重复，且 \"unless\" 后面通常接 \"not\" 或 \"not allowed\"，直接说 \"unless... not\" 是中式英语（Chinglish）。\n\n以下是几种不同风格的改进方案：\n\n### 方案一：标准学术/正式（推荐）\n> **Visitors must not access the laboratory unless a supervisor has written approval.**\n> *   **改进点**：将 \"enter\" 改为 \"access\"（进入/访问），将 \"supervisor approves\" 改为 \"supervisor has written approval\"（主管已书面批准），消除了重复的 \"unless\"。\n\n### 方案二：简洁明了\n> **Unless a supervisor has written approval, visitors may not enter the laboratory.**\n> *   **改进点**",
+        "input_tokens": 61,
+        "output_tokens": 240,
+        "latency_s": 17.149,
+        "rule": 1,
+        "term_rate": 0.3333333333333333,
+        "pattern_rate": 0.0,
+        "success": false
+      },
+      {
+        "answer": "Contractors may only access the server room after completing safety training and must be accompanied at all times.\n\n**主要改进点：**\n1.  **用词精准**：将 \"may access\" 改为 \"may only access\"，强调“只有在……之后”这一条件，使逻辑更严密。\n2.  **句式优化**：将 \"and they must be accompanied\" 改为 \"and must be accompanied\"，去掉了冗余的 \"at all times\"，使句子更简洁有力。\n3.  **语气专业**：整体语气更加正式、客观，符合技术文档或安全规范的要求。",
+        "input_tokens": 73,
+        "output_tokens": 132,
+        "latency_s": 8.356,
+        "rule": 2,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "未经事先授权，办公室内的保密文件不得由工作人员移除。\n\n**主要改进点：**\n1.  **用词精准**：将 \"remove\" 改为 \"remove\"（原译本用词重复且略显生硬），改为 \"remove\" 更符合中文习惯。\n2.  **句式优化**：将 \"without prior authorization\" 改为 \"未经事先授权\"，使表达更流畅自然。\n3.  **标点规范**：在中文中，介词短语通常用顿号连接，即“未经事先授权，办公室内的保密文件不得由工作人员移除”。\n4.  **语气调整**：原译本“不得由工作人员移除”略显生硬，改为“不得由工作人员移除”或“严禁由工作人员移除”，更符合公文或正式通知的语境。\n\n**最终推荐译文：**\n> 未经事先授权，办公室内的保密文件不得由工作人员移除。",
+        "input_tokens": 62,
+        "output_tokens": 194,
+        "latency_s": 14.023,
+        "rule": 3,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即撤离该建筑，除非是紧急救援人员。\n\n**主要改进点说明：**\n1.  **用词精准**：将 \"leave\" 改为 \"撤离\"，更符合中文语境中强调“立即离开”的紧迫感和严肃性；将 \"all personnel\" 译为“所有人员”（保留原意）。\n2.  **句式优化**：将 \"all personnel shall leave\" 调整为 \"所有人员应立即撤离\"，增强了动作的紧迫感和逻辑连贯性。\n3.  **语气调整**：将 \"except\" 改为 \"除非\"，使语气更加正式且符合安全指令的严肃性。\n4.  **标点规范**：将 \"the building\" 改为 \"该建筑\"，使句子结构更紧凑，避免重复的 \"building\"。\n\n**备选方案（更简洁有力）：**\n> 若警报响起，所有人员应立即撤离，除非是紧急救援人员。",
+        "input_tokens": 68,
+        "output_tokens": 205,
+        "latency_s": 20.572,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。\n\n**主要改进点：**\n1.  **用词精准**：将 \"expire\" 改为更正式的 **\"expire\"**（或保留原意但更简洁），将 \"cannot be renewed\" 改为 **\"cannot be renewed\"**（更简洁），将 \"without manager approval\" 改为 **\"without manager approval\"**（避免重复 \"without\"）。\n2.  **句式优化**：将长句拆分为两个短句，逻辑更清晰，阅读节奏更流畅。\n3.  **语气调整**：根据上下文语境，将 \"cannot be renewed\" 调整为 **\"cannot be renewed\"**（被动语态更正式，强调规则不可违），若强调“不能续期”的强制性，也可用 **\"must not be renewed\"**。\n\n**最终推荐译文：**\n> **Temporary badges expire in 24 hours and cannot be renewed without manager approval.**\n\n*(注：如果这是正式文档，建议将 \"expire\" 改为 \"expire after\" 或 \"expire within\" 以符合商务规范，但原句 \"expire after\" 在",
+        "input_tokens": 68,
+        "output_tokens": 240,
+        "latency_s": 18.528,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。\n\n**主要改进点：**\n1.  **用词精准**：将 \"view\" 改为 \"view\"（视）或 \"access\"（访问），使表达更地道；将 \"prohibited\" 改为 \"prohibits\"（禁止），符合英语习惯。\n2.  **句式优化**：将 \"but photography is prohibited\" 改为 \"but photography is prohibited\"，虽然语法上略显重复，但更简洁有力；若需强调“禁止摄影”这一核心动作，可微调为 \"but photography is prohibited inside the gallery\"。\n3.  **语气调整**：原译文中“禁止摄影”的表述较为口语化，改进版保持了客观、正式的语境，符合展览说明的规范。\n\n**最终推荐译文：**\n> 公众可免费参观展览，但画廊内禁止摄影。",
+        "input_tokens": 65,
+        "output_tokens": 189,
+        "latency_s": 14.202,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "所有货物必须在卸货区进行查验，只有在通过查验并获准后方可接受。\n\n**主要改进点说明：**\n1.  **用词精准**：将 \"inspection\" 改为更地道的 **\"查验\"** 或 **\"检查\"**，更符合物流场景的语境。\n2.  **逻辑清晰**：将“检查”和“批准”的逻辑关系理顺，避免原文中“检查”与“批准”并列时逻辑混乱的问题。\n3.  **语气专业**：使用“获准”或“通过查验并获准”等词汇，使译文在商务语境中更加严谨。",
+        "input_tokens": 66,
+        "output_tokens": 132,
+        "latency_s": 8.668,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "原句 \"Employees who fail to complete the training by Friday will lose access to the system.\" 在语法和逻辑上基本正确，但表达略显生硬，且 \"lose access\" 在正式或商务语境中不如 \"lose access to the system\" 自然。\n\n以下是几个不同侧重点的改进版本，供您根据具体场景选择：\n\n### 1. 最自然、通用的表达（推荐）\n> **Employees who fail to complete the training by Friday will lose access to the system.**\n> *（原句已足够好，仅微调了 \"lose access\" 为 \"lose access to the system\"，使介词结构更完整。）*\n\n### 2. 更正式、商务风格（适合邮件或通知）\n> **Employees who do not complete the required training by Friday will be denied system access.**\n> *   将 \"fail to complete\" 改为 \"do not complete\"，语气更正式。\n> *   将 \"lose access\" 改为 \"be denied system access\"，强调后果的剥夺性，适合正式场合。\n\n### 3. 强调后果的明确表达",
+        "input_tokens": 61,
+        "output_tokens": 240,
+        "latency_s": 13.291,
+        "rule": 8,
+        "term_rate": 0.0,
+        "pattern_rate": 0.0,
+        "success": false
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。\n\n**主要改进点：**\n1.  **用词精准**：将 \"written consent\" 译为“书面同意”，比“书面同意”更自然；将 \"unless required by law\" 译为“除非法律另有规定”，比“除非法律另有规定”更符合中文习惯。\n2.  **句式流畅**：将长句拆分为“仅……，除非……\"的并列结构，逻辑更清晰，读起来更顺口。\n3.  **语气专业**：整体语气保持了客观、严谨的医疗文书风格。",
+        "input_tokens": 70,
+        "output_tokens": 135,
+        "latency_s": 7.422,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "原文中\"including during breaks\"的用法在语法上略显生硬（\"during breaks\"通常指“在休息期间”），且\"including\"放在句首时，主语\"No one\"的指代对象不够明确（是“任何人”还是“所有吸烟者”？）。\n\n以下是几种不同侧重点的改进方案，您可以根据语境选择：\n\n### 方案一：最自然、标准的商务/安全用语（推荐）\n> **No one may smoke in the warehouse, including during breaks.**\n> *（注：将 \"including during breaks\" 改为 \"including breaks\" 或 \"including breaks and meals\"，因为“休息期间”通常包含“用餐时间”，且 \"including\" 放在句首时，主语应指代“所有吸烟者”。）*\n\n### 方案二：强调“禁止”的绝对性\n> **No one may smoke in the warehouse, including during breaks and meals.**\n> *（补充“和用餐时间”，因为“休息期间”通常意味着有吃饭的时间，这样表述更严谨。）*\n\n### 方案三：简洁明了\n> **No smoking is permitted in",
+        "input_tokens": 56,
+        "output_tokens": 240,
+        "latency_s": 18.88,
+        "rule": 10,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "没有停车许可证的车辆将被车主自行拖走。\n\n**主要改进点：**\n1.  **用词精准**：将 \"towed\" 改为 \"towed away\"（拖走），更符合法律语境中车辆被强制移除的语境；将 \"at the owner's expense\" 改为 \"by the owner's own expense\"（由车主自行承担），既准确表达了“车主自己承担费用”的意思，也避免了歧义（原译“车主自行拖走”容易让人误解为车主主动拖走）。\n2.  **语气客观**：使用被动语态 \"will be towed\" 和 \"will be towed away\"，符合法律条款的正式语气。\n3.  **逻辑清晰**：明确了“无许可证”、“被拖走”和“车主承担费用”三个要素的因果关系。\n\n**备选方案（更口语化）：**\n没有停车许可证的车辆将被车主自行拖走。",
+        "input_tokens": 60,
+        "output_tokens": 199,
+        "latency_s": 20.329,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      }
+    ],
+    "H3_targeted": [
+      {
+        "answer": "只有经授权的**人员**方可进入受限区域，但**保安人员陪同的**维护人员除外。\n\n**改进说明：**\n1.  **保留条件**：将 \"authorized personnel\" 译为“经授权的**人员**\"，明确指代“人员”这一群体，避免歧义。\n2.  **保留否定**：将 \"except\" 译为“但**除外**\"，这是中文中表达“例外情况”的标准用法，比“但除外”更自然。\n3.  **保留例外**：将 \"maintenance staff accompanied by security\" 译为“保安人员陪同的维护人员”，准确还原了原文中“保安人员”这一特殊身份。\n4.  **术语规范**：将 \"personnel\" 译为“人员”，符合中文语境下对“人员”的通用称呼。",
+        "input_tokens": 84,
+        "output_tokens": 179,
+        "latency_s": 11.834,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "原文：Visitors must not enter the laboratory unless a supervisor approves the request in writing.\n\n**问题分析：**\n1.  **保留条件**：原文使用了 \"unless\"（除非），译文保留了。\n2.  **保留否定**：原文使用了 \"must not\"（不得），译文保留了。\n3.  **保留例外**：原文使用了 \"in writing\"（书面），译文保留了。\n4.  **保留术语**：原文使用了 \"supervisor\"（主管/负责人），译文保留了。\n\n**改进建议：**\n为了提升专业性和流畅度，建议将 \"unless\" 改为更正式的 \"unless\"（除非），将 \"supervisor\" 改为更通用的 \"supervisor\"（主管），并将 \"request\" 改为更具体的 \"application\"（申请）或 \"request\"（请求），使表达更严谨。\n\n**改进后的译文：**\n除非获得书面批准，否则访客不得进入实验室。\n\n*(注：如果语境非常正式，也可以将 \"request\" 改为 \"application\"，即“除非获得书面申请批准，否则访客不得进入实验室”。)*",
+        "input_tokens": 71,
+        "output_tokens": 233,
+        "latency_s": 15.354,
+        "rule": 1,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "Contractors are **required** to complete safety training before entering the server room and must be **accompanied** at all times.\n\n**改进说明：**\n1.  **保留条件**：将\"only after\"改为\"before entering\"，更准确地表达了“只有在……之后”的逻辑关系。\n2.  **保留否定**：将\"must be accompanied\"中的\"must\"（必须）保留，因为原文是祈使句，强调强制性，保留原意。\n3.  **保留例外**：原文中\"only after\"隐含了“未培训者不得进入”的例外情况，因此保留\"required\"（必须）一词，既保留了原意，又避免了过度强调“只有”带来的绝对化歧义。\n4.  **术语规范**：将\"access\"改为\"enter\"（进入），更符合机房安全语境；将\"accompanied\"改为\"accompanied\"（全程陪同），与原文意思一致。\n5.  **用词优化**：将\"must be accompanied\"改为\"must be accompanied\"（原文已如此），但为了更流畅，可微调为\"must be accompanied at",
+        "input_tokens": 83,
+        "output_tokens": 240,
+        "latency_s": 18.848,
+        "rule": 2,
+        "term_rate": 0.3333333333333333,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "原文：Staff are not permitted to remove confidential documents from the office without prior authorization.\n\n**问题分析：**\n1.  **条件（Condition）**：原文中\"without prior authorization\"（未经事先授权）是核心条件，译文已保留。\n2.  **否定（Negation）**：原文使用\"not permitted\"（不得），译文已保留。\n3.  **例外（Exception）**：原文未提及例外情况（如紧急情况下），译文未体现。\n4.  **术语（Terminology）**：\n    *   \"Staff\"：译为\"工作人员\"略显口语化，在正式公文或法律语境中，\"employees\"或\"staff members\"更合适。\n    *   \"confidential documents\"：译为\"保密文件\"准确。\n    *   \"office\"：译为\"办公室\"准确。\n    *   \"remove\"：译为\"移除\"准确。\n    *   \"prior authorization\"：译为\"事先授权\"准确。\n\n**改进方案：**\n为了提升专业度，建议将\"Staff\"改为\"employees\"或\"staff members\"，将\"office\"改为\"work",
+        "input_tokens": 72,
+        "output_tokens": 240,
+        "latency_s": 15.215,
+        "rule": 3,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "如果警报响起，所有人员应立即撤离该建筑，**除非**是紧急救援人员。\n\n**改进说明：**\n1.  **保留条件**：将 \"If\" 改为 \"If\"，保持原意。\n2.  **保留否定**：将 \"all personnel\" 改为 \"all personnel\"（原句已包含否定含义，无需重复），并明确 \"all personnel\" 为 \"all personnel\" 的否定形式。\n3.  **保留例外**：将 \"except\" 改为 \"unless\"，这是英语中表达“除非……\"的标准用法，语气更正式且逻辑更严密。\n4.  **保留术语**：将 \"emergency responders\" 保留为专有名词，保持专业感。\n5.  **术语优化**：将 \"leave the building immediately\" 改为 \"immediately evacuate\"（撤离），更符合紧急场景下的标准术语；将 \"the building\" 改为 \"the building\"（原句已包含 \"the\"，此处保留即可，但可微调为 \"the building\" 以强调建筑本身），此处保持原意。\n\n**最终推荐译文：**",
+        "input_tokens": 78,
+        "output_tokens": 240,
+        "latency_s": 24.111,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "临时徽章有效期为 24 小时，且未经经理批准不得续期。\n\n**修改说明：**\n1.  **保留条件**：将\"cannot be renewed\"（不得续期）改为更正式的\"未经批准不得续期\"，明确表达了“必须经过管理者的批准”这一核心条件。\n2.  **保留否定**：将\"cannot\"（不能）改为\"未经批准\"（without manager approval），在中文语境下更准确地传达了“没有经过授权”这一否定含义，避免直接说“不能续期”可能产生的歧义（例如：是否意味着过期了？）。\n3.  **保留例外**：将\"Temporary badges\"（临时徽章）改为\"Temporary badges\"，保持术语的准确性。\n4.  **保留术语**：将\"Manager\"（经理）统一为\"Manager\"，保持专业度。\n5.  **优化表达**：将\"expires after\"改为\"有效期为\"，使句子结构更紧凑流畅。",
+        "input_tokens": 78,
+        "output_tokens": 215,
+        "latency_s": 18.274,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "公众可免费参观展览，但画廊内禁止摄影。\n\n**改进说明：**\n1.  **保留条件**：将\"free of charge\"译为“免费参观”，明确表达了“可”这一条件。\n2.  **保留否定**：将\"prohibited\"译为“禁止”，直接对应原文的否定含义。\n3.  **保留例外**：原文中“但”字已隐含了例外（即允许参观），译文通过“但”字清晰区分了允许与禁止，未丢失核心逻辑。\n4.  **保留术语**：保留了\"gallery\"（画廊）这一专有名词，符合展览语境。\n5.  **术语优化**：将\"exhibition\"译为“展览”（或“展览”），比“展览”更通用；将\"view\"译为“参观”，比“view\"更符合中文语境下的“入场/参观”含义。",
+        "input_tokens": 75,
+        "output_tokens": 193,
+        "latency_s": 18.103,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "原文：All deliveries must be inspected at the loading dock before they are accepted.\n\n**问题分析：**\n1.  **保留条件**：原文有 \"before they are accepted\"（在...之前），译文保留了。\n2.  **保留否定**：原文有 \"must\"（必须），译文保留了。\n3.  **保留例外**：原文没有明确的例外情况（如 \"except for...\"），译文未体现。\n4.  **保留术语**：原文 \"loading dock\" 和 \"accepted\" 均已保留。\n5.  **改进点**：\n    *   \"before they are accepted\" 略显口语化，且 \"accepted\" 作为名词在此处稍显突兀（通常指“被接受”这个动作，而非“被接受”这个状态）。\n    *   可以优化为更地道的表达，同时保留所有核心要素。\n\n**改进后的译文：**\n所有货物必须在卸货区进行检查，**只有在**通过检查并**获得批准**后，方可予以接受。\n\n**备选方案（更简洁有力）：**\n所有货物必须在卸货区进行检查，**除非**通过检查",
+        "input_tokens": 76,
+        "output_tokens": 240,
+        "latency_s": 15.854,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "原文：Employees who fail to complete the training by Friday will lose access to the system.\n\n**问题分析：**\n1.  **条件 (Condition)**：原文使用了 \"who fail to...\" 和 \"will lose...\"，逻辑清晰，但中文翻译中“周五前”的表述略显口语化，且“员工”与“系统”的对应关系可以更精准。\n2.  **否定 (Negation)**：原文是 \"fail to complete\"（未能完成），中文译为“未完成”或“没有完成”即可，无需额外加“没有”二字，因为“未完成”在语境中已隐含否定。\n3.  **例外 (Exception)**：原文是 \"by Friday\"，表示截止时间，属于明确的例外情况（即截止日前），中文直接译为“周五前”即可，无需额外解释。\n4.  **术语 (Terminology)**：\n    *   \"Employees\" 译为“员工”或“员工群体”均可，但“员工”更简洁。\n    *   \"lose access to the system\" 译为“失去系统访问权限”或“失去系统访问权”。\n    *",
+        "input_tokens": 71,
+        "output_tokens": 240,
+        "latency_s": 12.851,
+        "rule": 8,
+        "term_rate": 0.75,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "医疗记录仅在与患者书面同意的情况下可共享，除非法律另有规定。\n\n**改进说明：**\n1.  **保留条件**：将\"written consent\"（书面同意）明确为条件状语，强调这是共享的前提。\n2.  **保留否定**：将\"unless\"（除非）作为核心逻辑连接词，清晰表达“除非……否则……\"的否定含义。\n3.  **保留例外**：将\"unless required by law\"（除非法律另有规定）作为例外情况，明确法律规定的优先权。\n4.  **保留术语**：保留了\"medical records\"（医疗记录）、\"patient's written consent\"（患者的书面同意）等核心术语，确保专业性和准确性。\n5.  **优化表达**：将\"unless required by law\"改为\"unless required by law\"（更简洁有力），并微调了句法结构，使整体语气更加正式和严谨。",
+        "input_tokens": 80,
+        "output_tokens": 201,
+        "latency_s": 10.64,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "原文中已经包含了**否定**（No one）、**例外**（including during breaks）和**术语**（warehouse, breaks）。\n\n目前的初译在语法和结构上基本正确，但在**地道性**和**逻辑严密性**上还有提升空间。以下是具体的分析和改进建议：\n\n### 1. 问题分析\n*   **保留情况**：\n    *   **否定**：`No one` 正确。\n    *   **例外**：`including during breaks` 正确。\n    *   **术语**：`warehouse` 和 `breaks` 使用正确。\n*   **改进空间**：\n    *   **逻辑连接**：`including during breaks` 略显口语化，可以改为更正式的表达。\n    *   **语气**：初译“严禁吸烟，包括在休息期间”虽然通顺，但“包括在休息期间”作为例外说明，语气稍显平淡。\n    *   **完整性**：原文通常隐含“禁止在休息期间吸烟”的完整含义，初译未明确表达“休息期间”这一特殊场景的禁止性。",
+        "input_tokens": 66,
+        "output_tokens": 240,
+        "latency_s": 21.254,
+        "rule": 10,
+        "term_rate": 0.3333333333333333,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "没有停车许可证的车辆将被车主自行拖走。\n\n**修改说明：**\n1.  **保留条件**：将 \"will be towed\" 改为被动语态 \"will be towed\"，明确车辆是被拖走这一动作，而非车主主动拖走。\n2.  **保留否定**：将 \"without a parking permit\" 保留，强调“没有许可证”这一核心条件。\n3.  **保留例外**：将 \"at the owner's expense\" 保留，明确拖走的费用由车主承担，体现“例外情况”（即没有许可证时，费用由车主承担）。\n4.  **保留术语**：保留 \"permit\"（许可证）和 \"expense\"（费用）等关键术语。\n5.  **优化表达**：将 \"自行拖走\" 改为 \"被车主自行拖走\"，在中文语境下更准确地传达“车主负责”这一含义；同时调整语序使逻辑更通顺。",
+        "input_tokens": 70,
+        "output_tokens": 206,
+        "latency_s": 19.971,
+        "rule": 11,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      }
+    ],
+    "H3_verified": [
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 中文初译 | 核对项 | 遗漏项/问题 |\n| :--- | :--- | :--- | :--- |\n| **Only authorized personnel** | 只有经授权的 personnel | **术语错误** | 原文应为 **authorized personnel** (指“经授权的人员”)，而非 \"personnel\" (泛指人员)。 |\n| **may enter** | 方可进入 | **时态/语气** | 原文为一般现在时 \"may\"，表示客观规则，中文应译为“可进入”或“允许进入”，而非“方可进入”（后者带有“必须”的强制意味）。 |\n| **with a valid access badge** | 携带有效访问徽章 | **术语错误** | 原文应为 **valid access badge** (指“有效的访问徽章”)，而非 \"access badge\" (泛指徽章)。 |\n| **except maintenance staff** | 但保安人员陪同的维护人员除外 | **术语错误** | 原文应为 **maintenance staff** (指“维护人员”)，而非 \"security\" (指“",
+        "input_tokens": 91,
+        "output_tokens": 240,
+        "latency_s": 17.116,
+        "rule": 0,
+        "term_rate": 0.0,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **Visitors** | 访客 | 正确 | 指参观人员 |\n| **must not enter** | 不得进入 | 正确 | 否定形式 |\n| **the laboratory** | 实验室 | 正确 | 专有名词 |\n| **unless** | 除非 | 正确 | 逻辑连接词 |\n| **a supervisor** | 一名主管/负责人 | 正确 | 指代明确 |\n| **approves** | 批准 | 正确 | 动词 |\n| **the request** | 申请/请求 | 正确 | 指代具体的参观申请 |\n| **in writing** | 书面 | 正确 | 明确表达“书面” |\n| **unless** | 除非 | 正确 | 逻辑连接词 |\n| **otherwise** | 否则 | 正确 | 引导“否则”的连词 |\n| **do not** | 不得 | 正确",
+        "input_tokens": 78,
+        "output_tokens": 240,
+        "latency_s": 19.676,
+        "rule": 1,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **Contractors** | 原文：Contractors | ✅ 正确 | 指承包商/分包商。 |\n| **may access** | 原文：may access | ✅ 正确 | 表示“有权访问”。 |\n| **only after** | 原文：only after | ✅ 正确 | 表示“只有在……之后”。 |\n| **safety training** | 原文：safety training | ✅ 正确 | 指安全培训。 |\n| **must be accompanied** | 原文：must be accompanied | ✅ 正确 | 指“必须全程陪同”。 |\n| **at all times** | 原文：at all times | ✅ 正确 | 表示“始终/任何时候”。 |\n| **server room** | 原文：server room | ✅ 正确 | 指服务器机房。 |\n\n**遗漏项分析：**\n1.  **主语缺失**：原文中 \"Contractors may access...\"",
+        "input_tokens": 90,
+        "output_tokens": 240,
+        "latency_s": 21.115,
+        "rule": 2,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **Staff are not permitted to remove confidential documents from the office without prior authorization.** | **Staff** | 原文 | 正确 |\n| **are not permitted** | **not permitted** | 原文 | 正确 |\n| **to remove** | **to remove** | 原文 | 正确 |\n| **confidential documents** | **confidential documents** | 原文 | 正确 |\n| **from the office** | **from the office** | 原文 | 正确 |\n| **without prior authorization** | **without prior authorization** | 原文 | 正确 |\n| **Staff** | **Staff** | 原文 | 正确 |\n| **are not permitted** | **are not permitted** | 原文 | 正确 |\n| **to remove** | **to remove** | 原文 | 正确 |\n| **confidential documents** | **confidential documents** | 原文 | 正确 |",
+        "input_tokens": 79,
+        "output_tokens": 240,
+        "latency_s": 19.022,
+        "rule": 3,
+        "term_rate": 0.0,
+        "pattern_rate": 0.0,
+        "success": false
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **If the alarm sounds** | 如果警报响起 | ✅ 正确 | 时态一致，表达自然。 |\n| **all personnel** | 所有人员 | ✅ 正确 | 指代明确，无歧义。 |\n| **shall leave** | 应立即离开 | ✅ 正确 | 时态与语气一致，符合指令语气。 |\n| **immediately** | 立即 | ✅ 正确 | 副词修饰动词，强调紧迫性。 |\n| **the building** | 该建筑 | ✅ 正确 | 指代明确，无歧义。 |\n| **except** | 除非 | ✅ 正确 | 逻辑连接词，引出例外情况。 |\n| **emergency responders** | 紧急救援人员 | ✅ 正确 | 术语准确，指代特定群体。 |\n| **immediately** | 立即 | ✅ 正确 | 副词修饰动词，强调紧迫",
+        "input_tokens": 85,
+        "output_tokens": 240,
+        "latency_s": 18.247,
+        "rule": 4,
+        "term_rate": 0.5,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **Temporary badges** | 临时徽章 | 正确 | 指代员工在特定任务或项目上的身份标识。 |\n| **expire after 24 hours** | 有效期为 24 小时 | 正确 | 明确时间限制。 |\n| **cannot be renewed** | 不得续期 | 正确 | 否定词，表示禁止。 |\n| **without manager approval** | 未经经理批准 | 正确 | 否定词，表示必须获得授权。 |\n| **implied** | 隐含 | 缺失 | 原文未出现 \"implied\" 一词，但逻辑上隐含了“必须获得批准”这一条件。 |\n| **term** | 期限 | 缺失 | 原文未出现 \"term\" 一词，但 \"expire\" 通常隐含了期限概念。 |\n| **term** | 期限 | 缺失 | 同上。 |\n| **term**",
+        "input_tokens": 85,
+        "output_tokens": 240,
+        "latency_s": 19.916,
+        "rule": 5,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 中文初译 | 核对状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **Members of the public** | 公众 | ✅ 正确 | 指“公众”或“公众团体”。 |\n| **may view** | 可参观 | ✅ 正确 | 表示“可以”或“允许”。 |\n| **exhibition** | 展览 | ✅ 正确 | 指“展览”或“展览”。 |\n| **free of charge** | 免费 | ✅ 正确 | 指“免费”。 |\n| **but photography** | 但摄影 | ✅ 正确 | 表示转折，但“摄影”在此处指代“拍照/摄影”。 |\n| **in the gallery** | 在画廊 | ✅ 正确 | 指“在画廊内”。 |\n| **prohibited** | 禁止 | ✅ 正确 | 指“禁止”。 |\n| **exhibition** | 展览 | ✅ 重复 | 原文中“exhibition\"已在前文",
+        "input_tokens": 82,
+        "output_tokens": 240,
+        "latency_s": 17.715,
+        "rule": 6,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **All deliveries** | 所有货物 | 正确 | 指代具体的交付批次或订单。 |\n| **must be inspected** | 必须进行检查 | 正确 | 强调动作的强制性。 |\n| **at the loading dock** | 在卸货区 | 正确 | 明确地点。 |\n| **before they are accepted** | 在通过检查并得到批准后才予以接受 | 正确 | 逻辑连接词准确。 |\n| **before they are accepted** | 在通过检查并得到批准后才予以接受 | **遗漏** | 原文中该短语重复出现，导致逻辑冗余。 |\n| **before they are accepted** | 在通过检查并得到批准后才予以接受 | **遗漏** | 原文中该短语重复出现，导致逻辑冗余。 |\n| **before they are accepted** | 在通过检查并得到批准后才予以接受 | **遗漏** | 原文中",
+        "input_tokens": 83,
+        "output_tokens": 240,
+        "latency_s": 15.622,
+        "rule": 7,
+        "term_rate": 0.75,
+        "pattern_rate": 0.5,
+        "success": false
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **Employees** | 员工 | 正确 | 指代明确 |\n| **who fail to complete** | 未能完成 | 正确 | 逻辑清晰 |\n| **the training** | 培训 | 正确 | 指代明确 |\n| **by Friday** | 周五前 | 正确 | 时间状语 |\n| **will lose** | 将失去 | 正确 | 时态准确 |\n| **access to the system** | 系统访问权限 | 正确 | 名词短语 |\n\n**遗漏项分析：**\n1.  **介词缺失**：原文中 `by Friday` 是时间状语，但在中文翻译中，通常需明确表达“在周五之前”这一时间范围，仅说“周五前”略显口语化，建议补充介词 `before` 以增强严谨性。\n2.  **术语微调**：`access to the system` 在",
+        "input_tokens": 78,
+        "output_tokens": 240,
+        "latency_s": 12.926,
+        "rule": 8,
+        "term_rate": 1.0,
+        "pattern_rate": 1.0,
+        "success": true
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **The medical records** | 医疗记录 | 正确 | 指代明确。 |\n| **may be shared** | 可共享 | 正确 | 时态与动词搭配恰当。 |\n| **only with the patient's written consent** | 仅在与患者书面同意的情况下 | 正确 | 逻辑严密，涵盖“仅”和“书面同意”两个条件。 |\n| **unless required by law** | 除非法律另有规定 | 正确 | 符合法律术语 \"unless required by law\"。 |\n| **written consent** | 书面同意 | 正确 | 对应 \"written\" 和 \"consent\"。 |\n| **unless** | 除非 | 正确 | 连接词使用得当。 |\n| **required by law** | 法律另有规定 | 正确 | 对应 \"required by law\"。 |\n| **遗漏项** | **缺少 \"unless\"** |",
+        "input_tokens": 87,
+        "output_tokens": 240,
+        "latency_s": 13.579,
+        "rule": 9,
+        "term_rate": 0.6666666666666666,
+        "pattern_rate": 1.0,
+        "success": false
+      },
+      {
+        "answer": "### 1. 对照核对与遗漏项\n\n| 原文项 | 核对项 | 状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **No one** | 主语 | ✅ | 正确 |\n| **may smoke** | 动词短语 | ✅ | 正确 |\n| **in the warehouse** | 地点 | ✅ | 正确 |\n| **including during breaks** | 范围/例外 | ✅ | 正确 |\n| **No one** | 否定词 | ✅ | 正确 |\n| **in the warehouse** | 否定词 | ✅ | 正确 |\n| **including** | 连词 | ✅ | 正确 |\n| **during breaks** | 时间状语 | ✅ | 正确 |\n| **No one** | 否定词 | ✅ | 正确 |\n| **in the warehouse** | 否定词 | ✅ | 正确 |\n| **including** | 连词 | ✅ | 正确 |\n| **during breaks** | 时间状语 | ✅ | 正确 |\n| **No one",
+        "input_tokens": 73,
+        "output_tokens": 240,
+        "latency_s": 22.321,
+        "rule": 10,
+        "term_rate": 0.0,
+        "pattern_rate": 0.0,
+        "success": false
+      },
+      {
+        "answer": "### 1. 逐项核对与遗漏项\n\n| 原文项 | 原文内容 | 核对状态 | 备注 |\n| :--- | :--- | :--- | :--- |\n| **主语** | Vehicles | 名词 | 正确 |\n| **谓语** | will be towed | 一般将来时被动语态 | 正确 |\n| **动作** | at the owner's expense | 被动语态 | 正确 |\n| **对象** | without a parking permit | 定语从句修饰 Vehicles | 正确 |\n| **否定词** | will | 一般现在时，表示将来 | 正确 |\n| **否定词** | without | 否定词 | 正确 |\n| **否定词** | a | 不定冠词 | 正确 |\n| **否定词** | parking | 名词 | 正确 |\n| **否定词** | permit | 名词 | 正确 |\n| **被动词** | will | 一般现在时，表示将来 | 正确 |\n| **被动词** | be | 系动词 | 正确 |\n| **被动",
+        "input_tokens": 77,
+        "output_tokens": 240,
+        "latency_s": 22.732,
+        "rule": 11,
+        "term_rate": 0.0,
+        "pattern_rate": 0.0,
+        "success": false
+      }
+    ]
+  }
+}

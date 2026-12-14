@@ -1,0 +1,93 @@
+{
+  "poems": [
+    {
+      "id": "du_mu_farewell",
+      "title": "杜牧《赠别二首·其二》",
+      "text": "多情却似总无情，唯觉尊前笑不成。\n蜡烛有心还惜别，替人垂泪到天明。"
+    },
+    {
+      "id": "wang_wei_deer_park",
+      "title": "王维《鹿柴》",
+      "text": "空山不见人，但闻人语响。\n返景入深林，复照青苔上。"
+    },
+    {
+      "id": "li_bai_quiet_night",
+      "title": "李白《静夜思》",
+      "text": "床前明月光，疑是地上霜。\n举头望明月，低头思故乡。"
+    }
+  ],
+  "rows": [
+    {
+      "poem": "du_mu_farewell",
+      "version": "A_direct",
+      "answer": "Dū Mù's \"Two Poems on Farewell\" (No. 2):  \nThe tender heart is often boundless, yet it seems indifferent; only then do I feel the smile before the master is not as it should be.  \nThe candle has a heart and cherishes parting, so the tears of others fall all the way to dawn.",
+      "input_tokens": 54,
+      "output_tokens": 77,
+      "latency_s": 8.719
+    },
+    {
+      "poem": "du_mu_farewell",
+      "version": "B_standard",
+      "answer": "**English Translation:**\n\nWhen I was young and full of love, I felt like there was no one who cared for me.\nEven though I thought I was loved, I couldn't see anyone smiling at me.\nThe candle had a heart and wished to part, so I felt tears falling down.\nI hoped the fire would still burn and shine until morning.\n\n**Notes and Creative Freedom:**\n\n*   **Allowed Annotations:**\n    *   *“多情却似总无情”* (Too much love, yet it seems like it is never kind): This line captures the core emotion. The translator notes that \"too much love\" refers to the poet's selfless love for the friend, contrasting with the reality that the friend is indifferent to it.\n    *   *“唯觉尊前笑不成”* (I only feel the smile not at the front): \"Wu jie\" refers to the poet's own face, which the friend (or himself) smiles at. This highlights the emotional distance between the speaker and the recipient.\n    *   *“蜡烛有心还惜别”* (The candle has a heart and wishes to part): The translation captures the metaphor that the candle is alive and cares about the separation. \"Hei bie\" here means",
+      "input_tokens": 90,
+      "output_tokens": 260,
+      "latency_s": 23.372
+    },
+    {
+      "poem": "du_mu_farewell",
+      "version": "C_example",
+      "answer": "**杜牧《赠别二首·其二》**\n\nDear friends,  \nI hope you are feeling well.\n\nThis poem from Du Mu's *Liu Song* is about a farewell.  \nI write this poem to express my sincere gratitude for your kindness and understanding.\n\nThe poem describes a moment of deep longing.  \nI hope you understand this deeply.\n\nIn this poem, the speaker feels that his love for you is a bit too intense to be kind, yet it seems to be a very special, meaningful connection.  \nI hope this poem helps you understand this feeling.\n\nWhen the candle flickers and says goodbye, it seems to want to say something.  \nIt is a very beautiful moment.\n\nI hope you can enjoy this poem.  \nPlease do not worry too much about the poem.  \nIt is a good poem.  \nPlease enjoy it.\n\n---\n\n### 📝 注释与改写说明\n\n#### 1. 注释范围\n*   **注释内容**：本注释仅解释中文诗中的**意象、情感基调及核心隐喻**，用于帮助不熟悉中文读者理解诗歌的深层含义。\n*   **不涉及的领域**：\n    *   不解释诗句的**格律（平仄）**。",
+      "input_tokens": 151,
+      "output_tokens": 260,
+      "latency_s": 24.75
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "version": "A_direct",
+      "answer": "Wang Wei's \"Lunching Tree\"\nIn the hollow mountain, there is no person, but the sound of people's voices.\nThe reflection returns into the deep forest and reflects on the green moss.",
+      "input_tokens": 46,
+      "output_tokens": 47,
+      "latency_s": 4.352
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "version": "B_standard",
+      "answer": "# Translation: \"Empty Forest, No One Here, Only the Echo of Voices\"\n## *Garden of the East, by Wang Wei*\n\n**Original Chinese:**\n> 空山不见人，但闻人语响。\n> 返景入深林，复照青苔上。\n\n**English Translation:**\n> *In the empty mountains, no one is there, yet you can hear the echo of voices.*\n> *The reflected light returns to the deep forest and shines upon the moss.*\n\n---\n\n### 📝 Notes & Flexibility Guidelines\n\nAs a translator for a non-Chinese-speaking audience, I have adjusted the style to ensure clarity and emotional impact, while strictly adhering to the core imagery and tonal structure of the original poem.\n\n**Allowed Interpretations & Adjustments:**\n*   **Imagery:** I have rendered \"repeating light\" (返景) and \"misty moss\" (青苔) using the English equivalents \"repeating light\" and \"mossy ground.\" I have avoided literal translations that might confuse a reader unfamiliar with the Chinese visual metaphors (e.g., translating \"返景\" as \"reflecting light\" is accurate, but \"returning light\" works well for",
+      "input_tokens": 82,
+      "output_tokens": 260,
+      "latency_s": 25.129
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "version": "C_example",
+      "answer": "这是一首非常经典的唐诗。为了适配不熟悉中文的读者，我们需要将抽象的“空”、“人”、“语”、“响”等词转化为具象的、可感知的画面，同时保留王维那种清冷、孤寂却又充满生机的情感。\n\n以下是为您准备的英文翻译，并附带了关于注释与改写的说明。\n\n---\n\n### 🌟 英文翻译\n\n**The Deer Forest**\n*Empty mountain, no one is there, but the sound of people speaking can be heard. Back to the sunset into the deep forest, it reflects on the green moss.*\n\n*(注：此译本侧重于描绘视觉与听觉的对比，去除了原文中“空”、“人”、“语”、“响”等词，转而使用更自然的词汇如 \"Empty mountain\"（空的山）、\"No one\"（无人）、\"Sound of people speaking\"（有人说话的声音）、\"Back to the sunset\"（回到夕阳时分）。)*\n\n---\n\n### 💡 注释与改写说明\n\n如果您希望保持原文的严谨性，也可以采用以下注释方式，将每个词对应回中文原意，并保留原文的“拟人”与“留白”：\n\n**注释（Literal Notes）：**\n1",
+      "input_tokens": 143,
+      "output_tokens": 260,
+      "latency_s": 20.884
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "version": "A_direct",
+      "answer": "Li Bai's \"Quiet Night Thoughts\"\nBefore the bed, bright moonlight,\nI think it might be frost on the ground.\nLooking up to the bright moon,\nThinking home from afar.",
+      "input_tokens": 43,
+      "output_tokens": 45,
+      "latency_s": 3.417
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "version": "B_standard",
+      "answer": "# Translation: \"Moonlight on the Bed Before\"\n\nIn the dark room, there is a bright moonlight.\nIt seems like white frost on the floor.\nRaising my head, looking up at the moon.\nThinking of my hometown from below.\n\n---\n\n## Notes & Interpretation\n\n### Allowed Interpretations & Rewriting Freedom\n\n*   **Semantic Freedom**: The meaning of the poem is clear, but the specific imagery and emotional resonance are not strictly bound to the original text. For example, \"frost\" in the original can be understood as either literal snow or metaphorically cold/icy, which I have treated as a metaphor for the cold night.\n*   **Tonal & Rhythmic Freedom**: While the rhyme scheme (AABA) is preserved, the actual words chosen to match the rhyme may vary depending on the target audience. I am not forced to use the exact same words if they don't fit the rhythm or flow better in English.\n*   **Imagery & Emotion**: The core imagery (light, frost, moon, hometown) and the emotional core (loneliness, longing, reflection) remain intact. I have expanded the description of the \"frost\" to make it more evocative for a reader unfamiliar",
+      "input_tokens": 79,
+      "output_tokens": 260,
+      "latency_s": 21.375
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "version": "C_example",
+      "answer": "**李白《静夜思》 (Translation for Chinese-Immersion Readers)**\n\n**In the quiet night, the moonlight on the bed caught me like a bright, silver sheet.**  \n**I wondered if that shimmering light was the frost of the floor.**  \n**Elevating my head, I gazed at the moon;  \n**Downward, my heart fell to the earth, longing for my home.**\n\n---\n\n### 📝 注释说明与改写自由度\n\n#### 1. 允许的注释范围\n*   **专有名词**：\n    *   李白 (Li Bai)：可以加注或省略，视读者需求。\n    *   静夜思 (Jing Ye Si)：可加注或省略。\n    *   床前明月光：可以解释为\"the bright moonlight on the bed\"。\n    *   地上霜：可以解释为\"the frost on the floor\"。\n    *   举头 (Ujī tou)：可以解释为\"raising one's head\"或\"looking up\"。\n    *   低头 (Dǐ hǎo)：可以解释为\"lowering one's head\"或\"looking down\"。",
+      "input_tokens": 140,
+      "output_tokens": 260,
+      "latency_s": 24.647
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+负对数似然（Negative Log-Likelihood, NLL）
+
+https://tjzhifei.github.io/links/PRML.pdf
+Information Science and Statistics
+
+https://web.stanford.edu/~jurafsky/slp3/ed3bookaug20_2024.pdf 
+Speech and Language Processing
+
+NLL 是把“用模型解释观测数据”变成可优化目标的通用桥梁，在语言建模里，它与交叉熵/困惑度一一对应；
+在分类/回归等常见设定中分别化为 cross-entropy、对数损失或（在高斯假设下的）平方误差；
+训练时最小化 NLL，与生成时“好用/好看”之间，还隔着解码策略与外部评测
+
+思考动手题：实际训练中，如何用pytorch 实现 NLL 的计算？
+
+
+--- NOTES ---
+训练一个自回归语言模型 = 最小化所有位置上的“预测错误”的总和（以对数尺度衡量） 
+
+直观理解 NLL —— “惩罚预测不准”，想象你在玩一个游戏：
+
+每次你面前出现一个句子片段，你要猜下一个词。
+模型会给你一个概率分布（比如：["language": 0.8, "dog": 0.15, "pizza": 0.05]）
+如果真实词是 "language"，那你的“正确概率”是 0.8
+NLL 就是：-log(0.8) ≈ 0.223
+如果你猜错了，比如真实词是 "language"，但模型给了它 0.01 的概率，则 NLL = -log(0.01) = 4.605 → 惩罚极大！
+
+NLL 越小，说明模型越“自信且正确”NLL 越大，说明模型要么“不自信”（概率低），要么“完全错”（把高概率词当成了低概率）
+
+所以，最小化 NLL，就是在强迫模型： 
+对正确的词给出高概率
+对错误的词给出极低概率
+并且，越确定越好，只要是对的
+
+这正是语言建模的核心目标：让模型学会“知道什么时候该说什么”
+
+随手拿Qwen输出了思考题的代码，展示如下，这个代码正确吗？ 关键在工程细节，需要避免“看起来对、实现上是坑”。
+import torch
+import torch.nn.functional as F
+
+# 假设我们有 batch_size=1，序列长度=6
+# logits: 模型输出的未归一化分数，形状 [seq_len, vocab_size]
+# targets: 真实的 token ID 序列，形状 [seq_len]
+
+logits = model(input_ids)  # e.g., shape: [6, 50000] —— 6个位置，5万词表
+targets = torch.tensor([100, 200, 300, 400, 500, 600])  # 真实 token IDs
+
+# Step 1: 计算每个位置的 softmax 概率分布
+probs = F.softmax(logits, dim=-1)  # [6, 50000]
+
+# Step 2: 提取每个位置上真实词的概率
+# 使用 gather 操作，取出每个时间步的 correct token 的概率
+log_probs = F.log_softmax(logits, dim=-1)  # 更稳定
+predicted_log_probs = log_probs.gather(dim=-1, index=targets.unsqueeze(-1)).squeeze()
+
+# Step 3: 计算 NLL：对所有位置求和并取负号（但这里已经是负的了）
+nll = -predicted_log_probs.sum()  # 等价于 sum(-log P(x_t))
+
+# 或者更简洁地，直接使用交叉熵损失（等价于 NLL）
+loss = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1))
+上面的代码和下面的更简洁的写法之间的差异在哪里？
+
+# logits: [B, T, V], input_ids: [B, T]
+B, T, V = logits.shape
+logits = logits[:, :-1, :]                 	# shift
+targets = input_ids[:, 1:]             	# shift
+loss = F.cross_entropy(
+    logits.reshape(-1, V),
+    targets.reshape(-1),
+    ignore_index=pad_id,            	# 如无 pad 可去掉
+    reduction=‘mean’,                 	# 或 ‘sum‘ ，需保持一致
+)

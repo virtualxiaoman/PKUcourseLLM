@@ -1,0 +1,65 @@
+[
+  {
+    "name": "random_15",
+    "ratio": 0.15,
+    "mode": "random",
+    "norm_first": true,
+    "test_loss": 6.70562249515245,
+    "masked_accuracy": 0.02929535499077224,
+    "seconds": 86.0
+  },
+  {
+    "name": "random_30",
+    "ratio": 0.3,
+    "mode": "random",
+    "norm_first": true,
+    "test_loss": 6.666180628585977,
+    "masked_accuracy": 0.02980399350721544,
+    "seconds": 82.4
+  },
+  {
+    "name": "random_40",
+    "ratio": 0.4,
+    "mode": "random",
+    "norm_first": true,
+    "test_loss": 6.674011512904617,
+    "masked_accuracy": 0.041694624617908,
+    "seconds": 93.4
+  },
+  {
+    "name": "span_15",
+    "ratio": 0.15,
+    "mode": "span",
+    "norm_first": true,
+    "test_loss": 6.702662325932801,
+    "masked_accuracy": 0.03013108778596395,
+    "seconds": 93.0
+  },
+  {
+    "name": "span_30",
+    "ratio": 0.3,
+    "mode": "span",
+    "norm_first": true,
+    "test_loss": 6.672877120729937,
+    "masked_accuracy": 0.04177570921271953,
+    "seconds": 98.2
+  },
+  {
+    "name": "random_30_postln",
+    "ratio": 0.3,
+    "mode": "random",
+    "norm_first": false,
+    "test_loss": 6.604491093816463,
+    "masked_accuracy": 0.04178618282080359,
+    "seconds": 101.3
+  },
+  {
+    "name": "span_30_postln",
+    "ratio": 0.3,
+    "mode": "span",
+    "norm_first": false,
+    "test_loss": 6.632413457001016,
+    "masked_accuracy": 0.04211122473903602,
+    "seconds": 106.2
+  }
+]

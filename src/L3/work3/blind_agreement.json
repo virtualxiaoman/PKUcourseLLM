@@ -1,0 +1,61 @@
+{
+  "n": 9,
+  "pearson": 0.6868623742698995,
+  "spearman": 0.7333333333333333,
+  "pairs": [
+    {
+      "poem": "du_mu_farewell",
+      "version": "B_standard",
+      "author": 14,
+      "blind": 10
+    },
+    {
+      "poem": "du_mu_farewell",
+      "version": "A_direct",
+      "author": 11,
+      "blind": 10
+    },
+    {
+      "poem": "du_mu_farewell",
+      "version": "C_example",
+      "author": 8,
+      "blind": 5
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "version": "B_standard",
+      "author": 20,
+      "blind": 15
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "version": "A_direct",
+      "author": 13,
+      "blind": 14
+    },
+    {
+      "poem": "wang_wei_deer_park",
+      "version": "C_example",
+      "author": 15,
+      "blind": 11
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "version": "B_standard",
+      "author": 14,
+      "blind": 14
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "version": "A_direct",
+      "author": 16,
+      "blind": 14
+    },
+    {
+      "poem": "li_bai_quiet_night",
+      "version": "C_example",
+      "author": 19,
+      "blind": 11
+    }
+  ]
+}

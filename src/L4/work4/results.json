@@ -1,0 +1,267 @@
+{
+  "summary": {
+    "direct": {
+      "success_rate": 0.16666666666666666,
+      "avg_output_tokens": 19.333333333333332,
+      "avg_latency_s": 2.064833333333333
+    },
+    "decomposed": {
+      "success_rate": 0.0,
+      "avg_output_tokens": 124.0,
+      "avg_latency_s": 12.296
+    },
+    "multi_random": {
+      "success_rate": 0.0,
+      "avg_output_tokens": 20.666666666666668,
+      "avg_latency_s": 1.9793333333333332
+    },
+    "multi_verifier": {
+      "success_rate": 0.16666666666666666,
+      "avg_output_tokens": 19.333333333333332,
+      "avg_latency_s": 1.7761666666666667
+    },
+    "coverage": 0.16666666666666666,
+    "avg_candidates": {
+      "multi_random": 4,
+      "multi_verifier": 4,
+      "direct": 1,
+      "decomposed": 1
+    }
+  },
+  "rows": [
+    {
+      "rule": 0,
+      "en": "Only authorized personnel may enter the restricted area with a valid access badge, except maintenance staff accompanied by security.",
+      "direct": {
+        "ok": false,
+        "answer": "仅限经过授权的 personnel 方可进入受控区域，但保安随同的维护人员除外。",
+        "input_tokens": 37,
+        "output_tokens": 23,
+        "latency_s": 3.093
+      },
+      "decomposed": {
+        "ok": false,
+        "answer": "| 句子结构分析 | 条件 (Condition) | 否定 (Negation) | 例外 (Exception) |\n| :--- | :--- | :--- | :--- |\n| **Only authorized personnel** (只有授权人员) | 条件 | 否定 | 例外 |\n| **may enter** (可进入) | 条件 | 否定 | 例外 |\n| **with a valid access badge** (佩戴有效通行证) | 条件 | 否定 | 例外 |\n| **except maintenance staff** (但维护人员除外) | 条件 | 否定 | 例外 |\n| **accompanied by security** (由安保陪同) | 条件 | 否定 | 例外 |\n\n### 中文翻译\n**只有经过",
+        "input_tokens": 48,
+        "output_tokens": 160,
+        "latency_s": 16.202
+      },
+      "multi_random": {
+        "ok": false,
+        "answer": "仅限经过授权的 personnel 方可进入受控区域，但保安随同的维护人员除外。",
+        "input_tokens": 37,
+        "output_tokens": 23,
+        "latency_s": 2.35
+      },
+      "multi_verifier": {
+        "ok": false,
+        "answer": "仅限授权人员凭有效通行牌符进入受控区域，除随警卫配合的维护工作人员外不得进入。",
+        "input_tokens": 37,
+        "output_tokens": 27,
+        "latency_s": 2.692
+      },
+      "coverage": false,
+      "candidate_ok": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "rule": 1,
+      "en": "Visitors must not enter the laboratory unless a supervisor approves the request in writing.",
+      "direct": {
+        "ok": false,
+        "answer": "除非经书面审批，参观人员不得进入实验室。",
+        "input_tokens": 32,
+        "output_tokens": 14,
+        "latency_s": 1.462
+      },
+      "decomposed": {
+        "ok": false,
+        "answer": "| 句子结构分析 | 条件 | 否定 | 例外 |\n| :--- | :--- | :--- | :--- |\n| **Visitors must not enter the laboratory unless a supervisor approves the request in writing.** | 条件：除非（unless） | 否定：must not | 例外：in writing（书面） |\n\n### 翻译\n**除非工作人员在书面申请中获得批准，否则访客不得进入实验室。**\n\n---\n\n### 解析\n1.  **条件**：`unless` 意为“除非”，表示一种不存在的例外情况，即“除非……否则……\"。\n2.  **否定**：`must not` 意为“必须不”，表示一种必须遵守的规则，即“如果……则……\"",
+        "input_tokens": 43,
+        "output_tokens": 160,
+        "latency_s": 15.979
+      },
+      "multi_random": {
+        "ok": false,
+        "answer": "除非经书面审批，参观人员不得进入实验室。",
+        "input_tokens": 32,
+        "output_tokens": 14,
+        "latency_s": 1.537
+      },
+      "multi_verifier": {
+        "ok": false,
+        "answer": "访客不得进入实验室，除非他们有书面批准。",
+        "input_tokens": 32,
+        "output_tokens": 14,
+        "latency_s": 1.429
+      },
+      "coverage": false,
+      "candidate_ok": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "rule": 2,
+      "en": "Contractors may access the server room only after completing safety training, and they must be accompanied at all times.",
+      "direct": {
+        "ok": true,
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，并且他们必须在任何时候被陪同。",
+        "input_tokens": 38,
+        "output_tokens": 22,
+        "latency_s": 2.334
+      },
+      "decomposed": {
+        "ok": false,
+        "answer": "| 句子 | 条件 (Condition) | 否定 (Negation) | 例外 (Exception) |\n| :--- | :--- | :--- | :--- |\n| Contractors may access the server room only after completing safety training, and they must be accompanied at all times. | **安全培训必须完成** (Completed safety training) | **不能** (Cannot) | - |\n| they must be accompanied at all times. | **必须伴随** (Must be accompanied) | **不能** (Cannot) | - |\n\n**中文翻译：**\n承包商必须完成安全培训后才能进入服务器房间，且必须全程伴随。",
+        "input_tokens": 49,
+        "output_tokens": 137,
+        "latency_s": 14.103
+      },
+      "multi_random": {
+        "ok": false,
+        "answer": "承包商必须在完成安全知识培训后才能进入服务器室操作，而且在任何时间，每位人员都必须在管理人员的陪同下使用。",
+        "input_tokens": 38,
+        "output_tokens": 28,
+        "latency_s": 2.614
+      },
+      "multi_verifier": {
+        "ok": true,
+        "answer": "承包商只有在完成安全培训后，方可进入服务器机房，并且他们必须在任何时候被陪同。",
+        "input_tokens": 38,
+        "output_tokens": 22,
+        "latency_s": 1.706
+      },
+      "coverage": true,
+      "candidate_ok": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "rule": 3,
+      "en": "Staff are not permitted to remove confidential documents from the office without prior authorization.",
+      "direct": {
+        "ok": false,
+        "answer": "未经事先授权，办公室内的保密文件不得由工作人员擅自移除。",
+        "input_tokens": 31,
+        "output_tokens": 17,
+        "latency_s": 1.731
+      },
+      "decomposed": {
+        "ok": false,
+        "answer": "**句子分析：**\n*   **条件 (Condition)**：Staff（员工）\n*   **否定 (Negative)**：not permitted（不被允许）\n*   **例外 (Exception)**：office（办公室）\n\n**翻译：**\n员工在不事先获得授权的情况下，不得从办公室中移除保密文件。",
+        "input_tokens": 42,
+        "output_tokens": 68,
+        "latency_s": 6.257
+      },
+      "multi_random": {
+        "ok": false,
+        "answer": "未获得批准前，员工无权从办公室移除未经授权的保密文件。",
+        "input_tokens": 31,
+        "output_tokens": 18,
+        "latency_s": 1.596
+      },
+      "multi_verifier": {
+        "ok": false,
+        "answer": "未经授权不得从办公室内移除机密文件。",
+        "input_tokens": 31,
+        "output_tokens": 12,
+        "latency_s": 1.126
+      },
+      "coverage": false,
+      "candidate_ok": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "rule": 4,
+      "en": "If the alarm sounds, all personnel shall leave the building immediately, except emergency responders.",
+      "direct": {
+        "ok": false,
+        "answer": "如警报响起，所有人员应立即离开该建筑，除非是紧急救援人员。",
+        "input_tokens": 33,
+        "output_tokens": 20,
+        "latency_s": 1.883
+      },
+      "decomposed": {
+        "ok": false,
+        "answer": "这句话的条件是：**如果警报响起**。\n这句话的否定是：**如果警报响起，人员不得立即离开**。\n这句话的例外是：**紧急救援人员**。\n\n翻译如下：\n如果警报响起，所有人员必须在建筑内立即撤离，除非是紧急救援人员。",
+        "input_tokens": 44,
+        "output_tokens": 59,
+        "latency_s": 5.077
+      },
+      "multi_random": {
+        "ok": false,
+        "answer": "如警报响起，所有人员应立即离开该建筑，除非是紧急救援人员。",
+        "input_tokens": 33,
+        "output_tokens": 20,
+        "latency_s": 1.889
+      },
+      "multi_verifier": {
+        "ok": false,
+        "answer": "一旦警报声响起，所有人员应立即离开大楼，除应急人员外。",
+        "input_tokens": 33,
+        "output_tokens": 19,
+        "latency_s": 1.73
+      },
+      "coverage": false,
+      "candidate_ok": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "rule": 5,
+      "en": "Temporary badges expire after 24 hours and cannot be renewed without manager approval.",
+      "direct": {
+        "ok": false,
+        "answer": "临时徽章有效期为 24 小时，无需获得管理者批准即可失效。",
+        "input_tokens": 32,
+        "output_tokens": 20,
+        "latency_s": 1.886
+      },
+      "decomposed": {
+        "ok": false,
+        "answer": "| 句子 | 条件 (Condition) | 否定 (Negation) | 例外 (Exception) |\n| :--- | :--- | :--- | :--- |\n| **Temporary badges expire after 24 hours...** | 临时徽章有效期为 24 小时 | 如果徽章未过期... | ...（未过期，但需重新申领） |\n| ... | 不能在不获得经理批准的情况下... | ...（不能） | ...（有例外情况，如已过期） |\n| **Temporary badges expire after 24 hours...** | ...（需经理批准） | 除非... | ...（有例外情况，如已过期） |\n\n**中文翻译：**\n\n临时徽章有效期为 24 小时，不能",
+        "input_tokens": 43,
+        "output_tokens": 160,
+        "latency_s": 16.158
+      },
+      "multi_random": {
+        "ok": false,
+        "answer": "临时徽章有效期通常为 24 小时，未经管理负责人批准无法续印。",
+        "input_tokens": 32,
+        "output_tokens": 21,
+        "latency_s": 1.89
+      },
+      "multi_verifier": {
+        "ok": false,
+        "answer": "临时徽章在有效期为 24 小时后失效，无法通过经理审批进行补办。",
+        "input_tokens": 32,
+        "output_tokens": 22,
+        "latency_s": 1.974
+      },
+      "coverage": false,
+      "candidate_ok": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

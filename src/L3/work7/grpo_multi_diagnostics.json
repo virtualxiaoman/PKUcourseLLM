@@ -1,0 +1,50 @@
+{
+  "setup": {
+    "task": "a × b + c, two-digit a/b/c",
+    "init_adapter": "models/qwen08-sft50-multi",
+    "sft50_test_accuracy": 0.8,
+    "grpo_steps": 60,
+    "group_size": 8,
+    "reward": "exact 1.0 + format 0.1 + intermediate product 0.2",
+    "seed": 42,
+    "seconds": 428.7
+  },
+  "dynamics": [
+    {
+      "step": 10,
+      "grad_norm": 2.692,
+      "reward_mean": 0.98,
+      "reward_std": 0.1111,
+      "zero_std_ratio": 0.8
+    },
+    {
+      "step": 20,
+      "grad_norm": 5.767,
+      "reward_mean": 0.74,
+      "reward_std": 0.537,
+      "zero_std_ratio": 0.0
+    },
+    {
+      "step": 30,
+      "grad_norm": 7.428,
+      "reward_mean": 1.06,
+      "reward_std": 0.2484,
+      "zero_std_ratio": 0.6
+    },
+    {
+      "step": 40,
+      "grad_norm": 0.0,
+      "reward_mean": 1.3,
+      "reward_std": 0.0,
+      "zero_std_ratio": 1.0
+    }
+  ],
+  "finding": "Early steps have gradient and reward variance; around step 20-40 the training prompts are all solved (reward 1.3), zero variance, and the remaining budget gives no learning signal. SFT-50 is ~100% on training prompts but 80% on held-out test, so GRPO optimizes the training distribution and does not fix the distribution shift.",
+  "final_eval": {
+    "test_size": 200,
+    "base": 0.01,
+    "sft50": 0.84,
+    "grpo": 0.845,
+    "note": "independent base load; identical to first eval"
+  }
+}
