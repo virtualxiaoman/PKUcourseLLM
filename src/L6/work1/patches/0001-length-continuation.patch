@@ -1,3 +1,17 @@
+diff --git a/packages/agent/package.json b/packages/agent/package.json
+index b0453bb..9ebc113 100644
+--- a/packages/agent/package.json
++++ b/packages/agent/package.json
+@@ -24,7 +24,8 @@
+ 	},
+ 	"dependencies": {
+ 		"@earendil-works/pi-ai": "1.6.0",
+-		"@earendil-works/pi-schema": "1.6.0"
++		"@earendil-works/pi-schema": "1.6.0",
++		"@earendil-works/pi-telemetry": "^1.6.0"
+ 	},
+ 	"keywords": [
+ 		"ai",
 diff --git a/packages/agent/src/agent-loop.ts b/packages/agent/src/agent-loop.ts
 index 24497b2..43174e7 100644
 --- a/packages/agent/src/agent-loop.ts
@@ -35,10 +49,10 @@ index 24497b2..43174e7 100644
  			lastCompletedTurn = {
 diff --git a/packages/agent/test/length-continuation.test.ts b/packages/agent/test/length-continuation.test.ts
 new file mode 100644
-index 0000000..e4ada34
+index 0000000..fa2011a
 --- /dev/null
 +++ b/packages/agent/test/length-continuation.test.ts
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,165 @@
 +import {
 +	type AssistantMessage,
 +	createAssistantMessageEventStream,
@@ -144,5 +158,171 @@ index 0000000..e4ada34
 +				(m) => m.role === "user" && typeof m.content === "string" && m.content.includes("truncated"),
 +			),
 +		).toBe(true);
++	});
++});
++
++describe("length truncation guard and normal stop", () => {
++	it("stops after one continuation when the second response is still truncated", async () => {
++		let calls = 0;
++		const context: AgentContext = { messages: [], tools: [] };
++		const config: AgentLoopConfig = { model: createModel(), convertToLlm: identityConverter };
++
++		const stream = agentLoop([userMessage("write a very long answer")], context, config, undefined, () => {
++			const mock = createAssistantMessageEventStream();
++			queueMicrotask(() => {
++				mock.push({
++					type: "done",
++					reason: "length",
++					message: assistantMessage([{ type: "text", text: `part ${calls}` }], "length"),
++				});
++				calls++;
++			});
++			return mock;
++		});
++
++		for await (const _event of stream) {
++			// drain events
++		}
++		const messages = await stream.result();
++		const userMessages = messages.filter((m) => m.role === "user");
++
++		expect(calls).toBe(2);
++		expect(userMessages).toHaveLength(2);
++		expect(messages[messages.length - 1]?.stopReason).toBe("length");
++	});
++
++	it("does not add a continuation when the provider stops normally", async () => {
++		let calls = 0;
++		const context: AgentContext = { messages: [], tools: [] };
++		const config: AgentLoopConfig = { model: createModel(), convertToLlm: identityConverter };
++
++		const stream = agentLoop([userMessage("short answer")], context, config, undefined, () => {
++			const mock = createAssistantMessageEventStream();
++			queueMicrotask(() => {
++				mock.push({
++					type: "done",
++					reason: "stop",
++					message: assistantMessage([{ type: "text", text: "complete" }], "stop"),
++				});
++				calls++;
++			});
++			return mock;
++		});
++
++		for await (const _event of stream) {
++			// drain events
++		}
++		const messages = await stream.result();
++
++		expect(calls).toBe(1);
++		expect(messages.filter((m) => m.role === "user")).toHaveLength(1);
++	});
++});
+diff --git a/packages/agent/test/provider-length-integration.test.ts b/packages/agent/test/provider-length-integration.test.ts
+new file mode 100644
+index 0000000..94e4c1c
+--- /dev/null
++++ b/packages/agent/test/provider-length-integration.test.ts
+@@ -0,0 +1,102 @@
++import { once } from "node:events";
++import http from "node:http";
++import type { AddressInfo } from "node:net";
++import { streamSimple } from "@earendil-works/pi-ai/compat";
++import { afterEach, describe, expect, it } from "vitest";
++import { Agent } from "../src/index.ts";
++
++function sseChunk(content: string | null, finishReason: string | null) {
++	return `data: ${JSON.stringify({
++		id: "chatcmpl-local",
++		object: "chat.completion.chunk",
++		created: 0,
++		model: "local-test",
++		choices: [
++			{
++				index: 0,
++				delta: content === null ? {} : { role: "assistant", content },
++				finish_reason: finishReason,
++			},
++		],
++		...(finishReason ? { usage: { prompt_tokens: 1, completion_tokens: 1 } } : {}),
++	})}\n\n`;
++}
++
++const servers: http.Server[] = [];
++
++afterEach(async () => {
++	while (servers.length > 0) {
++		const server = servers.pop();
++		if (!server) continue;
++		server.close();
++		await once(server, "close");
++	}
++});
++
++describe("provider-level length integration", () => {
++	it("continues once after a real HTTP provider returns finish_reason=length", async () => {
++		let requests = 0;
++		const bodies: unknown[] = [];
++		const server = http.createServer(async (req, res) => {
++			if (req.method !== "POST" || req.url !== "/v1/chat/completions") {
++				res.writeHead(404).end();
++				return;
++			}
++			let raw = "";
++			for await (const chunk of req) raw += chunk.toString();
++			bodies.push(JSON.parse(raw));
++			requests += 1;
++			const isFirst = requests === 1;
++
++			res.writeHead(200, {
++				"content-type": "text/event-stream",
++				"cache-control": "no-cache",
++				connection: "keep-alive",
++			});
++			res.write(sseChunk(isFirst ? "part one" : "part two", isFirst ? "length" : "stop"));
++			res.write("data: [DONE]\n\n");
++			res.end();
++		});
++		servers.push(server);
++		server.listen(0, "127.0.0.1");
++		await once(server, "listening");
++		const { port } = server.address() as AddressInfo;
++
++		const agent = new Agent({
++			streamFn: streamSimple,
++			getApiKey: () => "test-key",
++			initialState: {
++				systemPrompt: "You are a helpful assistant.",
++				model: {
++					id: "local-test",
++					name: "Local Test",
++					api: "openai-completions",
++					provider: "openai",
++					baseUrl: `http://127.0.0.1:${port}/v1`,
++					reasoning: false,
++					input: ["text"],
++					cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
++					contextWindow: 8192,
++					maxTokens: 1024,
++				},
++				thinkingLevel: "off",
++				tools: [],
++			},
++		});
++
++		await agent.prompt("write a long answer");
++
++		const assistantTexts = agent.state.messages
++			.filter((m) => m.role === "assistant")
++			.map((m) =>
++				m.content
++					.map((block) => (block.type === "text" ? block.text : ""))
++					.join(""),
++			);
++
++		expect(requests).toBe(2);
++		expect(assistantTexts).toEqual(["part one", "part two"]);
++		expect(agent.state.isStreaming).toBe(false);
++		expect(JSON.stringify(bodies[1])).toContain("truncated");
 +	});
 +});

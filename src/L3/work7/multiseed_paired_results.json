@@ -1,0 +1,490 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "results": {
+    "42": {
+      "sft_metrics": {
+        "steps": 7,
+        "batch_size": 8,
+        "lr": 0.0001,
+        "train_seconds": 3.2,
+        "trainable_params": 13345792,
+        "seed": 42
+      },
+      "grpo_metrics": {
+        "train_seconds": 176.3,
+        "steps": 60,
+        "seed": 42,
+        "reward_mode": "partial",
+        "num_generations": 8,
+        "batch_size": 8,
+        "lr": 5e-06,
+        "beta": 0.0,
+        "data": "data/l3_arith_multi/train.jsonl",
+        "init_adapter": "models/qwen08-sft50-paired-s42"
+      },
+      "eval": {
+        "sft": {
+          "accuracy": 0.89,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 55.1
+        },
+        "grpo": {
+          "accuracy": 0.85,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 55.1
+        }
+      },
+      "grpo_dynamics": [
+        {
+          "step": 5,
+          "reward": 0.7374999716877937,
+          "reward_std": 0.2878751039505005,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 2.4539968967437744,
+          "loss": -1.4901161193847657e-09,
+          "entropy": 0.04094984419643879,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 10,
+          "reward": 0.9799999713897705,
+          "reward_std": 0.434005606174469,
+          "frac_reward_zero_std": 0.2,
+          "grad_norm": 5.094980239868164,
+          "loss": -2.9802322387695314e-09,
+          "entropy": 0.027037758287042378,
+          "completions/mean_length": 37.0
+        },
+        {
+          "step": 15,
+          "reward": 0.8499999716877937,
+          "reward_std": 0.08485281467437744,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 2.9802322387695314e-09,
+          "entropy": 0.020133018493652344,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 20,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.006029809545725584,
+          "completions/mean_length": 37.0
+        },
+        {
+          "step": 25,
+          "reward": 1.0599999621510505,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.014157995861023665,
+          "completions/mean_length": 35.45
+        },
+        {
+          "step": 30,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.023428401537239553,
+          "completions/mean_length": 35.925
+        },
+        {
+          "step": 35,
+          "reward": 1.1199999690055846,
+          "reward_std": 0.2090646207332611,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": 1.1920928955078126e-08,
+          "entropy": 0.01649424321949482,
+          "completions/mean_length": 37.025
+        },
+        {
+          "step": 40,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.008152909483760596,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 45,
+          "reward": 1.124999964237213,
+          "reward_std": 0.19492248296737671,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": 2.9802322387695314e-09,
+          "entropy": 0.015051573794335128,
+          "completions/mean_length": 37.225
+        },
+        {
+          "step": 50,
+          "reward": 1.1274999618530273,
+          "reward_std": 0.19303926229476928,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.02152321869507432,
+          "completions/mean_length": 35.625
+        },
+        {
+          "step": 55,
+          "reward": 1.2399999618530273,
+          "reward_std": 0.11109840869903564,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 1.7881393432617187e-08,
+          "entropy": 0.013346406072378159,
+          "completions/mean_length": 34.65
+        },
+        {
+          "step": 60,
+          "reward": 1.1799999594688415,
+          "reward_std": 0.12828539609909057,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.014964525867253543,
+          "completions/mean_length": 36.2
+        }
+      ]
+    },
+    "43": {
+      "sft_metrics": {
+        "steps": 7,
+        "batch_size": 8,
+        "lr": 0.0001,
+        "train_seconds": 2.9,
+        "trainable_params": 13345792,
+        "seed": 43
+      },
+      "grpo_metrics": {
+        "train_seconds": 170.7,
+        "steps": 60,
+        "seed": 43,
+        "reward_mode": "partial",
+        "num_generations": 8,
+        "batch_size": 8,
+        "lr": 5e-06,
+        "beta": 0.0,
+        "data": "data/l3_arith_multi/train.jsonl",
+        "init_adapter": "models/qwen08-sft50-paired-s43"
+      },
+      "eval": {
+        "sft": {
+          "accuracy": 0.85,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 55.3
+        },
+        "grpo": {
+          "accuracy": 0.86,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 54.9
+        }
+      },
+      "grpo_dynamics": [
+        {
+          "step": 5,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.009581008926033974,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 10,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.009793479554355144,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 15,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.009507682919502259,
+          "completions/mean_length": 35.4
+        },
+        {
+          "step": 20,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.006477381847798824,
+          "completions/mean_length": 37.0
+        },
+        {
+          "step": 25,
+          "reward": 0.9999999716877938,
+          "reward_std": 0.11109840869903564,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 5.960464477539063e-09,
+          "entropy": 0.012432233057916164,
+          "completions/mean_length": 35.4
+        },
+        {
+          "step": 30,
+          "reward": 0.8199999883770943,
+          "reward_std": 0.32016302943229674,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 0.0,
+          "loss": 1.7881393432617187e-08,
+          "entropy": 0.022542046010494234,
+          "completions/mean_length": 37.0
+        },
+        {
+          "step": 35,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.00942297801375389,
+          "completions/mean_length": 36.25
+        },
+        {
+          "step": 40,
+          "reward": 1.0624999523162841,
+          "reward_std": 0.16263455748558045,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": -2.6822090148925782e-08,
+          "entropy": 0.022929906286299227,
+          "completions/mean_length": 36.175
+        },
+        {
+          "step": 45,
+          "reward": 1.1199999690055846,
+          "reward_std": 0.2979910135269165,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 0.0,
+          "loss": 5.960464477539063e-09,
+          "entropy": 0.019002253375947475,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 50,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.006084941979497671,
+          "completions/mean_length": 35.4
+        },
+        {
+          "step": 55,
+          "reward": 1.2399999618530273,
+          "reward_std": 0.16970561742782592,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 6.2288007736206055,
+          "loss": 5.960464477539063e-09,
+          "entropy": 0.011100846156477929,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 60,
+          "reward": 0.977499957382679,
+          "reward_std": 0.18221076130867003,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": -2.0861625671386717e-08,
+          "entropy": 0.022030166070908307,
+          "completions/mean_length": 37.1
+        }
+      ]
+    },
+    "44": {
+      "sft_metrics": {
+        "steps": 7,
+        "batch_size": 8,
+        "lr": 0.0001,
+        "train_seconds": 2.8,
+        "trainable_params": 13345792,
+        "seed": 44
+      },
+      "grpo_metrics": {
+        "train_seconds": 174.8,
+        "steps": 60,
+        "seed": 44,
+        "reward_mode": "partial",
+        "num_generations": 8,
+        "batch_size": 8,
+        "lr": 5e-06,
+        "beta": 0.0,
+        "data": "data/l3_arith_multi/train.jsonl",
+        "init_adapter": "models/qwen08-sft50-paired-s44"
+      },
+      "eval": {
+        "sft": {
+          "accuracy": 0.885,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 55.6
+        },
+        "grpo": {
+          "accuracy": 0.905,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 54.9
+        }
+      },
+      "grpo_dynamics": [
+        {
+          "step": 5,
+          "reward": 1.059999978542328,
+          "reward_std": 0.33735000491142275,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 13.589024543762207,
+          "loss": -5.960464477539063e-09,
+          "entropy": 0.02801210368052125,
+          "completions/mean_length": 37.1
+        },
+        {
+          "step": 10,
+          "reward": 1.272499942779541,
+          "reward_std": 0.07778174281120301,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": -2.6822090148925782e-08,
+          "entropy": 0.010164217837154866,
+          "completions/mean_length": 35.375
+        },
+        {
+          "step": 15,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.012377540860325099,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 20,
+          "reward": 1.1549999594688416,
+          "reward_std": 0.19899606704711914,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": -2.9802322387695314e-09,
+          "entropy": 0.029277630615979433,
+          "completions/mean_length": 36.55
+        },
+        {
+          "step": 25,
+          "reward": 1.2699999570846559,
+          "reward_std": 0.08485280871391296,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 2.9802322387695314e-09,
+          "entropy": 0.011995370406657458,
+          "completions/mean_length": 36.375
+        },
+        {
+          "step": 30,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.018601509230211376,
+          "completions/mean_length": 38.175
+        },
+        {
+          "step": 35,
+          "reward": 1.2149999618530274,
+          "reward_std": 0.18180907964706422,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": -2.9802322387695314e-09,
+          "entropy": 0.0129893796518445,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 40,
+          "reward": 1.209999966621399,
+          "reward_std": 0.12421180009841919,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 12.649335861206055,
+          "loss": -8.940696716308593e-09,
+          "entropy": 0.009964755363762378,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 45,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.005431483965367079,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 50,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.006482662819325924,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 55,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.005640558525919914,
+          "completions/mean_length": 36.175
+        },
+        {
+          "step": 60,
+          "reward": 1.0899999856948852,
+          "reward_std": 0.33327640891075133,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 3.0562217235565186,
+          "loss": -1.7881393432617187e-08,
+          "entropy": 0.027010756358504296,
+          "completions/mean_length": 35.725
+        }
+      ]
+    }
+  },
+  "base_reference": {
+    "accuracy": 0.01,
+    "format_rate": 0.01,
+    "avg_output_chars": 210.42,
+    "seconds": 172.2
+  },
+  "total_seconds": 953.3
+}

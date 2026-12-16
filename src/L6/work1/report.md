@@ -1,6 +1,6 @@
 # L6 作业1：智能体系统的代码研读与改造——Pi 的输出截断处理
 
-**核心结论：Pi 对“截断的工具调用”已有 fail-fast 保护，但纯文本被 `length` 截断时会静默结束；本次补丁在 `agent-loop.ts` 注入一次“继续”消息，并加了单次续写保护。故障测试从 `expected 1 to be 2` 的失败变为通过，`agent-loop` 原有 40 个测试加新增 1 个测试共 41 个全过。**
+**核心结论：Pi 对“截断的工具调用”已有 fail-fast 保护，但纯文本被 `length` 截断时会静默结束；本次补丁在 `agent-loop.ts` 注入一次“继续”消息，并加了单次续写保护。故障测试从 `expected 1 to be 2` 的失败变为通过；补了 HTTP provider 层 `finish_reason=length` 集成测试、连续截断与正常停止回归测试后，`packages/agent` 全量 7 个测试文件、100 个测试全部通过。**
 
 ## 1. 任务与仓库版本
 
@@ -39,11 +39,13 @@ Pi 的主循环在 `packages/agent/src/agent-loop.ts`：
 
 ## 3. 故障注入与复现
 
-新增测试 `test/length-continuation.test.ts`：
+新增测试 `test/length-continuation.test.ts` 覆盖三件事：
 
-- 第一次 mock 响应：assistant 文本 `part one`，`stopReason: "length"`；
-- 第二次 mock 响应：assistant 文本 `part two`，`stopReason: "stop"`；
-- 期望：模型被调用 2 次，最终 transcript 包含 `part one`、一条包含 “truncated” 的 user 续写消息、以及 `part two`。
+- 第一次 mock 响应：assistant 文本 `part one`，`stopReason: "length"`；第二次 `part two`、`stopReason: "stop"`。期望模型调用 2 次，transcript 含 `part one`、一条包含 “truncated” 的续写 user 消息和 `part two`。
+- 连续两次都返回 `length` 时，只续写一次（总共 2 次模型调用）就结束，验证守卫不会无限续写。
+- 正常 `stop` 时不额外续写（只调用 1 次）。
+
+此外新增 `test/provider-length-integration.test.ts`：启动一个本地 OpenAI-compatible HTTP 服务，按真实 SSE 协议返回 `finish_reason=length` 和 `finish_reason=stop`，通过 Pi 的 provider 层（`streamSimple` + `Agent`）验证第一次响应被截断后会发出第二次 HTTP 请求，且第二次请求中带有续写指令。
 
 **补丁前**（`evidence/before.txt`）：
 
@@ -55,15 +57,15 @@ Tests       1 failed (1)
 
 即：只调用 1 次，循环静默结束，缺口复现。
 
-**补丁后**（`evidence/after.txt`）：
+**补丁后**（`evidence/after.txt`，完整输出）：
 
 ```
-Test Files  2 passed (2)
-Tests       41 passed (41)
-Duration    1.14s
+Test Files  7 passed (7)
+Tests       100 passed (100)
+Duration    2.08s
 ```
 
-其中 40 个来自原有 `agent-loop.test.ts`，1 个来自新增测试。
+其中包含原有的 5 个测试文件，以及新增的 `length-continuation.test.ts` 和 `provider-length-integration.test.ts`。
 
 ## 4. 最小补丁
 
@@ -97,13 +99,14 @@ pendingMessages = (await config.getSteeringMessages?.()) || [];
 
 `getSteeringMessages` 未配置时，这个赋值会把刚注入的消息覆盖成空数组。直接写入 `currentContext` / `newMessages`，并置 `hasMoreToolCalls = true`，才能让内层循环稳定进入下一轮。这是一个真实的实现不变量，也是补丁过程中最有价值的发现。
 
-补丁文件：[patches/0001-length-continuation.patch](patches/0001-length-continuation.patch)（148 行，包含源码修改与 107 行测试）。
+补丁文件：[patches/0001-length-continuation.patch](patches/0001-length-continuation.patch)（328 行，包含源码修改、两个测试文件和 `package.json` 依赖声明）。
 
 ## 5. 回归与验证
 
 - **原有行为**：`agent-loop.test.ts` 40 个测试全部通过，包括“截断的工具调用不执行”的既有测试；新增分支只在 `toolCalls.length === 0` 时触发，不改变工具有关路径。
-- **新增行为**：文本截断时只续写一次；第二次仍是 `length` 时不继续，避免无限循环。
-- **全量测试的限制**：`npx vitest --run` 的 46 个测试通过，但有 2 个测试文件在收集阶段失败，提示缺少 `models.generated.ts` 一类生成文件。这是稀疏克隆没有拉取生成资产导致的，与本补丁无关；主套件 `agent-loop.test.ts` 与新增测试均通过。报告不把这两个收集失败算作回归失败。
+- **新增行为**：文本截断时只续写一次；第二次仍是 `length` 时不继续，避免无限循环；正常 `stop` 不受影响。
+- **provider 集成**：本地 OpenAI-compatible HTTP 服务按 SSE 返回 `finish_reason=length` → `stop`，Agent 实际发出两次 HTTP 请求，第二次请求携带续写消息。
+- **全量测试**：`npx vitest --run` 共 7 个测试文件、100 个测试全部通过。此前缺失的 `packages/ai/src/providers/data/*.json`（43 个数据文件加 `.manifest.json`）已从本地安装的 `pi-ai` 包 `dist/providers/data` 补齐，两个测试文件不再在收集阶段失败。
 
 ## 6. 设计对比：Pi / OpenClaw / DSH
 
@@ -125,11 +128,11 @@ pendingMessages = (await config.getSteeringMessages?.()) || [];
 
 ## 7. 结论与下一步
 
-本次完成了一个可复验的最小工程闭环：定位 `agent-loop.ts` 的截断分支，构造“纯文本截断”故障，复现静默结束，补一次续写，跑通 41 个测试。补丁的价值不在代码量，而在发现了 `pendingMessages` 会被 steering 轮询覆盖这一实现不变量。
+本次完成了一个可复验的最小工程闭环：定位 `agent-loop.ts` 的截断分支，构造“纯文本截断”故障，复现静默结束，补一次续写，补齐 HTTP provider 集成与守卫测试，跑通 `agent` 包全量 7 个测试文件、100 个测试。补丁的价值不在代码量，而在发现了 `pendingMessages` 会被 steering 轮询覆盖这一实现不变量。
 
-**局限：** 只验证了 mock stream 的 `length` 语义；没有接真实 provider 的 `finish_reason`；只续写一次，重复截断时仍会结束；稀疏克隆导致全量测试有 2 个收集失败。
+**局限：** 没有接真实厂商的远程 API，provider 集成测试用的是本地 OpenAI-compatible HTTP 服务（验证了 SSE 与 `finish_reason` 协议层，不验证真实模型的截断行为）；只续写一次，重复截断时仍会结束；未深入对读 Claude Code 公开材料；未组成真实 2–3 人小组。
 
-**下一步：** 用真实 OpenAI-compatible provider 的 `finish_reason=length` 做集成测试；把“续写一次仍截断”转成用户可见警告；在 `coding-agent` 的事件总线里补一个 `turn_truncated` 事件，供 UI 与遥测消费。
+**下一步：** 接一个真实 provider（带凭证、真实模型和 token 限制）做 `finish_reason=length` 端到端验证；把“续写一次仍截断”转成用户可见警告；在 `coding-agent` 的事件总线里补一个 `turn_truncated` 事件，供 UI 与遥测消费。
 
 ## 附录：复现命令
 
@@ -137,7 +140,9 @@ pendingMessages = (await config.getSteeringMessages?.()) || [];
 # 依赖（在 packages/agent 内，使用已发布的 pi-ai/schema/telemetry）
 cd third_party/pi/packages/agent
 npm install --ignore-scripts --workspaces=false --no-audit --no-fund
-npx vitest --run test/agent-loop.test.ts test/length-continuation.test.ts
+# 补齐测试所需的生成模型数据（复制自已安装的 pi-ai 包）
+cp -a node_modules/@earendil-works/pi-ai/dist/providers/data/. ../ai/src/providers/data/
+npx vitest --run
 
 # 证据
 src/L6/work1/evidence/before.txt

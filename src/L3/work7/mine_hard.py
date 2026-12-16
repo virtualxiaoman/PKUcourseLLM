@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -28,17 +29,26 @@ def extract(text: str):
 
 
 def main() -> None:
-    rows = [json.loads(line) for line in open("data/l3_arith_multi/train.jsonl", encoding="utf-8")][:300]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="data/l3_arith_multi/train.jsonl")
+    parser.add_argument("--adapter", default="models/qwen08-sft50-multi")
+    parser.add_argument("--limit", type=int, default=300)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--max-new-tokens", type=int, default=128)
+    parser.add_argument("--out", default="data/l3_arith_multi/hard_train.jsonl")
+    args = parser.parse_args()
+
+    rows = [json.loads(line) for line in open(args.data, encoding="utf-8")][: args.limit]
     tok = AutoTokenizer.from_pretrained(MODEL)
     base = Qwen3_5ForConditionalGeneration.from_pretrained(
         MODEL, torch_dtype=torch.bfloat16, device_map="cuda", use_kernels=False
     )
-    model = PeftModel.from_pretrained(base, ADAPTER).eval()
+    model = PeftModel.from_pretrained(base, args.adapter).eval()
 
     hard = []
     with torch.inference_mode():
-        for start in range(0, len(rows), 8):
-            batch = rows[start : start + 8]
+        for start in range(0, len(rows), args.batch_size):
+            batch = rows[start : start + args.batch_size]
             prompts = [
                 tok.apply_chat_template(
                     [{"role": "user", "content": r["prompt"]}], tokenize=False, add_generation_prompt=True
@@ -47,7 +57,7 @@ def main() -> None:
             ]
             enc = tok(prompts, return_tensors="pt", padding=True).to("cuda")
             out = model.generate(
-                **enc, max_new_tokens=128, do_sample=False, pad_token_id=tok.eos_token_id
+                **enc, max_new_tokens=args.max_new_tokens, do_sample=False, pad_token_id=tok.eos_token_id
             )
             texts = tok.batch_decode(out[:, enc["input_ids"].shape[1] :], skip_special_tokens=True)
             for row, text in zip(batch, texts):
@@ -55,7 +65,8 @@ def main() -> None:
                     hard.append(row)
             print(f"{start + len(batch)}/{len(rows)} hard={len(hard)}", flush=True)
 
-    out_path = Path("data/l3_arith_multi/hard_train.jsonl")
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as fh:
         for row in hard:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")

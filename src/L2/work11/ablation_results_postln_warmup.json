@@ -1,0 +1,12 @@
+[
+  {
+    "name": "random_30_postln_warmup",
+    "ratio": 0.3,
+    "mode": "random",
+    "norm_first": false,
+    "test_loss": 6.346674680709839,
+    "masked_accuracy": 0.03803453947368421,
+    "seconds": 392.4,
+    "params": 16405632
+  }
+]

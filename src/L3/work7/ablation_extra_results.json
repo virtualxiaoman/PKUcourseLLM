@@ -1,0 +1,368 @@
+{
+  "init_adapter": "models/qwen08-sft50-paired-s42",
+  "experiments": {
+    "exact_group8": {
+      "config": {
+        "reward_mode": "exact",
+        "num_generations": 8,
+        "out": "models/qwen08-grpo-exact-s42"
+      },
+      "metrics": {
+        "train_seconds": 176.3,
+        "steps": 60,
+        "seed": 42,
+        "reward_mode": "exact",
+        "num_generations": 8,
+        "batch_size": 8,
+        "lr": 5e-06,
+        "beta": 0.0,
+        "data": "data/l3_arith_multi/train.jsonl",
+        "init_adapter": "models/qwen08-sft50-paired-s42"
+      },
+      "eval": {
+        "grpo": {
+          "accuracy": 0.845,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 55.8,
+          "examples": [
+            {
+              "prompt": "计算 80 × 75 + 27。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "6027",
+              "pred": "6027",
+              "text": "80 × 75 = 6000\n6000 + 27 = 6027\n\\boxed{6027}\n"
+            },
+            {
+              "prompt": "计算 87 × 18 + 66。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "1632",
+              "pred": "1632",
+              "text": "87 × 18 = 1566\n1566 + 66 = 1632\n\\boxed{1632}\n"
+            },
+            {
+              "prompt": "计算 19 × 13 + 55。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "302",
+              "pred": "302",
+              "text": "19 × 13 = 247\n247 + 55 = 302\n\\boxed{302}\n"
+            },
+            {
+              "prompt": "计算 76 × 21 + 24。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "1620",
+              "pred": "1640",
+              "text": "76 × 21 = 1616\n1616 + 24 = 1640\n\\boxed{1640}\n"
+            },
+            {
+              "prompt": "计算 46 × 81 + 67。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "3793",
+              "pred": "3793",
+              "text": "46 × 81 = 3726\n3726 + 67 = 3793\n\\boxed{3793}\n"
+            }
+          ]
+        }
+      },
+      "dynamics": [
+        {
+          "step": 5,
+          "reward": 0.6225000187754631,
+          "reward_std": 0.2520022690296173,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 2.42661190032959,
+          "loss": 2.9802322387695314e-09,
+          "entropy": 0.0411463487893343,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 10,
+          "reward": 0.775000023841858,
+          "reward_std": 0.370312374830246,
+          "frac_reward_zero_std": 0.2,
+          "grad_norm": 5.165606498718262,
+          "loss": 5.3644180297851564e-08,
+          "entropy": 0.027341081015765666,
+          "completions/mean_length": 37.0
+        },
+        {
+          "step": 15,
+          "reward": 0.7250000163912773,
+          "reward_std": 0.07071067690849304,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": -2.9802322387695314e-09,
+          "entropy": 0.02055933987721801,
+          "completions/mean_length": 36.2
+        },
+        {
+          "step": 20,
+          "reward": 1.100000023841858,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.0059947091154754165,
+          "completions/mean_length": 37.0
+        },
+        {
+          "step": 25,
+          "reward": 0.9000000193715095,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.014097568299621343,
+          "completions/mean_length": 35.45
+        },
+        {
+          "step": 30,
+          "reward": 1.100000023841858,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.02303109420463443,
+          "completions/mean_length": 35.925
+        },
+        {
+          "step": 35,
+          "reward": 0.9750000238418579,
+          "reward_std": 0.10350984334945679,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 1.6391277313232423e-08,
+          "entropy": 0.016362240724265575,
+          "completions/mean_length": 37.025
+        },
+        {
+          "step": 40,
+          "reward": 1.100000023841858,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.00803575050085783,
+          "completions/mean_length": 35.5
+        },
+        {
+          "step": 45,
+          "reward": 0.9500000238418579,
+          "reward_std": 0.17422052025794982,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": 2.2351741790771484e-08,
+          "entropy": 0.014563970267772675,
+          "completions/mean_length": 37.225
+        },
+        {
+          "step": 50,
+          "reward": 0.895000022649765,
+          "reward_std": 0.24287009239196777,
+          "frac_reward_zero_std": 0.4,
+          "grad_norm": 4.3633341789245605,
+          "loss": 5.960464477539063e-09,
+          "entropy": 0.021405411045998336,
+          "completions/mean_length": 35.525
+        },
+        {
+          "step": 55,
+          "reward": 1.0500000238418579,
+          "reward_std": 0.09258201122283935,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.027769719157367943,
+          "completions/mean_length": 34.625
+        },
+        {
+          "step": 60,
+          "reward": 1.025000023841858,
+          "reward_std": 0.1632926881313324,
+          "frac_reward_zero_std": 0.6,
+          "grad_norm": 0.0,
+          "loss": 1.7881393432617187e-08,
+          "entropy": 0.016512371879070998,
+          "completions/mean_length": 36.1
+        }
+      ]
+    },
+    "partial_group4": {
+      "config": {
+        "reward_mode": "partial",
+        "num_generations": 4,
+        "out": "models/qwen08-grpo-g4-s42"
+      },
+      "metrics": {
+        "train_seconds": 176.7,
+        "steps": 60,
+        "seed": 42,
+        "reward_mode": "partial",
+        "num_generations": 4,
+        "batch_size": 8,
+        "lr": 5e-06,
+        "beta": 0.0,
+        "data": "data/l3_arith_multi/train.jsonl",
+        "init_adapter": "models/qwen08-sft50-paired-s42"
+      },
+      "eval": {
+        "grpo": {
+          "accuracy": 0.865,
+          "format_rate": 1.0,
+          "avg_output_chars": 44.46,
+          "seconds": 55.5,
+          "examples": [
+            {
+              "prompt": "计算 80 × 75 + 27。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "6027",
+              "pred": "6027",
+              "text": "80 × 75 = 6000\n6000 + 27 = 6027\n\\boxed{6027}\n"
+            },
+            {
+              "prompt": "计算 87 × 18 + 66。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "1632",
+              "pred": "1632",
+              "text": "87 × 18 = 1566\n1566 + 66 = 1632\n\\boxed{1632}\n"
+            },
+            {
+              "prompt": "计算 19 × 13 + 55。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "302",
+              "pred": "302",
+              "text": "19 × 13 = 247\n247 + 55 = 302\n\\boxed{302}\n"
+            },
+            {
+              "prompt": "计算 76 × 21 + 24。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "1620",
+              "pred": "1640",
+              "text": "76 × 21 = 1616\n1616 + 24 = 1640\n\\boxed{1640}\n"
+            },
+            {
+              "prompt": "计算 46 × 81 + 67。请逐步计算，最后一行写成 \\boxed{答案}。",
+              "gold": "3793",
+              "pred": "3793",
+              "text": "46 × 81 = 3726\n3726 + 67 = 3793\n\\boxed{3793}\n"
+            }
+          ]
+        }
+      },
+      "dynamics": [
+        {
+          "step": 5,
+          "reward": 0.9199999928474426,
+          "reward_std": 0.559546822309494,
+          "frac_reward_zero_std": 0.5,
+          "grad_norm": 3.6237082481384277,
+          "loss": 8.940696716308593e-09,
+          "entropy": 0.022871650569140912,
+          "completions/mean_length": 36.6
+        },
+        {
+          "step": 10,
+          "reward": 1.0599999666213988,
+          "reward_std": 0.25657079219818113,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.019161702413111926,
+          "completions/mean_length": 36.55
+        },
+        {
+          "step": 15,
+          "reward": 1.1799999713897704,
+          "reward_std": 0.20906460881233216,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 7.450580596923828e-09,
+          "entropy": 0.023738824389874937,
+          "completions/mean_length": 35.25
+        },
+        {
+          "step": 20,
+          "reward": 1.1799999594688415,
+          "reward_std": 0.12828539609909057,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.03960307724773884,
+          "completions/mean_length": 38.175
+        },
+        {
+          "step": 25,
+          "reward": 1.1799999713897704,
+          "reward_std": 0.2221968173980713,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.019423523917794228,
+          "completions/mean_length": 35.825
+        },
+        {
+          "step": 30,
+          "reward": 1.1499999642372132,
+          "reward_std": 0.21313820481300355,
+          "frac_reward_zero_std": 0.9,
+          "grad_norm": 0.0,
+          "loss": -1.4901161193847657e-09,
+          "entropy": 0.022941811196506023,
+          "completions/mean_length": 35.125
+        },
+        {
+          "step": 35,
+          "reward": 1.2399999618530273,
+          "reward_std": 0.16970561742782592,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 3.3874237537384033,
+          "loss": 8.940696716308593e-09,
+          "entropy": 0.012660193536430598,
+          "completions/mean_length": 35.0
+        },
+        {
+          "step": 40,
+          "reward": 1.2999999523162842,
+          "reward_std": 0.0,
+          "frac_reward_zero_std": 1.0,
+          "grad_norm": 0.0,
+          "loss": 0.0,
+          "entropy": 0.010758554842323065,
+          "completions/mean_length": 36.025
+        },
+        {
+          "step": 45,
+          "reward": 1.2699999570846559,
+          "reward_std": 0.08485280871391296,
+          "frac_reward_zero_std": 0.9,
+          "grad_norm": 0.0,
+          "loss": 4.470348358154297e-09,
+          "entropy": 0.01025876309722662,
+          "completions/mean_length": 35.4
+        },
+        {
+          "step": 50,
+          "reward": 1.2399999618530273,
+          "reward_std": 0.16970561742782592,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 8.940696716308593e-09,
+          "entropy": 0.009667064994573593,
+          "completions/mean_length": 35.4
+        },
+        {
+          "step": 55,
+          "reward": 1.2424999475479126,
+          "reward_std": 0.16263455152511597,
+          "frac_reward_zero_std": 0.8,
+          "grad_norm": 0.0,
+          "loss": 1.1920928955078126e-08,
+          "entropy": 0.00973423821851611,
+          "completions/mean_length": 36.575
+        },
+        {
+          "step": 60,
+          "reward": 1.209999966621399,
+          "reward_std": 0.2545584261417389,
+          "frac_reward_zero_std": 0.7,
+          "grad_norm": 3.219602108001709,
+          "loss": 1.3411045074462891e-08,
+          "entropy": 0.016745656076818705,
+          "completions/mean_length": 36.8
+        }
+      ]
+    }
+  },
+  "total_seconds": 502.1
+}

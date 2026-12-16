@@ -1,0 +1,12 @@
+{
+  "train_seconds": 174.8,
+  "steps": 60,
+  "seed": 44,
+  "reward_mode": "partial",
+  "num_generations": 8,
+  "batch_size": 8,
+  "lr": 5e-06,
+  "beta": 0.0,
+  "data": "data/l3_arith_multi/train.jsonl",
+  "init_adapter": "models/qwen08-sft50-paired-s44"
+}

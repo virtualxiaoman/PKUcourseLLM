@@ -1,0 +1,209 @@
+{
+  "paired_multiseed": {
+    "per_seed": {
+      "42": {
+        "sft": 0.89,
+        "grpo_random": 0.85,
+        "diff": -0.04,
+        "zero_std_ratio_mean": 0.733,
+        "reward_std_mean": 0.137,
+        "nonzero_grad_logged": 2,
+        "logged_steps": 12
+      },
+      "43": {
+        "sft": 0.85,
+        "grpo_random": 0.86,
+        "diff": 0.01,
+        "zero_std_ratio_mean": 0.783,
+        "reward_std_mean": 0.104,
+        "nonzero_grad_logged": 1,
+        "logged_steps": 12
+      },
+      "44": {
+        "sft": 0.885,
+        "grpo_random": 0.905,
+        "diff": 0.02,
+        "zero_std_ratio_mean": 0.783,
+        "reward_std_mean": 0.112,
+        "nonzero_grad_logged": 3,
+        "logged_steps": 12
+      }
+    },
+    "sft": {
+      "mean": 0.875,
+      "sd": 0.0218,
+      "values": [
+        0.89,
+        0.85,
+        0.885
+      ]
+    },
+    "grpo_random": {
+      "mean": 0.8717,
+      "sd": 0.0293,
+      "values": [
+        0.85,
+        0.86,
+        0.905
+      ]
+    },
+    "diff_grpo_minus_sft": {
+      "mean": -0.0033,
+      "sd": 0.0321,
+      "values": [
+        -0.04,
+        0.01,
+        0.02
+      ]
+    },
+    "note": "200 examples per seed; paired SFT-50 and GRPO 60 steps, group 8, partial reward, lr 5e-6"
+  },
+  "hard_mining": {
+    "per_seed": {
+      "42": {
+        "hard_count": 40,
+        "hard_grpo": 0.905,
+        "paired_sft": 0.89,
+        "paired_random_grpo": 0.85,
+        "diff_vs_sft": 0.015,
+        "diff_vs_random_grpo": 0.055,
+        "zero_std_ratio_mean": 0.483,
+        "reward_std_mean": 0.27,
+        "nonzero_grad_logged": 7,
+        "logged_steps": 12
+      },
+      "43": {
+        "hard_count": 53,
+        "hard_grpo": 0.935,
+        "paired_sft": 0.85,
+        "paired_random_grpo": 0.86,
+        "diff_vs_sft": 0.085,
+        "diff_vs_random_grpo": 0.075,
+        "zero_std_ratio_mean": 0.367,
+        "reward_std_mean": 0.338,
+        "nonzero_grad_logged": 7,
+        "logged_steps": 12
+      },
+      "44": {
+        "hard_count": 50,
+        "hard_grpo": 0.885,
+        "paired_sft": 0.885,
+        "paired_random_grpo": 0.905,
+        "diff_vs_sft": 0.0,
+        "diff_vs_random_grpo": -0.02,
+        "zero_std_ratio_mean": 0.383,
+        "reward_std_mean": 0.317,
+        "nonzero_grad_logged": 6,
+        "logged_steps": 12
+      }
+    },
+    "hard_grpo": {
+      "mean": 0.9083,
+      "sd": 0.0252,
+      "values": [
+        0.905,
+        0.935,
+        0.885
+      ]
+    },
+    "diff_vs_sft": {
+      "mean": 0.0333,
+      "sd": 0.0454,
+      "values": [
+        0.015,
+        0.085,
+        0.0
+      ]
+    },
+    "diff_vs_random_grpo": {
+      "mean": 0.0367,
+      "sd": 0.0501,
+      "values": [
+        0.055,
+        0.075,
+        -0.02
+      ]
+    },
+    "note": "hard prompts mined from first 400 training prompts per seed; 60 GRPO steps, group 8, partial reward"
+  },
+  "ood_eval": {
+    "per_seed": {
+      "42": {
+        "sft": 0.73,
+        "grpo": 0.75,
+        "diff": 0.02
+      },
+      "43": {
+        "sft": 0.74,
+        "grpo": 0.8,
+        "diff": 0.06
+      },
+      "44": {
+        "sft": 0.72,
+        "grpo": 0.79,
+        "diff": 0.07
+      }
+    },
+    "sft": {
+      "mean": 0.73,
+      "sd": 0.01,
+      "values": [
+        0.73,
+        0.74,
+        0.72
+      ]
+    },
+    "grpo": {
+      "mean": 0.78,
+      "sd": 0.0265,
+      "values": [
+        0.75,
+        0.8,
+        0.79
+      ]
+    },
+    "diff": {
+      "mean": 0.05,
+      "sd": 0.0265,
+      "values": [
+        0.02,
+        0.06,
+        0.07
+      ]
+    },
+    "note": "100 OOD examples with three-digit a; same adapters as paired multi-seed"
+  },
+  "config_ablations": {
+    "exact_group8": {
+      "config": {
+        "reward_mode": "exact",
+        "num_generations": 8,
+        "out": "models/qwen08-grpo-exact-s42"
+      },
+      "accuracy": 0.845,
+      "format_rate": 1.0,
+      "zero_std_ratio_mean": 0.717,
+      "reward_std_mean": 0.122,
+      "nonzero_grad_logged": 3,
+      "logged_steps": 12
+    },
+    "partial_group4": {
+      "config": {
+        "reward_mode": "partial",
+        "num_generations": 4,
+        "out": "models/qwen08-grpo-g4-s42"
+      },
+      "accuracy": 0.865,
+      "format_rate": 1.0,
+      "zero_std_ratio_mean": 0.833,
+      "reward_std_mean": 0.203,
+      "nonzero_grad_logged": 3,
+      "logged_steps": 12
+    }
+  },
+  "single_seed_reference": {
+    "sft": 0.84,
+    "grpo": 0.845,
+    "old_sft50_200_test": 0.84
+  }
+}

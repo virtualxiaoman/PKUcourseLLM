@@ -68,3 +68,13 @@ advantages = advantages / (std_rewards + 1e-4)
 | RLVR 的验证器 | 用户自定义 `reward_funcs` | 验证器是否覆盖失败模式 |
 
 代码走读的价值在于：它把“方法名”拆成可以逐项检查的实现选择。同一个 GRPO，在不同 `loss_type`、`beta`、组大小和奖励函数下，行为可能明显不同；报告实验结果时必须记录这些配置。
+
+## 5. 交叉对照：verl 的 GRPO 实现
+
+除了 TRL 1.20，我还对照了 verl 的 `verl/trainer/ppo/core_algos.py`（main 分支，2026-12-16 通过 jsDelivr 读取）：
+
+- **组内优势**：`compute_grpo_outcome_advantage` 按 prompt 的 `index` 把多个 response 的标量奖励分组，计算组内均值与标准差；默认 `epsilon=1e-6`，`norm_adv_by_std_in_grpo=True` 时执行 `(score - mean) / (std + epsilon)`，可通过参数关闭按标准差缩放；组内只有一个样本时 mean=0、std=1。随后优势乘 `response_mask` 广播到 token 级。
+- **策略损失**：`compute_policy_loss` 用 `log_prob - old_log_prob` 计算 `ratio = exp(Δlogp)`，默认做 `clip(ratio, 1-cliprange_low, 1+cliprange_high)` 的双端裁剪；`pg_losses1 = -A * ratio`、`pg_losses2 = -A * clip(ratio)`，取 `max`；负优势时还支持 `clip_ratio_c=3.0` 的 dual-clip 下界；最后按 `loss_agg_mode="token-mean"` 在 `response_mask` 上聚合。
+- **与 TRL 的差异**：核心的组内标准化公式一致；差异主要在 epsilon（verl 默认 1e-6，TRL 实现为 1e-4）、是否按组内 std 标准化（verl 可关闭，即 Dr.GRPO 风格）、裁剪上下界是否可分开、是否启用 dual-clip，以及 loss 聚合模式。两边都把“组内奖励没有方差 → 优势为 0”作为自然的数学结果，而不是特殊分支。
+
+这让我更确定实验里的零方差不是某一个库的 bug：TRL 和 verl 的 GRPO 都把组内比较当作优势估计的前提。

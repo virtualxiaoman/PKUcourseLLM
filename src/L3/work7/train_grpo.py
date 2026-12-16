@@ -62,6 +62,7 @@ def main() -> None:
     parser.add_argument("--beta", type=float, default=0.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-completion-length", type=int, default=128)
+    parser.add_argument("--metrics-out", default="src/L3/work7/grpo_metrics.json")
     args = parser.parse_args()
     global REWARD_MODE
     REWARD_MODE = args.reward_mode
@@ -116,8 +117,21 @@ def main() -> None:
     trainer.train()
     trainer.save_model(args.out)
     tokenizer.save_pretrained(args.out)
-    metrics = {"train_seconds": round(time.perf_counter() - started, 1), "steps": args.max_steps}
-    Path("src/L3/work7/grpo_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    metrics = {
+        "train_seconds": round(time.perf_counter() - started, 1),
+        "steps": args.max_steps,
+        "seed": args.seed,
+        "reward_mode": args.reward_mode,
+        "num_generations": args.num_generations,
+        "batch_size": args.batch_size,
+        "lr": args.lr,
+        "beta": args.beta,
+        "data": args.data,
+        "init_adapter": args.init_adapter,
+    }
+    out_metrics = Path(args.metrics_out)
+    out_metrics.parent.mkdir(parents=True, exist_ok=True)
+    out_metrics.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(json.dumps(metrics, indent=2))
 
 

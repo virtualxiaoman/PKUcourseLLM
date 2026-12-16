@@ -71,6 +71,7 @@ def main() -> None:
     parser.add_argument("--test", default="data/l3_arith/test.jsonl")
     parser.add_argument("--sft", default="models/qwen08-sft-lora")
     parser.add_argument("--grpo", default="models/qwen08-grpo")
+    parser.add_argument("--skip-base", action="store_true")
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in open(args.test, encoding="utf-8")][: args.limit]
@@ -80,8 +81,9 @@ def main() -> None:
     )
 
     results = {"test_size": len(rows), "models": {}}
-    print("evaluating base ...", flush=True)
-    results["models"]["base"] = evaluate(base, tokenizer, rows)
+    if not args.skip_base:
+        print("evaluating base ...", flush=True)
+        results["models"]["base"] = evaluate(base, tokenizer, rows)
     del base
     torch.cuda.empty_cache()
 

@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import os
+import random
 import time
 from pathlib import Path
 
@@ -76,7 +77,14 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--max-steps", type=int, default=0)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--metrics-out", default="src/L3/work7/sft_metrics.json")
     args = parser.parse_args()
+
+    random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
     model = Qwen3_5ForConditionalGeneration.from_pretrained(
@@ -90,7 +98,8 @@ def main() -> None:
     model.print_trainable_parameters()
 
     ds = SFTDataset(args.data, tokenizer)
-    loader = DataLoader(ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate)
+    generator = torch.Generator().manual_seed(args.seed)
+    loader = DataLoader(ds, batch_size=args.batch_size, shuffle=True, collate_fn=collate, generator=generator)
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
 
     steps_per_epoch = len(loader)
@@ -138,7 +147,10 @@ def main() -> None:
         "train_seconds": round(time.perf_counter() - started, 1),
         "trainable_params": sum(p.numel() for p in model.parameters() if p.requires_grad),
     }
-    Path("src/L3/work7/sft_metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    metrics_path = Path(args.metrics_out)
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    metrics["seed"] = args.seed
+    metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(json.dumps(metrics, indent=2))
     print("saved", args.out)
 
