@@ -62,7 +62,7 @@
 | Pi（原版/本次补丁） | 原版 agent loop 无纯文本 `length` 分支；补丁检查 `stopReason === "length"` 且无工具调用 | 补丁注入一次续写消息，守卫最多 1 次 | transcript 保留续写消息；原版静默结束 | `runLoop` 内 |
 | OpenClaw | `isSettledTurnCutOffByOutputLimit` 检查 `stopReason === "length"`，对应 `output_limit` | `resolveSettledToolTerminalContinuation` 安排续写，恢复层有单次预算 | `recordOutputLimitNotice` 记录 `max_output_tokens` 运行时提示 | attempt/failover runner |
 | DeepSeek Harness | `stream.ts` 将 `length` 映射为 `{ kind: "max-tokens" }` | 不自动续写；外部 steering 消息可继续 | `turn/end` 原因为 `max-tokens`，不是 `completed` | agent-loop 状态/事件 |
-| Claude Code v2.1.88 | 流式 `stopReason === "max_tokens"` 生成 `apiError: "max_output_tokens"` 错误 | `query.ts` 扣留错误并注入续写消息，最多 3 次，可选 8k→64k 升级重试 | 流式路径有显式错误与恢复；非流式回退只记录 stopReason | query/API 层；非流式回退在 v2.1.299 前静默结束 |
+| Claude Code | 流式 `stopReason === "max_tokens"` 生成 `apiError: "max_output_tokens"` 错误 | `query.ts` 扣留错误并注入续写消息，最多 3 次，可选 8k→64k 升级重试 | 流式路径有显式错误与恢复；非流式回退只记录 stopReason | query/API 层；非流式回退在 v2.1.299 前静默结束 |
 
 Pi 的补丁最接近 OpenClaw 的“单次续写预算”，但放在更轻量的循环内，没有 runner 恢复层和运行时提示。DeepSeek Harness 选择把 `max-tokens` 暴露为回合结束原因，由外部 steering 决定是否继续；Claude Code 则在流式路径上做了更完整的自动恢复（最多 3 次），但它的非流式回退路径在 v2.1.299 之前没有沿用 `max_output_tokens` 标记，被截断的回复会像完整回复一样结束轮次。
 
@@ -78,7 +78,7 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 
 **固定版本与关键位置**
 
-| 项目 | 版本 | 关键路径/符号 |
+| 项目 | 版本 | 路径/符号 |
 |---|---|---|
 | Pi | v1.6.0 / faac585 | `packages/agent/src/agent-loop.ts`：`agentLoop`（L47）、`runAgentLoop`（L111）、`runLoop`（L172）、`failToolCallsFromTruncatedMessage`（L505） |
 | OpenClaw | v2026.11.7 / e31bbf0 | `src/agents/embedded-agent-runner/run/incomplete-turn-recovery.ts`、`session-prompt-state.ts`、`attempt-recovery.test.ts` |
@@ -87,7 +87,7 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 
 **材料来源**：Claude Code v2.1.88 使用公开源码镜像 `Liuq24/claude-code-source-code`（2026-12-22 读取）；官方行为核对使用 `code.claude.com/docs/zh-CN/errors` 的 “Response exceeded the output token maximum” 一节（2026-12-22 读取）。
 
-**主张与证据对应**
+**主张与对应证据**
 
 | 主张 | 代码/符号 | 测试或产物 |
 |---|---|---|
@@ -99,7 +99,7 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 | HTTP 层 `finish_reason=length` 触发第二次请求、正常 `stop` 只请求一次 | `streamSimple` + `Agent` | `test/provider-length-integration.test.ts`（2 个测试）；`evidence/provider_integration.txt` |
 | 全量回归通过 | `packages/agent` | `evidence/after.txt`：7 test files、101 tests passed |
 
-**关键运行记录摘要**
+**运行记录摘要**
 
 - `evidence/before.txt`（补丁前，`test/length-continuation.test.ts`）：`continues once instead of ending silently` 失败，`AssertionError: expected 1 to be 2`，1 failed (1)。
 - `evidence/normal.txt`（正常工具调用基线）：`should handle tool calls and results` 通过（1 passed / 39 skipped）。
