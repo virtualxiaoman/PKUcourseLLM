@@ -58,6 +58,7 @@ NO_COLOR=1 node node_modules/vitest/vitest.mjs --run --reporter=verbose
 - `report.md`：完整报告
 - `defense.md`：分工、时间线、取舍与预设问答
 - `notes/code-map.md`：代码路径与行号
+- `notes/claude-code-v2.1.88.md`：Claude Code v2.1.88 输出上限处理来源摘录
 - `evidence/before.txt`：补丁前故障测试失败输出
 - `evidence/normal.txt`：正常工具路径测试输出
 - `evidence/tool_truncation.txt`：截断工具调用保护测试输出

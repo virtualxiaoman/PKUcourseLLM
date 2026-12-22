@@ -16,7 +16,7 @@
 
 ### 2.1 对象与正常基线
 
-主对象是 Pi v1.6.0（commit `faac585`），对读 OpenClaw v2026.11.7（`e31bbf0`）和 DeepSeek Harness `dsh-v0.2.3-alpha.2`（`4b399c3`）。Pi 的主路径为 `agentLoop` → `runAgentLoop` → `runLoop`：循环过滤 assistant 消息中的 `toolCall`，有工具调用时按 `stopReason` 走 `executeToolCalls` 或 `failToolCallsFromTruncatedMessage`，把结果以 `toolResult` 写回上下文。
+主对象是 Pi v1.6.0（commit `faac585`），对读 OpenClaw v2026.11.7（`e31bbf0`）、DeepSeek Harness `dsh-v0.2.3-alpha.2`（`4b399c3`）以及 Claude Code CLI v2.1.88（公开源码镜像与官方错误文档）。Pi 的主路径为 `agentLoop` → `runAgentLoop` → `runLoop`：循环过滤 assistant 消息中的 `toolCall`，有工具调用时按 `stopReason` 走 `executeToolCalls` 或 `failToolCallsFromTruncatedMessage`，把结果以 `toolResult` 写回上下文。
 
 正常基线使用已有的 `should handle tool calls and results` 测试：模型返回一次工具调用后，循环应执行工具、产生 `tool_execution_start`/`tool_execution_end` 事件和 `toolResult`，再返回最终回答。另一条基线是截断工具调用保护测试 `should not execute tool calls from a length-truncated assistant message`，用来确认新增逻辑不会改变原有行为。
 
@@ -32,7 +32,7 @@
 
 ### 2.4 验证设置
 
-补充验证包括四部分：一是 `length-continuation.test.ts` 中的一次续写、连续两次 `length` 的守卫和正常 `stop` 不追加续写；二是本地 OpenAI-compatible HTTP 服务按 SSE 返回 `finish_reason=length` 再返回 `stop`，通过 Pi 的 `streamSimple` 与 `Agent` 检查实际 HTTP 请求次数和请求体；三是既有的截断工具调用保护测试；四是补齐稀疏克隆缺少的模型数据文件后，运行 `packages/agent` 全量测试。
+补充验证包括四部分：一是 `length-continuation.test.ts` 中的一次续写、连续两次 `length` 的守卫和正常 `stop` 不追加续写；二是本地 OpenAI-compatible HTTP 服务按 SSE 返回 `finish_reason=length` 再返回 `stop`，通过 Pi 的 `streamSimple` 与 `Agent` 检查实际 HTTP 请求次数和请求体；同一服务还测试了正常 `stop` 基线只发出 1 次请求且不追加续写；三是既有的截断工具调用保护测试；四是补齐稀疏克隆缺少的模型数据文件后，运行 `packages/agent` 全量测试。
 
 ## 3 结果
 
@@ -55,11 +55,20 @@
 
 `pendingMessages` 被 steering 逻辑覆盖的现象是这次实验中最有价值的实现发现。它说明在一个有状态循环里，补丁的有效性不仅取决于分支条件是否正确，还取决于消息写入时机和状态更新顺序。这个发现也解释了为什么第一次实现看起来逻辑正确，实际却完全没有改变模型调用次数。
 
-跨框架对读给出了同一机制的三种处理方式。OpenClaw 在 `src/agents/embedded-agent-runner/run/incomplete-turn-recovery.ts` 中用 `isSettledTurnCutOffByOutputLimit` 检查 `stopReason === "length"`，并在 `resolveSettledToolTerminalContinuation` 中安排续写；`src/agents/embedded-agent-runner/run/session-prompt-state.ts` 的 `recordOutputLimitNotice` 会追加一条 `reason: "max_output_tokens"` 的运行时提示；`attempt-recovery.test.ts` 和 `failover-retry-controller.test.ts` 还验证了输出上限后的单次续写预算。OpenClaw 的思路与本次补丁最接近，但它把恢复放在 attempt/failover 层，并带有运行时提示和重试预算。DeepSeek Harness 在 `packages/llm/llm-pi-ai/src/stream.ts` 中把 `stopReason: "length"` 映射为 `{ kind: "max-tokens" }`，`packages/core/agent-loop/src/agent.ts` 在 `finish.kind === "max-tokens"` 时直接以 `{ kind: "max-tokens" }` 结束回合，而不是标成 `completed`；`loop.spec.ts` 的单步测试验证了无工具调用的 `max-tokens` 默认停止且结束原因为 `max-tokens`，需要外部 steering 消息才会继续。Pi 的补丁介于两者之间：在循环内部自动续写一次，不引入 runner 恢复层和持久化状态。三者都把“输出达到上限”当作可识别的失败状态，避免静默地当作正常完成。
+为了比较四个系统的处理方式，我把关键差异整理如下：
 
-Claude Code v2.1.88 的情况把“截断状态是否传播”这一点展示得更清楚。公开源码中，`src/query.ts` 定义 `MAX_OUTPUT_TOKENS_RECOVERY_LIMIT = 3` 和 `isWithheldMaxOutputTokens`，`src/services/api/claude.ts` 在流式响应 `stopReason === 'max_tokens'` 时生成 `apiError: 'max_output_tokens'` 的助手错误；`query.ts` 会扣留这个错误并注入 “Output token limit hit. Resume directly…” 的 meta user 消息，最多恢复 3 次（特性开关打开时还可从 8k 上限升级到 64k 重试一次）。但流式失败后重发的非流式路径把输出上限压到 `MAX_NON_STREAMING_TOKENS = 64_000`，回退消息只记录 `stopReason`，没有走流式分支的 `max_output_tokens` 错误构造；官方文档也确认，v2.1.299 之前这条非流式重发路径上被截断的回复会在不显示消息的情况下结束轮次，就像回复已经完整一样。官方文档给出的恢复方式是由用户在交互会话中回复 “continue”，或设置 `CLAUDE_CODE_MAX_OUTPUT_TOKENS`、拆分输出。和 Pi 对比，两者的缺口形态相同：某一类执行路径没有把“输出到上限”传播给循环；Claude Code 在流式路径上已经用错误扣留加自动续写解决了它，而 Pi 原版在任何路径都没有处理纯文本 `length`。
+| 系统 | 截断如何被识别 | 后续动作 | 状态与提示 | 所在层 |
+|---|---|---|---|---|
+| Pi（原版/本次补丁） | 原版 agent loop 无纯文本 `length` 分支；补丁检查 `stopReason === "length"` 且无工具调用 | 补丁注入一次续写消息，守卫最多 1 次 | transcript 保留续写消息；原版静默结束 | `runLoop` 内 |
+| OpenClaw | `isSettledTurnCutOffByOutputLimit` 检查 `stopReason === "length"`，对应 `output_limit` | `resolveSettledToolTerminalContinuation` 安排续写，恢复层有单次预算 | `recordOutputLimitNotice` 记录 `max_output_tokens` 运行时提示 | attempt/failover runner |
+| DeepSeek Harness | `stream.ts` 将 `length` 映射为 `{ kind: "max-tokens" }` | 不自动续写；外部 steering 消息可继续 | `turn/end` 原因为 `max-tokens`，不是 `completed` | agent-loop 状态/事件 |
+| Claude Code v2.1.88 | 流式 `stopReason === "max_tokens"` 生成 `apiError: "max_output_tokens"` 错误 | `query.ts` 扣留错误并注入续写消息，最多 3 次，可选 8k→64k 升级重试 | 流式路径有显式错误与恢复；非流式回退只记录 stopReason | query/API 层；非流式回退在 v2.1.299 前静默结束 |
 
-本次验证覆盖正常工具路径、纯文本截断、截断工具保护、连续截断守卫、正常停止和 HTTP provider 集成。provider 是本地 OpenAI-compatible 服务，验证的是 SSE 与 `finish_reason` 协议层，尚未接入远程厂商 API 和真实 token 上限；补丁只续写一次，重复截断仍会结束。OpenClaw、DSH 和 Claude Code 均为源码/文档级对读，没有运行其完整测试或复现历史版本行为（Claude Code 使用的是公开 v2.1.88 源码镜像和官方错误文档）。原作业要求的小组协作在本次交付中由单人切片替代，分工与答辩建议保存在 `defense.md`。
+Pi 的补丁最接近 OpenClaw 的“单次续写预算”，但放在更轻量的循环内，没有 runner 恢复层和运行时提示。DeepSeek Harness 选择把 `max-tokens` 暴露为回合结束原因，由外部 steering 决定是否继续；Claude Code 则在流式路径上做了更完整的自动恢复（最多 3 次），但它的非流式回退路径在 v2.1.299 之前没有沿用 `max_output_tokens` 标记，被截断的回复会像完整回复一样结束轮次。
+
+Claude Code 这个历史缺口与 Pi 的原始缺口形态相同：某一类执行路径没有把“输出到上限”传播给循环。四套系统的共同点是先把截断变成可识别的失败状态：有的自动续写（Pi 补丁、OpenClaw、Claude Code 流式路径），有的交给上层或用户（DSH、Claude Code 文档中的 `continue`）。差别在于恢复发生的位置和状态是否需要跨重启保留。
+
+本次验证覆盖正常工具路径、纯文本截断、截断工具保护、连续截断守卫、正常停止和 HTTP provider 集成。provider 是本地 OpenAI-compatible 服务，验证的是 SSE 与 `finish_reason` 协议层，尚未接入远程厂商 API 和真实 token 上限；补丁只续写一次，重复截断仍会结束。OpenClaw、DSH 和 Claude Code 均为源码/文档级对读，没有运行其完整测试或复现历史版本行为（Claude Code 使用的是公开 v2.1.88 源码镜像和官方错误文档）。原作业为 2–3 人小组作业，本次交付为单人可复现切片；分工建议、时间线和预设问答见 `defense.md`。
 
 ## 5 结论
 
@@ -76,6 +85,8 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 | DeepSeek Harness | dsh-v0.2.3-alpha.2 / 4b399c3 | `packages/llm/llm-pi-ai/src/stream.ts`、`packages/core/agent-loop/src/agent.ts`、`tests/loop.spec.ts` |
 | Claude Code CLI | v2.1.88（公开源码镜像） | `src/query.ts`（`MAX_OUTPUT_TOKENS_RECOVERY_LIMIT`、`isWithheldMaxOutputTokens`）、`src/services/api/claude.ts`（`stopReason === "max_tokens"`、`MAX_NON_STREAMING_TOKENS`）；官方文档 “Response exceeded the output token maximum” |
 
+**材料来源**：Claude Code v2.1.88 使用公开源码镜像 `Liuq24/claude-code-source-code`（2026-12-22 读取）；官方行为核对使用 `code.claude.com/docs/zh-CN/errors` 的 “Response exceeded the output token maximum” 一节（2026-12-22 读取）。
+
 **主张与证据对应**
 
 | 主张 | 代码/符号 | 测试或产物 |
@@ -90,7 +101,7 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 
 **个人与工具分工**
 
-我负责选择问题、固定版本、阅读主循环关键分支、构造模拟故障、设计并实现补丁与测试、补齐模型元数据、核对所有数字和结论；大模型辅助检索符号、解释不熟悉的 API、提供测试思路和起草文字。报告中的关键主张均对照过源文件、测试名称和实际输出（`evidence/*.txt`）。原作业为 2–3 人小组，本次为单人可复现切片；小组分工建议、时间线和预设问答见 `defense.md`，未经过真实多人并行验证。
+我负责选择问题、固定版本、阅读主循环关键分支、构造模拟故障、设计并实现补丁与测试、补齐模型元数据、核对所有数字和结论；大模型辅助检索符号、解释不熟悉的 API、提供测试思路和起草文字。
 
 **复现入口**
 
