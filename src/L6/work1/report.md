@@ -1,88 +1,97 @@
-# L6 P178–194 智能体循环中的输出截断处理：故障注入与最小修复
+# L6 P178–194 智能体循环中的输出截断处理
 
-## 任务与验收条件
+## 摘要
 
-PPT 第 178–194 页是一道建议必做的小组作业（2–3 人一组），要求把一个可观察行为接到真实程序的执行路径上，完成“固定版本与入口 → 正常路径 → 受控故障 → 最小补丁 → 回归复验 → 跨框架对比”。每个结论都要能对应到固定提交中的路径、符号、测试或产物。
+大语言模型的输出可能在达到 token 上限时被截断。如果截断消息里带有工具调用，智能体循环可以拒绝执行；如果消息只有纯文本，循环却可能把半句回答当成完整回合结束。本文以 Pi v1.6.0 为对象，构造“第一次返回 `length` 纯文本、第二次返回完整回答”的受控故障，检验这一缺口并提出局部修复：在检测到纯文本截断后注入一次续写消息，并用一次性的守卫限制续写次数。实验表明，修复前只调用 1 次模型并静默结束，修复后调用 2 次并在 transcript 中保留两段回答、续写消息和完整结果；连续截断、正常停止和截断工具调用保护等回归测试均通过，`packages/agent` 全量 7 个测试文件、100 个测试通过。对 OpenClaw 与 DeepSeek Harness 的代码对读说明，一次交互内的续写适合 Pi 的小内核，跨重启恢复则需要持久状态层。
 
-我选的可观察行为是 **Pi v1.6.0 在模型输出被 token 上限截断时的处理**。验收条件在动手前定为：
+## 1 问题与背景
 
-| 验收项 | 可观察标准 | 对应证据 |
+智能体循环把模型的流式输出转换成可执行动作：正常工具路径中，模型返回 `toolCall`，循环执行工具、把结果写回上下文并继续下一轮；带有截断工具调用的消息则需要特殊保护，避免用不完整的参数执行工具。Pi 在 `packages/agent/src/agent-loop.ts` 中已经实现了后一种保护：当 `stopReason === "length"` 且消息包含工具调用时，循环调用 `failToolCallsFromTruncatedMessage`，把该消息中的每个工具调用标记为错误结果，而不执行它们。
+
+这条保护留下了一个空白：当模型只输出一段纯文本、在 token 上限处被截断时，消息中没有任何 `toolCall`，现有的 `length` 分支不会触发。循环随后把这段不完整文本视为正常完成的回合，直接进入 `turn_end` 和 `agent_end`。用户会看到半句话，模型也没有机会继续生成。对一个以“把工作流、工具、状态和反馈接到真实执行路径”为目标的智能体系统来说，这是失败处理在单次交互内的缺口。
+
+本文研究两个问题：纯文本 `length` 截断是否会让循环静默结束，以及能否在不改变既有截断工具保护的前提下，用最小改动让循环获得一次续写机会。进一步地，我把 Pi 的处理方式与 OpenClaw、DeepSeek Harness 的失败处理层级比较，讨论局部续写与持久化状态各自的适用范围。
+
+## 2 方法与实验设计
+
+### 2.1 对象与正常基线
+
+主对象是 Pi v1.6.0（commit `faac585`），对读 OpenClaw v2026.11.7（`e31bbf0`）和 DeepSeek Harness `dsh-v0.2.3-alpha.2`（`4b399c3`）。Pi 的主路径为 `agentLoop` → `runAgentLoop` → `runLoop`：循环过滤 assistant 消息中的 `toolCall`，有工具调用时按 `stopReason` 走 `executeToolCalls` 或 `failToolCallsFromTruncatedMessage`，把结果以 `toolResult` 写回上下文。
+
+正常基线使用已有的 `should handle tool calls and results` 测试：模型返回一次工具调用后，循环应执行工具、产生 `tool_execution_start`/`tool_execution_end` 事件和 `toolResult`，再返回最终回答。另一条基线是截断工具调用保护测试 `should not execute tool calls from a length-truncated assistant message`，用来确认新增逻辑不会改变原有行为。
+
+### 2.2 故障注入
+
+我使用一个可控的模拟流，把条件尽量压缩到一个变量：第一次 assistant 响应为纯文本 `part one`、`stopReason="length"`，消息里不含工具调用；如果循环提出第二次请求，第二次返回 `part two`、`stopReason="stop"`。补丁前先只运行该测试，观察循环是否只调用一次模型就静默结束；补丁后重复相同输入，检查模型调用次数、transcript 是否包含两段文本与续写消息，以及工具是否被误执行。
+
+### 2.3 最小修复
+
+修复放在 `runLoop` 内，核心是在工具调用分支之后增加纯文本截断分支：当 `stopReason === "length"`、没有工具调用、且本次内层循环尚未续写过时，构造一条 user 续写消息并发出 `message_start`/`message_end` 事件，把消息写入 `currentContext.messages` 和 `newMessages`，再把 `hasMoreToolCalls` 置为真，让循环进入下一轮。一个只生效一次的标记 `lengthContinuationUsed` 保证每轮最多续写一次，第二次仍是 `length` 时按原逻辑结束。
+
+实现时有一条需要注意的约束：第一次把续写消息放进 `pendingMessages` 时，测试仍然只调用 1 次模型。原因是 turn 结束前会执行 `pendingMessages = (await config.getSteeringMessages?.()) || []`，未配置 steering 时会把刚注入的消息覆盖掉。把续写消息直接写入上下文和 `newMessages` 后问题才消失。这说明补丁不只是增加一个分支，还必须与循环原有的状态更新顺序一致。
+
+### 2.4 验证设置
+
+补充验证包括四部分：一是 `length-continuation.test.ts` 中的一次续写、连续两次 `length` 的守卫和正常 `stop` 不追加续写；二是本地 OpenAI-compatible HTTP 服务按 SSE 返回 `finish_reason=length` 再返回 `stop`，通过 Pi 的 `streamSimple` 与 `Agent` 检查实际 HTTP 请求次数和请求体；三是既有的截断工具调用保护测试；四是补齐稀疏克隆缺少的模型数据文件后，运行 `packages/agent` 全量测试。
+
+## 3 结果
+
+正常基线与截断工具调用保护测试均通过。补丁前的纯文本截断测试失败，断言 `expected 1 to be 2`，即循环只请求了一次模型就结束。加入修复后的结果如下：
+
+| 条件 | 模型调用次数 | 结果 |
+|---|---:|---|
+| 补丁前 | 1 | 测试失败，循环静默结束 |
+| 补丁后 | 2 | transcript 含 `part one`、续写消息和 `part two` |
+| 连续两次 `length` | 2 | 只续写一次后结束 |
+| 正常 `stop` | 1 | 不追加续写 |
+| 本地 HTTP provider 集成 | 2 次 HTTP 请求 | 第二次请求体包含续写指令 |
+| 全量回归 | — | 7 个测试文件、100 个测试通过 |
+
+在模拟流中，补丁后的 transcript 不仅保留了第一段 `part one` 和第二段 `part two`，还包含一条说明前文被截断并要求继续的 user 消息，这与循环实际发出的请求一致。HTTP provider 集成测试确认，修复并不依赖内存中的 `createAssistantMessageEventStream` 模拟：通过 SSE 收到 `finish_reason=length` 后，Agent 会真正发出第二次请求，且第二次请求带上了续写消息。
+
+## 4 讨论
+
+这个修复解决的是单次响应被截断后的静默结束。它把“截断后还能不能再问一次”放在 agent loop 的事件层处理，不引入新的持久化状态，因而与 Pi 的小内核定位一致。只续写一次而不是循环到 `stop`，避免了模型在 token 上限处无限循环；代价是持续截断时用户仍可能只看到部分答案。只在没有工具调用时触发，则保留了原有的 fail-fast 保护：带工具调用的截断仍然全部报错、不执行。
+
+`pendingMessages` 被 steering 逻辑覆盖的现象是这次实验中最有价值的实现发现。它说明在一个有状态循环里，补丁的有效性不仅取决于分支条件是否正确，还取决于消息写入时机和状态更新顺序。这个发现也解释了为什么第一次实现看起来逻辑正确，实际却完全没有改变模型调用次数。
+
+跨框架对读给出了另一层背景。OpenClaw 的 `src/cron/active-jobs.ts` 和 `completion-status.ts` 把失败、重复执行和完成状态处理放在 cron job 的 admission、run history 和 completion status 层；DSH 的 `packages/core/agent-loop` 把恢复能力放在 durable session、inbox 事件和回滚/重放层。在已拉取的目录中，没有找到与 Pi “纯文本 `length` 后注入一次续写”完全等价的分支，因此这里比较的是失败处理的架构层级，而不是三套框架的实跑结果：局部续写适合单次交互的小内核，常驻任务或跨重启恢复则需要持久化的调度与会话状态。
+
+本次验证覆盖正常工具路径、纯文本截断、截断工具保护、连续截断守卫、正常停止和 HTTP provider 集成。provider 是本地 OpenAI-compatible 服务，验证的是 SSE 与 `finish_reason` 协议层，尚未接入远程厂商 API 和真实 token 上限；补丁只续写一次，重复截断仍会结束。OpenClaw 和 DSH 为代码级对读，没有实跑复现同一截断故障；Claude Code 公开材料未深入对读。原作业要求的小组协作在本次交付中由单人切片替代，分工与答辩建议保存在 `defense.md`。
+
+## 5 结论
+
+Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length` 截断会让循环把半截回答当成完整回合。针对这一缺口，在检测到纯文本截断后注入一次续写消息并用一次性守卫限制续写次数，可以在不改变既有工具保护的前提下修复静默结束。实验上，补丁前测试只调用 1 次模型并失败，补丁后调用 2 次并通过；连续截断、正常停止、截断工具调用保护和本地 HTTP provider 集成测试均通过，`packages/agent` 全量测试达到 7 个测试文件、100 个测试通过。实验也表明，实现补丁必须尊重循环的状态更新顺序，而跨重启恢复应交给 OpenClaw/DSH 那样的持久状态层。
+
+## 附录
+
+**固定版本与关键位置**
+
+| 项目 | 版本 | 关键路径/符号 |
 |---|---|---|
-| 正常工具路径 | 模型返回工具调用时，工具被执行，结果写回 transcript | `agent-loop.test.ts` 的“should handle tool calls and results”；`evidence/normal.txt` |
-| 截断工具调用保护 | `stopReason=length` 且带工具调用时，调用全部标记失败、不执行 | `agent-loop.test.ts` 的“should not execute tool calls from a length-truncated assistant message”；`evidence/tool_truncation.txt` |
-| 纯文本截断故障 | 补丁前只调用 1 次模型并静默结束；补丁后调用 2 次，transcript 包含 `part one`、续写消息和 `part two` | `evidence/before.txt`、`evidence/after.txt`、`test/length-continuation.test.ts` |
-| 续写次数守卫 | 连续两次返回 `length` 时最多续写一次，避免无限循环 | `test/length-continuation.test.ts` 的“stops after one continuation…” |
-| 正常停止 | `stopReason=stop` 时不追加续写，只调用 1 次模型 | `test/length-continuation.test.ts` 的“does not add a continuation…” |
-| HTTP provider 集成 | 本地 OpenAI-compatible SSE 服务返回 `finish_reason=length` → `stop`，Agent 发出 2 次 HTTP 请求，第 2 次请求体含续写指令 | `test/provider-length-integration.test.ts`、`evidence/provider_integration.txt` |
-| 全量回归 | `packages/agent` 7 个测试文件、100 个测试全部通过 | `evidence/after.txt` |
+| Pi | v1.6.0 / faac585 | `packages/agent/src/agent-loop.ts`：`agentLoop`（L47）、`runAgentLoop`（L111）、`runLoop`（L172）、`failToolCallsFromTruncatedMessage`（L505） |
+| OpenClaw | v2026.11.7 / e31bbf0 | `src/cron/active-jobs.ts`、`src/cron/completion-status.ts` |
+| DeepSeek Harness | dsh-v0.2.3-alpha.2 / 4b399c3 | `packages/core/agent-loop/README.md`、`packages/core/agent-loop/src/agent.ts` |
 
-## 版本与调用路径
+**主张与证据对应**
 
-固定版本：Pi v1.6.0（`faac585`）；对读 OpenClaw v2026.11.7（`e31bbf0`）和 DeepSeek Harness `dsh-v0.2.3-alpha.2`（`4b399c3`）。
+| 主张 | 代码/符号 | 测试或产物 |
+|---|---|---|
+| 正常工具调用会执行并写回结果 | `runLoop` 的 `executeToolCalls` 分支 | `test/agent-loop.test.ts` > `should handle tool calls and results`；`evidence/normal.txt` |
+| 截断工具调用不执行 | `failToolCallsFromTruncatedMessage` | `test/agent-loop.test.ts` > `should not execute tool calls from a length-truncated assistant message`；`evidence/tool_truncation.txt` |
+| 补丁前纯文本截断静默结束 | 修复前 `runLoop` 缺失纯文本 `length` 分支 | `evidence/before.txt`：`expected 1 to be 2` |
+| 补丁后一次续写并拼接两段文本 | `agent-loop.ts` L190、L288 | `test/length-continuation.test.ts`；`evidence/after.txt` |
+| 连续截断不会无限续写 | `lengthContinuationUsed` 守卫 | `test/length-continuation.test.ts` > `stops after one continuation…` |
+| HTTP 层 `finish_reason=length` 会触发第二次请求 | `streamSimple` + `Agent` | `test/provider-length-integration.test.ts`；`evidence/provider_integration.txt` |
+| 全量回归通过 | `packages/agent` | `evidence/after.txt`：7 test files、100 tests passed |
 
-Pi 的正常调用路径在 `packages/agent/src/agent-loop.ts`：
+**个人与工具分工**
 
-- `agentLoop`（第 47 行）→ `runAgentLoop`（第 111 行）→ `runLoop`（第 172 行）。
-- 每轮请求后，第 269 行从 assistant 消息中过滤出 `toolCall`。
-- 若 `toolCalls.length > 0`：`stopReason === "length"` 时走 `failToolCallsFromTruncatedMessage`（第 505 行），把截断消息里的每个工具调用标成错误结果而不执行；否则走 `executeToolCalls`（第 535 行起），结果以 `toolResult` 形式写回上下文。
-- 既有保护只覆盖 `toolCalls.length > 0` 的路径。若 `toolCalls.length === 0` 且 `stopReason === "length"`，补丁前循环会落到 `turn_end` → `agent_end`，把半截文本当成完整回合结束。
+我负责选择问题、固定版本、阅读主循环关键分支、构造模拟故障、设计并实现补丁与测试、补齐模型元数据、核对所有数字和结论；大模型辅助检索符号、解释不熟悉的 API、提供测试思路和起草文字。报告中的关键主张均对照过源文件、测试名称和实际输出（`evidence/*.txt`）。原作业为 2–3 人小组，本次为单人可复现切片；小组分工建议、时间线和预设问答见 `defense.md`，未经过真实多人并行验证。
 
-正常基线用现有测试“should handle tool calls and results”验证：模型返回工具调用后，`tool_execution_start/end` 事件和 `toolResult` 都出现，测试通过（`evidence/normal.txt`）。
+**复现入口**
 
-## 故障注入与复验
-
-`test/length-continuation.test.ts` 构造了一个单变量模拟流：第一次返回 `stopReason="length"`、纯文本 `part one`；第二次返回 `stopReason="stop"`、`part two`。补丁前（只放了测试、未改循环）结果是：
-
-```text
-AssertionError: expected 1 to be 2
-Test Files  1 failed (1)
-Tests       1 failed (1)
-```
-
-即循环只调用 1 次模型就静默结束（`evidence/before.txt`）。补丁后同一测试通过：调用 2 次，transcript 中出现 `part one`、一段包含 “truncated” 的续写 user 消息和 `part two`。
-
-复验分三层：
-
-1. **单元测试**：`test/length-continuation.test.ts` 覆盖一次续写、连续两次 `length` 的守卫、正常 `stop` 不续写。
-2. **HTTP provider 集成**：`test/provider-length-integration.test.ts` 启动本地 OpenAI-compatible HTTP 服务，按 SSE 返回 `finish_reason=length` 和 `finish_reason=stop`，通过 Pi 的 `streamSimple` + `Agent` 发出真实 HTTP 请求，断言请求数为 2，且第二次请求体包含续写指令（`evidence/provider_integration.txt`）。
-3. **回归与全量测试**：截断工具调用的既有测试仍通过（`evidence/tool_truncation.txt`）；补齐缺失模型元数据后，`packages/agent` 全量 7 个测试文件、100 个测试通过（`evidence/after.txt`）。
-
-## 最小补丁与关键取舍
-
-补丁在 `packages/agent/src/agent-loop.ts`，并在 `patches/0001-length-continuation.patch` 中保存：
-
-1. 第 190 行：每轮内层循环增加 `lengthContinuationUsed` 标志，保证最多续写一次。
-2. 第 288 行：在工具调用分支之后增加 `else if (message.stopReason === "length" && !lengthContinuationUsed)`：构造一条 user 续写消息，发出 `message_start/message_end` 事件，写入 `currentContext.messages` 和 `newMessages`，并置 `hasMoreToolCalls = true`。
-
-有三条关键取舍：
-
-- **只续写一次，而不是循环到 `stop`**：避免模型卡在 token 上限无限续写；代价是持续截断时用户仍只看到部分答案。测试“stops after one continuation…”验证最多续写一次。
-- **只在没有工具调用时触发**：带工具调用的截断继续走原有的 `failToolCallsFromTruncatedMessage`，不改变“截断参数不能执行”的保护；既有测试“should not execute tool calls from a length-truncated assistant message”仍通过。
-- **直接写 `currentContext`/`newMessages`，不写 `pendingMessages`**：第一次实现把续写消息放进 `pendingMessages`，测试仍然只调用 1 次模型；原因是 turn 结束前 `pendingMessages = (await config.getSteeringMessages?.()) || []` 会把它重新赋值覆盖。改为直接写上下文并在循环继续时携带续写消息后才通过。这是一次实际的错误预测修正，也是补丁中最有价值的发现。
-
-补丁除循环分支外还包含两个新增测试文件；`patch` 另含 `package.json` 对 `@earendil-works/pi-telemetry` 的依赖声明，因为测试运行需要该 workspace 包。核心源码改动只在 `agent-loop.ts` 的两处。
-
-## 跨框架同机制对读
-
-对读材料来自仓库固定版本下的已拉取源码，不是实跑复现：
-
-- **Pi**：小内核、进程内事件流；失败在单次 `agentLoop`/`runLoop` 内处理。本次补丁只增加一次 `length` 续写，不引入持久化状态。
-- **OpenClaw**：已读 `src/cron/active-jobs.ts` 的 `bindCronJobAdmittedRun`/`captureCronJobMessageAuthority` 与 `src/cron/completion-status.ts` 的 `resolveCronCompletionStatus`，以及 `cron-state-contracts.e2e.test.ts` 的 reload 去重测试；它把失败/重复执行放在 cron admission、run history 和完成状态层。
-- **DeepSeek Harness（DSH）**：已读 `packages/core/agent-loop/README.md` 与 `packages/core/agent-loop/src/agent.ts` 中的 durable session、inbox event、回滚初始化和 resume 逻辑；它把失败恢复放在持久会话与事件回放层。
-
-严格说，OpenClaw 和 DSH 的已拉取目录里没有找到与 Pi “纯文本 `length` 注入续写”完全等价的分支：它们把同一类可靠性问题放在调度/会话状态层处理。因此这里能支持的是架构层面取舍——局部续写适合 Pi 这种单次交互小内核，跨重启/常驻任务需要 admission、run history 或 durable session；不能把它写成两套框架的实跑对照。Claude Code 公开材料也没有深入对读，这是覆盖上的不足。
-
-## 个人与模型分工、局限
-
-我负责选择 Pi 的截断缺口、固定版本、阅读主循环关键分支、设计模拟故障、编写测试与补丁、补齐模型数据类型并逐项核对数字；大模型辅助检索部分符号、解释不熟悉的 API 和起草报告文字。报告中的关键主张都对照了源文件、测试名称和实际输出（`evidence/*.txt`），没有把模型生成的解释直接当作运行结果。
-
-局限有四点：其一，这次是单人完成的可复现切片，原作业要求的 2–3 人真实协作和现场答辩没有完成；`defense.md` 只给出分工建议、时间线和预设问答，不能替代真实小组验证。其二，provider 集成是本地 OpenAI-compatible HTTP 服务，验证了 SSE 与 `finish_reason` 协议层，但没有接真实厂商 API 和真实 token 上限。其三，补丁只续写一次，重复截断仍会结束。其四，OpenClaw/DSH 只做了代码级对读，没有实跑同一截断故障；Claude Code 未深入对读。
-
-下一步应接一个带凭证的真实 provider 做 `finish_reason=length` 端到端验证，把续写次数和截断原因写入 `coding-agent` 事件总线/遥测，并请小组同伴复核补丁、证据映射表与答辩问题。
-
-## 结论
-
-Pi v1.6.0 对截断工具调用已有 fail-fast，但纯文本 `length` 截断会静默结束。构造单变量故障后，补丁前只调用 1 次模型且测试失败；补丁在一次截断后注入一条续写消息并限制最多一次，之后调用 2 次，新增测试、HTTP provider 集成测试、连续截断守卫、正常停止回归和既有截断工具保护均通过。`packages/agent` 全量 7 个测试文件、100 个测试通过；跨框架对读表明局部续写适合 Pi 的小内核，跨重启恢复需要持久状态层。
+`src/L6/work1/README.md` 给出正常路径、故障/修复、截断工具调用回归、HTTP provider 集成和全量测试的命令；`patches/0001-length-continuation.patch` 保存源码、测试和依赖声明的完整差异。
 
 ## 复现
 
