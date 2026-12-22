@@ -10,8 +10,8 @@
 
 ## Pi：小内核 + 事件流
 
-- `packages/agent/src/agent-loop.ts:47` `agentLoop`，`:111` `runAgentLoop`，`:176` `runLoop`。
-- 正常工具路径：`:267` 过滤 `toolCall`；`:279` 对 `stopReason === "length"` 的调用走 `failToolCallsFromTruncatedMessage`（`:505`），否则 `executeToolCalls`。
+- `packages/agent/src/agent-loop.ts:47` `agentLoop`，`:111` `runAgentLoop`，`:172` `runLoop`。
+- 正常工具路径：`:269` 过滤 `toolCall`；`:277–280` 对 `stopReason === "length"` 的调用走 `failToolCallsFromTruncatedMessage`（`:505`），否则 `executeToolCalls`（`:535`）。
 - 现有保护：截断消息里的每个工具调用都返回错误结果，避免用不完整参数执行工具。
 - 缺口：若 `stopReason === "length"` 但消息里**没有工具调用**，循环把部分文本当成完整回合，直接结束，不提示模型续写。
 - 补丁：`agent-loop.ts:190` 增加 `lengthContinuationUsed`；`:288` 增加文本截断分支，注入一次 user 续写消息，并把 `hasMoreToolCalls` 置 true。

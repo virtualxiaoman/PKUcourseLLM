@@ -9,7 +9,13 @@
 | 第 2 周前半 | 写补丁（一次续写 + 守卫）；补测试；跑回归 | `patches/0001-length-continuation.patch`、`evidence/after.txt` |
 | 第 2 周后半 | 补 HTTP provider 集成测试、守卫与正常停止回归；补齐模型数据；对读 OpenClaw/DSH；整理报告与答辩 | `report.md`、`defense.md`、7 个测试文件共 100 个测试通过 |
 
-## 2. 小组分工（2–3 人时的可执行切分）
+## 2. 关键取舍与一次错误预测修正
+
+1. **只续写一次，而不是循环到 `stop`**：避免持续截断时无限循环；代价是将持续截断交给上层/用户处理。由 `test/length-continuation.test.ts` 的“连续两次 length 只调用 2 次模型”测试验证。
+2. **只在 `toolCalls.length === 0` 时触发续写**：保留原有“截断的工具调用全部报错、不执行”的保护；由 `agent-loop.test.ts` 的“should not execute tool calls from a length-truncated assistant message”回归测试验证。
+3. **续写消息直接写入 `currentContext`/`newMessages`，不写 `pendingMessages`**：turn 结束前 `pendingMessages = (await config.getSteeringMessages?.()) || []` 会覆盖刚注入的消息；这是第一次补丁“expected 1 to be 2”失败的根因，也是本次最有价值的错误预测修正。
+
+## 3. 小组分工（2–3 人时的可执行切分）
 
 | 角色 | 负责 | 可检查产物 |
 |---|---|---|
@@ -19,7 +25,7 @@
 
 本次为单人可复现切面：A/B/C 的产物由同一人完成，但按上述切分组织，便于小组复核与拆分。
 
-## 3. 预设问答
+## 4. 预设问答
 
 **Q1：为什么选 Pi，而不是 OpenClaw 或 DSH？**
 Pi 的小内核最适合“单次交互内的失败处理”：代码路径短、事件流清楚，可以用 mock 流和本地 HTTP provider 复现截断。OpenClaw 的 cron 去重与 DSH 的 durable session 更适合跨重启任务，学习/运行成本更高。
@@ -45,7 +51,7 @@ turn 结束前会执行 `pendingMessages = (await config.getSteeringMessages?.()
 **Q8：如果让你继续做一周，你做什么？**
 接一个带凭证的真实 provider，在真实 token 上限下验证 `finish_reason=length`；把续写次数/截断原因写入事件总线与遥测；对 OpenClaw 的 active-job 去重做一次真实 reload 复现；把 DSH 的 resume 事件回放与 Pi 的 transcript 做逐项对照。
 
-## 4. 效度威胁
+## 5. 效度威胁
 
 - **单仓库**：只验证 Pi 的 `agent` 包，不外推到所有 agent 框架。
 - **本地 provider**：HTTP 集成测试验证协议层，未验证不同厂商的 finish_reason 行为差异。

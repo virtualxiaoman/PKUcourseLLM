@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 D:/Users/Administrator/Desktop/pku/course/大语言模型与应用实践/third_party/pi/packages/agent
+
+ ✓ test/provider-length-integration.test.ts > provider-level length integration > continues once after a real HTTP provider returns finish_reason=length 372ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:08:25
+   Duration  2.10s (transform 1.44s, setup 0ms, import 1.57s, tests 372ms, environment 0ms)
+

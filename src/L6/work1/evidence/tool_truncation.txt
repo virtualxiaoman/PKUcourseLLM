@@ -1,0 +1,49 @@
+
+ RUN  v4.1.12 D:/Users/Administrator/Desktop/pku/course/大语言模型与应用实践/third_party/pi/packages/agent
+
+ ↓ test/agent-loop.test.ts > default stream function compatibility > uses the configured default when a legacy caller omits streamFn
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should emit events with AgentMessage types
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should build provider context exclusively from transcript messages
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should handle custom message types via convertToLlm
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should apply transformContext before convertToLlm
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should handle tool calls and results
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > records how long execute() took on the tool result, excluding hooks
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should not execute tool calls from a length-truncated assistant message 2ms
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should execute mutated beforeToolCall args without revalidation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should prepare tool arguments for validation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should emit tool_execution_end in completion order but persist tool results in source order
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should inject queued messages after all tool calls complete
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should force sequential execution when a tool has executionMode=sequential even with default parallel config
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > answers every tool call of a sequential batch aborted mid-batch
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > answers every tool call of a parallel batch aborted while calls are prepared
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should force sequential execution when one of multiple tools has executionMode=sequential
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should allow parallel execution when all tools have executionMode=parallel
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > runs finishTurn after tool-result messages and before turn_end
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > runs finishTurn for a error assistant before turn_end without changing the hard exit
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > runs finishTurn for a aborted assistant before turn_end without changing the hard exit
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > action:end skips queue polling and next-turn preparation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > makes exactly one context-only request when no natural request satisfies continuation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > lets a natural tool-result request satisfy continuation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > lets a natural steering request satisfy continuation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > lets a natural follow-up request satisfy continuation
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > prepares the initial request after pending messages and can replace request state
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > does not poll steering after prepareRequest
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should use prepareNextTurn snapshot before continuing
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > picks up steering queued during prepareNextTurn before the next request
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > action:end receives finalized turn context and stops before queue polling
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should stop after a tool batch when every tool result sets terminate=true
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should stop after a blocked tool call when beforeToolCall sets terminate=true
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should continue after a mixed batch with one terminating blocked call
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should continue after parallel tool calls when not all tool results terminate
+ ↓ test/agent-loop.test.ts > agentLoop with AgentMessage > should allow afterToolCall to mark a tool batch as terminating
+ ↓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should throw when context has no messages
+ ↓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should continue from existing context without emitting user message events
+ ↓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should allow custom message types as last message (caller responsibility)
+ ↓ test/agent-loop.test.ts > runToolCall > validates, runs the hooks, and reports failures as error outcomes
+ ↓ test/agent-loop.test.ts > runToolCall > lets afterToolCall replace structured content and drops it when only content is replaced
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 39 skipped (40)
+   Start at  17:08:24
+   Duration  569ms (transform 330ms, setup 0ms, import 410ms, tests 3ms, environment 0ms)
+
