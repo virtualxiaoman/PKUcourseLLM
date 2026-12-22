@@ -50,3 +50,10 @@
 
 - **OpenClaw**：`src/agents/embedded-agent-runner/run/incomplete-turn-recovery.ts` 的 `isSettledTurnCutOffByOutputLimit` 判断 `stopReason === "length"`；`resolveSettledToolTerminalContinuation` 安排输出上限后的续写；`session-prompt-state.ts` 的 `recordOutputLimitNotice` 追加 `reason: "max_output_tokens"` 运行时提示；`attempt-recovery.test.ts` 与 `failover-retry-controller.test.ts` 验证单次续写预算。
 - **DeepSeek Harness**：`packages/llm/llm-pi-ai/src/stream.ts` 将 `stopReason: "length"` 映射为 `{ kind: "max-tokens" }`；`packages/core/agent-loop/src/agent.ts` 在该 finish kind 下返回 `{ kind: "max-tokens" }` 回合结束原因；`tests/loop.spec.ts` 验证无工具调用时默认停止并标记 `max-tokens`。
+
+## 同机制：Claude Code v2.1.88
+
+- `src/query.ts:164` `MAX_OUTPUT_TOKENS_RECOVERY_LIMIT = 3`；`:175` `isWithheldMaxOutputTokens` 识别 `apiError === "max_output_tokens"`；`:1223` 起注入 meta user 续写消息，最多恢复 3 次；开启 feature flag 时可先尝试把 8k 上限提升到 64k 重试一次。
+- `src/services/api/claude.ts:2266` 流式 `stopReason === "max_tokens"` / `model_context_window_exceeded` 时生成 `apiError: "max_output_tokens"` 的助手错误；`:3354` `MAX_NON_STREAMING_TOKENS = 64_000`，`:2823` 非流式回退只记录 stopReason，未走上述错误构造。
+- 官方文档 `code.claude.com/docs/zh-CN/errors` “Response exceeded the output token maximum”：说明非流式重发上限 64,000，并说明 v2.1.299 之前该类截断回复会在不显示消息的情况下结束轮次；恢复方式是用户回复 `continue` 或设置 `CLAUDE_CODE_MAX_OUTPUT_TOKENS`。
+- 详细摘录见 `notes/claude-code-v2.1.88.md`。

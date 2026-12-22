@@ -2,7 +2,7 @@
 
 ## 摘要
 
-大语言模型的输出可能在达到 token 上限时被截断。如果截断消息里带有工具调用，智能体循环可以拒绝执行；如果消息只有纯文本，循环却可能把半句回答当成完整回合结束。本文以 Pi v1.6.0 为对象，构造“第一次返回 `length` 纯文本、第二次返回完整回答”的受控故障，检验这一缺口并提出局部修复：在检测到纯文本截断后注入一次续写消息，并用一次性的守卫限制续写次数。实验表明，修复前只调用 1 次模型并静默结束，修复后调用 2 次并在 transcript 中保留两段回答、续写消息和完整结果；连续截断、正常停止和截断工具调用保护等回归测试均通过，`packages/agent` 全量 7 个测试文件、101 个测试通过。对 OpenClaw 与 DeepSeek Harness 的代码对读表明，两者都把输出上限视为可识别的失败状态：OpenClaw 在 attempt 恢复层做带预算的一次续写，DSH 将 `max-tokens` 标为回合结束原因；Pi 的局部单次续写是二者之间更轻量的一种实现。
+大语言模型的输出可能在达到 token 上限时被截断。如果截断消息里带有工具调用，智能体循环可以拒绝执行；如果消息只有纯文本，循环却可能把半句回答当成完整回合结束。本文以 Pi v1.6.0 为对象，构造“第一次返回 `length` 纯文本、第二次返回完整回答”的受控故障，检验这一缺口并提出局部修复：在检测到纯文本截断后注入一次续写消息，并用一次性的守卫限制续写次数。实验表明，修复前只调用 1 次模型并静默结束，修复后调用 2 次并在 transcript 中保留两段回答、续写消息和完整结果；连续截断、正常停止和截断工具调用保护等回归测试均通过，`packages/agent` 全量 7 个测试文件、101 个测试通过。对 OpenClaw、DeepSeek Harness 和 Claude Code v2.1.88 的对读表明，三者都把输出上限视为可识别的失败状态：OpenClaw 在 attempt 恢复层做带预算的一次续写，DSH 将 `max-tokens` 标为回合结束原因，Claude Code 的流式路径会扣留错误并最多自动续写 3 次；但 Claude Code 的非流式回退路径在 v2.1.299 之前仍会静默结束，说明缺口的关键在于截断状态是否被传播到循环。Pi 的局部单次续写是更轻量的一种实现。
 
 ## 1 问题与背景
 
@@ -10,7 +10,7 @@
 
 这条保护留下了一个空白：当模型只输出一段纯文本、在 token 上限处被截断时，消息中没有任何 `toolCall`，现有的 `length` 分支不会触发。循环随后把这段不完整文本视为正常完成的回合，直接进入 `turn_end` 和 `agent_end`。用户会看到半句话，模型也没有机会继续生成。对一个以“把工作流、工具、状态和反馈接到真实执行路径”为目标的智能体系统来说，这是失败处理在单次交互内的缺口。
 
-本文研究两个问题：纯文本 `length` 截断是否会让循环静默结束，以及能否在不改变既有截断工具保护的前提下，用最小改动让循环获得一次续写机会。进一步地，我把 Pi 的处理方式与 OpenClaw、DeepSeek Harness 的失败处理层级比较，讨论局部续写与持久化状态各自的适用范围。
+本文研究两个问题：纯文本 `length` 截断是否会让循环静默结束，以及能否在不改变既有截断工具保护的前提下，用最小改动让循环获得一次续写机会。进一步地，我把 Pi 的处理方式与 OpenClaw、DeepSeek Harness 以及 Claude Code v2.1.88 的输出上限处理比较，讨论局部续写、错误状态传播与持久化状态各自的适用范围。
 
 ## 2 方法与实验设计
 
@@ -57,7 +57,9 @@
 
 跨框架对读给出了同一机制的三种处理方式。OpenClaw 在 `src/agents/embedded-agent-runner/run/incomplete-turn-recovery.ts` 中用 `isSettledTurnCutOffByOutputLimit` 检查 `stopReason === "length"`，并在 `resolveSettledToolTerminalContinuation` 中安排续写；`src/agents/embedded-agent-runner/run/session-prompt-state.ts` 的 `recordOutputLimitNotice` 会追加一条 `reason: "max_output_tokens"` 的运行时提示；`attempt-recovery.test.ts` 和 `failover-retry-controller.test.ts` 还验证了输出上限后的单次续写预算。OpenClaw 的思路与本次补丁最接近，但它把恢复放在 attempt/failover 层，并带有运行时提示和重试预算。DeepSeek Harness 在 `packages/llm/llm-pi-ai/src/stream.ts` 中把 `stopReason: "length"` 映射为 `{ kind: "max-tokens" }`，`packages/core/agent-loop/src/agent.ts` 在 `finish.kind === "max-tokens"` 时直接以 `{ kind: "max-tokens" }` 结束回合，而不是标成 `completed`；`loop.spec.ts` 的单步测试验证了无工具调用的 `max-tokens` 默认停止且结束原因为 `max-tokens`，需要外部 steering 消息才会继续。Pi 的补丁介于两者之间：在循环内部自动续写一次，不引入 runner 恢复层和持久化状态。三者都把“输出达到上限”当作可识别的失败状态，避免静默地当作正常完成。
 
-本次验证覆盖正常工具路径、纯文本截断、截断工具保护、连续截断守卫、正常停止和 HTTP provider 集成。provider 是本地 OpenAI-compatible 服务，验证的是 SSE 与 `finish_reason` 协议层，尚未接入远程厂商 API 和真实 token 上限；补丁只续写一次，重复截断仍会结束。OpenClaw 和 DSH 为代码级对读，没有实跑复现同一截断故障；Claude Code 公开材料未深入对读。原作业要求的小组协作在本次交付中由单人切片替代，分工与答辩建议保存在 `defense.md`。
+Claude Code v2.1.88 的情况把“截断状态是否传播”这一点展示得更清楚。公开源码中，`src/query.ts` 定义 `MAX_OUTPUT_TOKENS_RECOVERY_LIMIT = 3` 和 `isWithheldMaxOutputTokens`，`src/services/api/claude.ts` 在流式响应 `stopReason === 'max_tokens'` 时生成 `apiError: 'max_output_tokens'` 的助手错误；`query.ts` 会扣留这个错误并注入 “Output token limit hit. Resume directly…” 的 meta user 消息，最多恢复 3 次（特性开关打开时还可从 8k 上限升级到 64k 重试一次）。但流式失败后重发的非流式路径把输出上限压到 `MAX_NON_STREAMING_TOKENS = 64_000`，回退消息只记录 `stopReason`，没有走流式分支的 `max_output_tokens` 错误构造；官方文档也确认，v2.1.299 之前这条非流式重发路径上被截断的回复会在不显示消息的情况下结束轮次，就像回复已经完整一样。官方文档给出的恢复方式是由用户在交互会话中回复 “continue”，或设置 `CLAUDE_CODE_MAX_OUTPUT_TOKENS`、拆分输出。和 Pi 对比，两者的缺口形态相同：某一类执行路径没有把“输出到上限”传播给循环；Claude Code 在流式路径上已经用错误扣留加自动续写解决了它，而 Pi 原版在任何路径都没有处理纯文本 `length`。
+
+本次验证覆盖正常工具路径、纯文本截断、截断工具保护、连续截断守卫、正常停止和 HTTP provider 集成。provider 是本地 OpenAI-compatible 服务，验证的是 SSE 与 `finish_reason` 协议层，尚未接入远程厂商 API 和真实 token 上限；补丁只续写一次，重复截断仍会结束。OpenClaw、DSH 和 Claude Code 均为源码/文档级对读，没有运行其完整测试或复现历史版本行为（Claude Code 使用的是公开 v2.1.88 源码镜像和官方错误文档）。原作业要求的小组协作在本次交付中由单人切片替代，分工与答辩建议保存在 `defense.md`。
 
 ## 5 结论
 
@@ -72,6 +74,7 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 | Pi | v1.6.0 / faac585 | `packages/agent/src/agent-loop.ts`：`agentLoop`（L47）、`runAgentLoop`（L111）、`runLoop`（L172）、`failToolCallsFromTruncatedMessage`（L505） |
 | OpenClaw | v2026.11.7 / e31bbf0 | `src/agents/embedded-agent-runner/run/incomplete-turn-recovery.ts`、`session-prompt-state.ts`、`attempt-recovery.test.ts` |
 | DeepSeek Harness | dsh-v0.2.3-alpha.2 / 4b399c3 | `packages/llm/llm-pi-ai/src/stream.ts`、`packages/core/agent-loop/src/agent.ts`、`tests/loop.spec.ts` |
+| Claude Code CLI | v2.1.88（公开源码镜像） | `src/query.ts`（`MAX_OUTPUT_TOKENS_RECOVERY_LIMIT`、`isWithheldMaxOutputTokens`）、`src/services/api/claude.ts`（`stopReason === "max_tokens"`、`MAX_NON_STREAMING_TOKENS`）；官方文档 “Response exceeded the output token maximum” |
 
 **主张与证据对应**
 

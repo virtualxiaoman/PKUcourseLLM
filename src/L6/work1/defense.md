@@ -48,8 +48,8 @@ turn 结束前会执行 `pendingMessages = (await config.getSteeringMessages?.()
 **Q7：全量测试现在怎么样？**
 `packages/agent` 全量 7 个测试文件、101 个测试全部通过。之前缺少的 `packages/ai/src/providers/data/*.json` 和 `.manifest.json` 已从本地安装的 `pi-ai` 包补齐，不再有测试文件收集失败。
 
-**Q8：OpenClaw 和 DSH 怎样处理输出上限？**
-OpenClaw 在 `incomplete-turn-recovery.ts` 中以 `isSettledTurnCutOffByOutputLimit` 检查 `stopReason === "length"`，通过 `resolveSettledToolTerminalContinuation` 安排续写，`session-prompt-state.ts` 会记录 `max_output_tokens` 的运行提示，`attempt-recovery.test.ts` 验证了单次续写预算。DSH 在 `llm-pi-ai/src/stream.ts` 把 `length` 映射为 `max-tokens`，`agent.ts` 以 `{kind: "max-tokens"}` 结束回合而不是 `completed`，`loop.spec.ts` 验证无工具调用时需外部 steering 才继续。Pi 的补丁是在循环内自动做最小的一次续写。
+**Q8：OpenClaw、DSH 和 Claude Code 怎样处理输出上限？**
+OpenClaw 在 `incomplete-turn-recovery.ts` 中以 `isSettledTurnCutOffByOutputLimit` 检查 `stopReason === "length"`，通过 `resolveSettledToolTerminalContinuation` 安排续写，`session-prompt-state.ts` 会记录 `max_output_tokens` 的运行提示，`attempt-recovery.test.ts` 验证了单次续写预算。DSH 在 `llm-pi-ai/src/stream.ts` 把 `length` 映射为 `max-tokens`，`agent.ts` 以 `{kind: "max-tokens"}` 结束回合而不是 `completed`，`loop.spec.ts` 验证无工具调用时需外部 steering 才继续。Claude Code v2.1.88 的 `src/query.ts` 用 `MAX_OUTPUT_TOKENS_RECOVERY_LIMIT = 3` 和 `isWithheldMaxOutputTokens` 最多自动续写 3 次，`src/services/api/claude.ts` 在流式 `stopReason === "max_tokens"` 时生成 `max_output_tokens` 错误；但非流式回退路径上限为 `MAX_NON_STREAMING_TOKENS = 64_000`，未走该错误构造，官方文档确认 v2.1.299 之前该路径会静默结束。Pi 的补丁是在循环内自动做最小的一次续写。
 
 **Q9：如果让你继续做一周，你做什么？**
 
@@ -69,5 +69,5 @@ OpenClaw 在 `incomplete-turn-recovery.ts` 中以 `isSettledTurnCutOffByOutputLi
 - **单仓库**：只验证 Pi 的 `agent` 包，不外推到所有 agent 框架。
 - **本地 provider**：HTTP 集成测试验证协议层，未验证不同厂商的 finish_reason 行为差异。
 - **只续写一次**：对“模型持续截断”的场景只保证不静默，不保证最终完整。
-- **只比较三个仓库**：未深入对读 Claude Code 公开材料。
+- **Claude Code 对读范围**：使用公开的 v2.1.88 源码镜像和官方错误文档，没有运行其 CLI 或复现历史版本行为。
 - **单人执行**：小组分工是组织建议，未经过真实多人并行验证。
