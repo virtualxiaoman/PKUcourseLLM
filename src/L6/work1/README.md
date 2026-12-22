@@ -44,14 +44,14 @@ NO_COLOR=1 node node_modules/vitest/vitest.mjs --run test/length-continuation.te
 NO_COLOR=1 node node_modules/vitest/vitest.mjs --run test/agent-loop.test.ts \
   -t "should not execute tool calls from a length-truncated assistant message" --reporter=verbose
 
-# 本地 OpenAI-compatible HTTP provider：finish_reason=length -> stop
+# 本地 OpenAI-compatible HTTP provider：finish_reason=length -> stop 与正常 stop 基线
 NO_COLOR=1 node node_modules/vitest/vitest.mjs --run test/provider-length-integration.test.ts --reporter=verbose
 
 # 全量测试
 NO_COLOR=1 node node_modules/vitest/vitest.mjs --run --reporter=verbose
 ```
 
-对应证据：`evidence/tool_truncation.txt`、`evidence/provider_integration.txt`、`evidence/after.txt`（7 个测试文件、100 个测试通过）。
+对应证据：`evidence/tool_truncation.txt`、`evidence/provider_integration.txt`（2 个 provider 测试）、`evidence/after.txt`（7 个测试文件、101 个测试通过）。
 
 ## 文件索引
 

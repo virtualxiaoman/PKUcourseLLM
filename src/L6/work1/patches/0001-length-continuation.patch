@@ -220,10 +220,10 @@ index 0000000..fa2011a
 +});
 diff --git a/packages/agent/test/provider-length-integration.test.ts b/packages/agent/test/provider-length-integration.test.ts
 new file mode 100644
-index 0000000..94e4c1c
+index 0000000..bdf6bb3
 --- /dev/null
 +++ b/packages/agent/test/provider-length-integration.test.ts
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,164 @@
 +import { once } from "node:events";
 +import http from "node:http";
 +import type { AddressInfo } from "node:net";
@@ -324,5 +324,67 @@ index 0000000..94e4c1c
 +		expect(assistantTexts).toEqual(["part one", "part two"]);
 +		expect(agent.state.isStreaming).toBe(false);
 +		expect(JSON.stringify(bodies[1])).toContain("truncated");
++	});
++});
++
++describe("provider-level normal stop baseline", () => {
++	it("returns the answer with one HTTP request when the provider stops normally", async () => {
++		let requests = 0;
++		const server = http.createServer(async (req, res) => {
++			if (req.method !== "POST" || req.url !== "/v1/chat/completions") {
++				res.writeHead(404).end();
++				return;
++			}
++			for await (const _chunk of req) {
++				// drain request body
++			}
++			requests += 1;
++			res.writeHead(200, {
++				"content-type": "text/event-stream",
++				"cache-control": "no-cache",
++				connection: "keep-alive",
++			});
++			res.write(sseChunk("complete answer", "stop"));
++			res.write("data: [DONE]\n\n");
++			res.end();
++		});
++		servers.push(server);
++		server.listen(0, "127.0.0.1");
++		await once(server, "listening");
++		const { port } = server.address() as AddressInfo;
++
++		const agent = new Agent({
++			streamFn: streamSimple,
++			getApiKey: () => "test-key",
++			initialState: {
++				systemPrompt: "You are a helpful assistant.",
++				model: {
++					id: "local-test",
++					name: "Local Test",
++					api: "openai-completions",
++					provider: "openai",
++					baseUrl: `http://127.0.0.1:${port}/v1`,
++					reasoning: false,
++					input: ["text"],
++					cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
++					contextWindow: 8192,
++					maxTokens: 1024,
++				},
++				thinkingLevel: "off",
++				tools: [],
++			},
++		});
++
++		await agent.prompt("say hello");
++
++		const assistantTexts = agent.state.messages
++			.filter((m) => m.role === "assistant")
++			.map((m) =>
++				m.content
++					.map((block) => (block.type === "text" ? block.text : ""))
++					.join(""),
++			);
++		expect(requests).toBe(1);
++		expect(assistantTexts).toEqual(["complete answer"]);
 +	});
 +});

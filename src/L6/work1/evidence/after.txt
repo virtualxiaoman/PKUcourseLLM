@@ -5,27 +5,27 @@
  ✓ test/length-continuation.test.ts > length truncation without tool calls > continues once instead of ending silently 2ms
  ✓ test/length-continuation.test.ts > length truncation guard and normal stop > stops after one continuation when the second response is still truncated 1ms
  ✓ test/length-continuation.test.ts > length truncation guard and normal stop > does not add a continuation when the provider stops normally 0ms
+ ✓ test/proxy.test.ts > streamProxy > preserves tool-call metadata received only on toolcall_end 15ms
+ ✓ test/proxy.test.ts > streamProxy > processes terminal metadata when the event is not newline-terminated 1ms
+ ✓ test/proxy.test.ts > streamProxy > emits an error instead of hanging when the stream ends without a terminal event 1ms
+ ✓ test/proxy.test.ts > streamProxy > shows growing partial arguments without keeping the raw text on the block, in linear time 222ms
  ✓ test/agent-loop.test.ts > default stream function compatibility > uses the configured default when a legacy caller omits streamFn 2ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should emit events with AgentMessage types 1ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should build provider context exclusively from transcript messages 1ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should handle custom message types via convertToLlm 0ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should apply transformContext before convertToLlm 0ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should handle tool calls and results 2ms
- ✓ test/proxy.test.ts > streamProxy > preserves tool-call metadata received only on toolcall_end 19ms
- ✓ test/proxy.test.ts > streamProxy > processes terminal metadata when the event is not newline-terminated 1ms
- ✓ test/proxy.test.ts > streamProxy > emits an error instead of hanging when the stream ends without a terminal event 0ms
- ✓ test/proxy.test.ts > streamProxy > shows growing partial arguments without keeping the raw text on the block, in linear time 240ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > records how long execute() took on the tool result, excluding hooks 244ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > records how long execute() took on the tool result, excluding hooks 250ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should not execute tool calls from a length-truncated assistant message 1ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should execute mutated beforeToolCall args without revalidation 1ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should execute mutated beforeToolCall args without revalidation 0ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should prepare tool arguments for validation 1ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should emit tool_execution_end in completion order but persist tool results in source order 29ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should inject queued messages after all tool calls complete 1ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should force sequential execution when a tool has executionMode=sequential even with default parallel config 29ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should force sequential execution when a tool has executionMode=sequential even with default parallel config 31ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > answers every tool call of a sequential batch aborted mid-batch 1ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > answers every tool call of a parallel batch aborted while calls are prepared 1ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should force sequential execution when one of multiple tools has executionMode=sequential 30ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should allow parallel execution when all tools have executionMode=parallel 31ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > answers every tool call of a parallel batch aborted while calls are prepared 0ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should force sequential execution when one of multiple tools has executionMode=sequential 29ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should allow parallel execution when all tools have executionMode=parallel 30ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > runs finishTurn after tool-result messages and before turn_end 1ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > runs finishTurn for a error assistant before turn_end without changing the hard exit 0ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > runs finishTurn for a aborted assistant before turn_end without changing the hard exit 0ms
@@ -42,15 +42,13 @@
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should stop after a tool batch when every tool result sets terminate=true 0ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should stop after a blocked tool call when beforeToolCall sets terminate=true 0ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should continue after a mixed batch with one terminating blocked call 0ms
- ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should continue after parallel tool calls when not all tool results terminate 0ms
+ ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should continue after parallel tool calls when not all tool results terminate 1ms
  ✓ test/agent-loop.test.ts > agentLoop with AgentMessage > should allow afterToolCall to mark a tool batch as terminating 0ms
- ✓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should throw when context has no messages 1ms
+ ✓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should throw when context has no messages 0ms
  ✓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should continue from existing context without emitting user message events 0ms
  ✓ test/agent-loop.test.ts > agentLoopContinue with AgentMessage > should allow custom message types as last message (caller responsibility) 0ms
  ✓ test/agent-loop.test.ts > runToolCall > validates, runs the hooks, and reports failures as error outcomes 1ms
  ✓ test/agent-loop.test.ts > runToolCall > lets afterToolCall replace structured content and drops it when only content is replaced 0ms
- ✓ test/e2e.test.ts > Agent integration with faux provider > handles a basic text prompt 4ms
- ✓ test/e2e.test.ts > Agent integration with faux provider > executes tools and tracks pending tool calls 4ms
  ✓ test/agent.test.ts > Agent > uses the configured default when a legacy caller omits streamFn 2ms
  ✓ test/agent.test.ts > Agent > should create an agent instance with default state 1ms
  ✓ test/agent.test.ts > Agent > should create an agent instance with custom initial state 0ms
@@ -61,30 +59,32 @@
  ✓ test/agent.test.ts > Agent > restores the transcript baseline when reset 0ms
  ✓ test/agent.test.ts > Agent > should subscribe to events 0ms
  ✓ test/agent.test.ts > Agent > emits full lifecycle events for thrown run failures 0ms
- ✓ test/agent.test.ts > Agent > should await async subscribers before prompt resolves 13ms
+ ✓ test/agent.test.ts > Agent > should await async subscribers before prompt resolves 19ms
  ✓ test/agent.test.ts > Agent > waitForIdle should wait for async subscribers 16ms
  ✓ test/agent.test.ts > Agent > should pass the active abort signal to subscribers 31ms
  ✓ test/agent.test.ts > Agent > should ignore tool updates after the tool execution settles 16ms
  ✓ test/agent.test.ts > Agent > should ignore a settled parallel tool update while another tool is still running 15ms
- ✓ test/agent.test.ts > Agent > should update state with mutators 0ms
- ✓ test/agent.test.ts > Agent > should support steering message queue 0ms
- ✓ test/agent.test.ts > Agent > should support follow-up message queue 0ms
- ✓ test/agent.test.ts > Agent > should handle abort controller 0ms
- ✓ test/agent.test.ts > Agent > should reject reset while processing without corrupting the transcript 0ms
- ✓ test/agent.test.ts > Agent > should throw when prompt() called while streaming 30ms
- ✓ test/e2e.test.ts > Agent integration with faux provider > handles abort during streaming 112ms
+ ✓ test/e2e.test.ts > Agent integration with faux provider > handles a basic text prompt 4ms
+ ✓ test/e2e.test.ts > Agent integration with faux provider > executes tools and tracks pending tool calls 3ms
+ ✓ test/e2e.test.ts > Agent integration with faux provider > handles abort during streaming 106ms
  ✓ test/e2e.test.ts > Agent integration with faux provider > emits lifecycle updates while streaming 1ms
  ✓ test/e2e.test.ts > Agent integration with faux provider > maintains context across multiple turns 1ms
  ✓ test/e2e.test.ts > Agent integration with faux provider > preserves thinking content blocks 0ms
  ✓ test/e2e.test.ts > Agent.continue() with faux provider > validation > throws when no messages in context 1ms
  ✓ test/e2e.test.ts > Agent.continue() with faux provider > validation > throws when last message is assistant 0ms
  ✓ test/e2e.test.ts > Agent.continue() with faux provider > continue from user message > continues and gets a response when last message is user 0ms
- ✓ test/e2e.test.ts > Agent.continue() with faux provider > continue from tool result > continues and processes tool results 1ms
+ ✓ test/e2e.test.ts > Agent.continue() with faux provider > continue from tool result > continues and processes tool results 0ms
+ ✓ test/agent.test.ts > Agent > should update state with mutators 1ms
+ ✓ test/agent.test.ts > Agent > should support steering message queue 0ms
+ ✓ test/agent.test.ts > Agent > should support follow-up message queue 0ms
+ ✓ test/agent.test.ts > Agent > should handle abort controller 0ms
+ ✓ test/agent.test.ts > Agent > should reject reset while processing without corrupting the transcript 0ms
+ ✓ test/agent.test.ts > Agent > should throw when prompt() called while streaming 29ms
  ✓ test/agent.test.ts > Agent > should throw when continue() called while streaming 31ms
  ✓ test/agent.test.ts > Agent > continue() should process queued follow-up messages after an assistant turn 1ms
  ✓ test/agent.test.ts > Agent > continue() keeps 'one-at-a-time' steering semantics for assistant-tail fallback 1ms
  ✓ test/agent.test.ts > Agent > continue() keeps 'all' steering semantics for assistant-tail fallback 0ms
- ✓ test/agent.test.ts > Agent > keeps legacy prepareNextTurn signal callback behavior 0ms
+ ✓ test/agent.test.ts > Agent > keeps legacy prepareNextTurn signal callback behavior 1ms
  ✓ test/agent.test.ts > Agent > forwards finishTurn through AgentOptions with the active abort signal 0ms
  ✓ test/agent.test.ts > Agent > rejects a queued continuation from 'empty' context without draining queues 0ms
  ✓ test/agent.test.ts > Agent > rejects a queued continuation from 'system-only' context without draining queues 0ms
@@ -100,10 +100,11 @@
  ✓ test/agent.test.ts > Agent > forwards provider stream event observers through AgentOptions 0ms
  ✓ test/agent.test.ts > Agent > forwards sessionId to streamFunction options 0ms
  ✓ test/agent.test.ts > Agent > attributes requests to pi by default and merges a configured identity over it 0ms
- ✓ test/provider-length-integration.test.ts > provider-level length integration > continues once after a real HTTP provider returns finish_reason=length 308ms
+ ✓ test/provider-length-integration.test.ts > provider-level length integration > continues once after a real HTTP provider returns finish_reason=length 261ms
+ ✓ test/provider-length-integration.test.ts > provider-level normal stop baseline > returns the answer with one HTTP request when the provider stops normally 7ms
 
  Test Files  7 passed (7)
-      Tests  100 passed (100)
-   Start at  17:08:30
-   Duration  2.28s (transform 5.54s, setup 0ms, import 6.84s, tests 1.25s, environment 0ms)
+      Tests  101 passed (101)
+   Start at  17:45:09
+   Duration  2.01s (transform 4.97s, setup 0ms, import 6.08s, tests 1.19s, environment 0ms)
 

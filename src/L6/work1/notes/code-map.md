@@ -16,7 +16,7 @@
 - 缺口：若 `stopReason === "length"` 但消息里**没有工具调用**，循环把部分文本当成完整回合，直接结束，不提示模型续写。
 - 补丁：`agent-loop.ts:190` 增加 `lengthContinuationUsed`；`:288` 增加文本截断分支，注入一次 user 续写消息，并把 `hasMoreToolCalls` 置 true。
 - 关键不变量：不能把续写消息 push 到 `pendingMessages`——turn 结束前它会被 `getSteeringMessages()` 重新赋值覆盖（`:306` 附近），直接写入 `currentContext`/`newMessages` 才稳定。
-- 测试：`length-continuation.test.ts` 含 3 个测试（续写一次、连续截断守卫、正常停止）；`provider-length-integration.test.ts` 用本地 OpenAI-compatible HTTP 服务验证真实 SSE 的 `finish_reason=length` → `stop`。全量 `npx vitest --run` 为 7 个测试文件、100 个测试通过。
+- 测试：`length-continuation.test.ts` 含 3 个测试（续写一次、连续截断守卫、正常停止）；`provider-length-integration.test.ts` 用本地 OpenAI-compatible HTTP 服务验证真实 SSE 的 `finish_reason=length` → `stop`。全量 `npx vitest --run` 为 7 个测试文件、101 个测试通过。
 - 测试数据：稀疏克隆缺少 gitignored 的 `packages/ai/src/providers/data/*.json`，已从本地安装的 `pi-ai` 包 `dist/providers/data` 复制 43 个 JSON 与 `.manifest.json` 补齐。
 
 ## OpenClaw：常驻调度 + 去重/状态
@@ -45,3 +45,8 @@
 | 代价 | 内核小，跨进程恢复弱 | 状态机复杂，测试成本高 | 插件/事件模型重，学习曲线高 |
 
 结论：Pi 适合“单次交互内快速失败”，OpenClaw/DSH 适合“跨重启的长期任务”。本次补丁只补 Pi 的局部缺口，不试图把 DSH 的 durable 机制塞进小内核。
+
+## 同机制：输出上限的处理
+
+- **OpenClaw**：`src/agents/embedded-agent-runner/run/incomplete-turn-recovery.ts` 的 `isSettledTurnCutOffByOutputLimit` 判断 `stopReason === "length"`；`resolveSettledToolTerminalContinuation` 安排输出上限后的续写；`session-prompt-state.ts` 的 `recordOutputLimitNotice` 追加 `reason: "max_output_tokens"` 运行时提示；`attempt-recovery.test.ts` 与 `failover-retry-controller.test.ts` 验证单次续写预算。
+- **DeepSeek Harness**：`packages/llm/llm-pi-ai/src/stream.ts` 将 `stopReason: "length"` 映射为 `{ kind: "max-tokens" }`；`packages/core/agent-loop/src/agent.ts` 在该 finish kind 下返回 `{ kind: "max-tokens" }` 回合结束原因；`tests/loop.spec.ts` 验证无工具调用时默认停止并标记 `max-tokens`。
