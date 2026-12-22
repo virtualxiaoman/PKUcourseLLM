@@ -99,6 +99,21 @@ Pi v1.6.0 已经对截断的工具调用做了 fail-fast，但纯文本 `length`
 | HTTP 层 `finish_reason=length` 触发第二次请求、正常 `stop` 只请求一次 | `streamSimple` + `Agent` | `test/provider-length-integration.test.ts`（2 个测试）；`evidence/provider_integration.txt` |
 | 全量回归通过 | `packages/agent` | `evidence/after.txt`：7 test files、101 tests passed |
 
+**关键运行记录摘要**
+
+- `evidence/before.txt`（补丁前，`test/length-continuation.test.ts`）：`continues once instead of ending silently` 失败，`AssertionError: expected 1 to be 2`，1 failed (1)。
+- `evidence/normal.txt`（正常工具调用基线）：`should handle tool calls and results` 通过（1 passed / 39 skipped）。
+- `evidence/tool_truncation.txt`（截断工具调用保护）：`should not execute tool calls from a length-truncated assistant message` 通过（1 passed / 39 skipped）。
+- `evidence/provider_integration.txt`（本地 HTTP provider）：2 个测试通过；`continues once after a real HTTP provider returns finish_reason=length` 与 `returns the answer with one HTTP request when the provider stops normally` 均通过。
+- `evidence/after.txt`（全量回归）：`Test Files 7 passed (7)`，`Tests 101 passed (101)`；其中 `length-continuation.test.ts` 的 3 个测试和 `provider-length-integration.test.ts` 的 2 个测试均通过。
+
+**Claude Code 来源摘录**
+
+- `src/query.ts:164`：`const MAX_OUTPUT_TOKENS_RECOVERY_LIMIT = 3`；`:175` 的 `isWithheldMaxOutputTokens` 判断 `msg.type === "assistant" && msg.apiError === "max_output_tokens"`。
+- `src/query.ts:1226`：恢复时注入的 meta user 消息以 `Output token limit hit. Resume directly — no apology, no recap of what you were doing.` 开头，要求从断点继续，最多恢复 3 次；开启相关特性开关时可先把上限从 8k 提升到 64k 重试一次。
+- `src/services/api/claude.ts:2266`：流式响应 `stopReason === "max_tokens"` 时生成 `apiError: "max_output_tokens"` 的助手错误；`:3354` 定义 `MAX_NON_STREAMING_TOKENS = 64_000`，`:2823` 的非流式回退只记录 `stopReason = fallbackMessage.message.stop_reason`。
+- 官方文档 “Response exceeded the output token maximum” 说明：非流式重发请求的输出上限为 64,000 token，且 v2.1.299 之前该类请求上被截断的回复会在不显示消息的情况下结束轮次，看起来像回复完整；文档建议的恢复方式包括在交互会话中回复 `continue`、设置 `CLAUDE_CODE_MAX_OUTPUT_TOKENS` 或拆分输出。
+
 **个人与工具分工**
 
 我负责选择问题、固定版本、阅读主循环关键分支、构造模拟故障、设计并实现补丁与测试、补齐模型元数据、核对所有数字和结论；大模型辅助检索符号、解释不熟悉的 API、提供测试思路和起草文字。
